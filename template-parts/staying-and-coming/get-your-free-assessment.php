@@ -1,0 +1,5 @@
+<?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+?><section class="wi-ribbon-cta bg-color-primary " style="--bg-color:primary"> <div class="ribbon"> <div class="row align-items-center justify-content-center justify-content-lg-between" style="--bs-gutter-y:2.5rem"> <div class="col content-col"> <h2 class="mb-5 text-center text-lg-start"> Get Your Free Assessment </h2> <p> You and your canine companion really can have it all. See how easy it can be to become a member of the elite pup society by requesting a free consultation today! </p> <div class="spanish-link">  </div> </div> <div class="col-lg-auto col-12 cta-col"> <div class="btns-col justify-content-center" style="gap:1.12rem"> <a class="btn btn-outline-light   " href="/get-started">Free Assessment</a> </div> </div> </div> </div> </section> 

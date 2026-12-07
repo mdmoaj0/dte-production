@@ -1,0 +1,802 @@
+{
+  "corporate": {
+    "account_id": "371676440",
+    "account_name": "Dog Training Elite - Elite Edge Microsites",
+    "property_id": "565245383",
+    "property_name": "DTE Website",
+    "measurement_id": "G-HPMBELEV0X",
+    "gtm_account_id": "6322554634",
+    "gtm_id": "",
+    "clarity_id": "zj5ihsepio"
+  },
+  "events": {
+    "create_in_ga4": "Admin \u2192 Events \u2192 Create event. Choose Create with code. Do not use Create without code. Do not set a default $1 key-event value. Repeat on each location property and on DTE Website (G-HPMBELEV0X).",
+    "items": [
+      {
+        "event_name": "assessment_form_submit",
+        "mark_as_key_event": true,
+        "create_with_code": true,
+        "when": "Native assessment / lead form succeeds, or Vendasta form success."
+      },
+      {
+        "event_name": "booking_started",
+        "mark_as_key_event": true,
+        "create_with_code": true,
+        "when": "Book Online opens #scheduler."
+      },
+      {
+        "event_name": "chat_started",
+        "mark_as_key_event": true,
+        "create_with_code": true,
+        "when": "Vendasta inbx_web_chat_start_chat. Albuquerque chat is Do not embed until a widget is installed."
+      },
+      {
+        "event_name": "location_selected",
+        "mark_as_key_event": false,
+        "create_with_code": true,
+        "when": "Location picker / fran_selected_location_id changes. Named event only \u2014 do not star."
+      },
+      {
+        "event_name": "phone_click",
+        "mark_as_key_event": true,
+        "create_with_code": true,
+        "when": "User clicks a tel: link. Theme listener in dte-analytics.js."
+      },
+      {
+        "event_name": "phone_call",
+        "mark_as_key_event": true,
+        "create_with_code": true,
+        "when": "CallRail connected call. Do not fire this from the website. MD / CallRail."
+      }
+    ]
+  },
+  "blocked": [
+    "GTM-W8Q93ZN5",
+    "G-RVYGLQ3P87",
+    "GTM-W5L6R523",
+    "GTM-P59BWML",
+    "G-Z0LBF0W6QT"
+  ],
+  "locations": {
+    "albuquerque": {
+      "name": "Albuquerque / Santa Fe",
+      "property_id": "509000543",
+      "measurement_id": "G-TDXPTZQ7CB"
+    },
+    "annapolis": {
+      "name": "Annapolis",
+      "property_id": "565154496",
+      "measurement_id": "G-K5CKQ8KS3L",
+      "stream_id": "16380905076",
+      "stream_name": "DTE Annapolis .com",
+      "stream_url": "https://dogtrainingelite.com/annapolis",
+      "google_tag": "GTM-W9BK529S"
+    },
+    "asheville": {
+      "name": "Asheville",
+      "property_id": "565236946",
+      "measurement_id": "G-YPTGWGK2WX",
+      "stream_id": "16396038411",
+      "stream_name": "DTE Asheville .com",
+      "stream_url": "https://dogtrainingelite.com/asheville",
+      "google_tag": "GTM-PLNPPC5X"
+    },
+    "atlanta": {
+      "name": "Northeast Atlanta",
+      "property_id": "565234749",
+      "measurement_id": "G-13J68XVM5Y",
+      "stream_id": "16395984707",
+      "stream_name": "DTE Northeast Atlanta .com",
+      "stream_url": "https://dogtrainingelite.com/atlanta",
+      "google_tag": "GTM-PPW28R3X"
+    },
+    "augusta": {
+      "name": "Augusta",
+      "property_id": "565178972",
+      "measurement_id": "G-M297EWW8EL",
+      "stream_id": "16396228148",
+      "stream_name": "DTE Augusta .com",
+      "stream_url": "https://dogtrainingelite.com/augusta",
+      "google_tag": "GTM-PHHLN32T"
+    },
+    "austintx": {
+      "name": "Austin",
+      "property_id": "535009183",
+      "measurement_id": "G-PS23JEYQHT",
+      "stream_id": "16396372604",
+      "stream_name": "DTE Austin .com",
+      "stream_url": "https://dogtrainingelite.com/austin"
+    },
+    "baltimore": {
+      "name": "Baltimore",
+      "property_id": "565179352",
+      "measurement_id": "G-Y6FBQZKCYH",
+      "stream_id": "16396075748",
+      "stream_name": "DTE Baltimore .com",
+      "stream_url": "https://dogtrainingelite.com/baltimore"
+    },
+    "bridgewater": {
+      "name": "Northern Central New Jersey",
+      "property_id": "565233407",
+      "measurement_id": "G-FMVFFQWZNL",
+      "stream_id": "16396493851",
+      "stream_name": "DTE Northern Central New Jersey .com",
+      "stream_url": "https://dogtrainingelite.com/bridgewater",
+      "google_tag": "GTM-PK7KHXLR"
+    },
+    "carmel-fishers": {
+      "name": "Carmel / Fishers",
+      "property_id": "565137731",
+      "measurement_id": "G-8830G1E58F",
+      "stream_id": "16396851211",
+      "stream_name": "DTE Carmel / Fishers .com",
+      "stream_url": "https://dogtrainingelite.com/carmel-fishers",
+      "google_tag": "GTM-KLRKHC5D"
+    },
+    "charleston": {
+      "name": "Lowcountry",
+      "property_id": "565165007",
+      "measurement_id": "G-LE5XLLLFQ2",
+      "stream_id": "16397451641",
+      "stream_name": "DTE Lowcountry - Charleston .com",
+      "stream_url": "https://dogtrainingelite.com/charleston",
+      "google_tag": "GTM-TSPWZGKW"
+    },
+    "charlotte": {
+      "name": "Charlotte",
+      "property_id": "565230782",
+      "measurement_id": "G-5PFSDS656Q",
+      "stream_id": "16396751689",
+      "stream_name": "DTE Charlotte .com",
+      "stream_url": "https://dogtrainingelite.com/charlotte",
+      "google_tag": "GTM-55X9SJBM"
+    },
+    "chattanooga": {
+      "name": "Chattanooga",
+      "property_id": "565227971",
+      "measurement_id": "G-WHL81WMJ6S",
+      "stream_id": "16396870729",
+      "stream_name": "DTE Chattanooga .com",
+      "stream_url": "https://dogtrainingelite.com/chattanooga",
+      "google_tag": "GTM-N9F7W694"
+    },
+    "chicagoland": {
+      "name": "Chicagoland North",
+      "property_id": "565216391",
+      "measurement_id": "G-WNNZ1RXY1L",
+      "stream_id": "16397501741",
+      "stream_name": "DTE Chicagoland North .com",
+      "stream_url": "https://dogtrainingelite.com/chicagoland",
+      "google_tag": "GTM-P6RJQT58"
+    },
+    "chitown": {
+      "name": "Chicago",
+      "property_id": "565177637",
+      "measurement_id": "G-CGXB3MHVVE",
+      "stream_id": "16397646889",
+      "stream_name": "DTE Chicago .com",
+      "stream_url": "https://dogtrainingelite.com/chicago",
+      "google_tag": "GTM-NQZKRWVL"
+    },
+    "cincinnati": {
+      "name": "Greater Cincinnati",
+      "property_id": "508982871",
+      "measurement_id": "G-9BJYJJCEGB",
+      "stream_id": "16396759279",
+      "stream_name": "DTE Greater Cincinnati .com",
+      "stream_url": "https://dogtrainingelite.com/cincinnati",
+      "google_tag": "GTM-PG22SL9K"
+    },
+    "clarksville": {
+      "name": "Clarksville",
+      "property_id": "565148054",
+      "measurement_id": "G-M87F0M2CZ2",
+      "stream_id": "16396864279",
+      "stream_name": "DTE Clarksville .com",
+      "stream_url": "https://dogtrainingelite.com/clarksville",
+      "google_tag": "GTM-KWD6QGZ3"
+    },
+    "columbia-sc": {
+      "name": "Midlands SC",
+      "property_id": "565197533",
+      "measurement_id": "G-43XGKCK2J8",
+      "stream_id": "16397692325",
+      "stream_name": "DTE Midlands SC .com",
+      "stream_url": "https://dogtrainingelite.com/columbia-sc",
+      "google_tag": "GTM-W89DWGT7"
+    },
+    "columbus": {
+      "name": "Columbus",
+      "property_id": "508959839",
+      "measurement_id": "G-CESKL01SBQ",
+      "stream_id": "16396999057",
+      "stream_name": "DTE Columbus .com",
+      "stream_url": "https://dogtrainingelite.com/columbus",
+      "google_tag": "GTM-M5V4RVPQ"
+    },
+    "connecticut": {
+      "name": "Southern CT",
+      "property_id": "534987671",
+      "measurement_id": "G-H2NVGD65V4",
+      "stream_id": "16397683044",
+      "stream_name": "DTE Southern CT/New Haven .com",
+      "stream_url": "https://dogtrainingelite.com/connecticut",
+      "google_tag": "GTM-NVW3V9QD"
+    },
+    "corpus-christi": {
+      "name": "Coastal Bend",
+      "property_id": "508954997",
+      "measurement_id": "G-V4YWCVX9KG",
+      "stream_id": "16397028998",
+      "stream_name": "DTE Coastal Bend .com",
+      "stream_url": "https://dogtrainingelite.com/corpus-christi",
+      "google_tag": "GTM-5NRKRLLP"
+    },
+    "dallas": {
+      "name": "Dallas",
+      "property_id": "547179827",
+      "measurement_id": "G-YQEJB8H3PW",
+      "stream_id": "16397079503",
+      "stream_name": "DTE Dallas .com",
+      "stream_url": "https://dogtrainingelite.com/dallas",
+      "google_tag": "GTM-WJFTVRNH"
+    },
+    "davis-weber-county": {
+      "name": "Northern Utah",
+      "property_id": "565165227",
+      "measurement_id": "G-KG1C873CNE",
+      "stream_id": "16397734300",
+      "stream_name": "DTE Northern Utah .com",
+      "stream_url": "https://dogtrainingelite.com/davis-weber-county",
+      "google_tag": "GTM-TJFXWKTN"
+    },
+    "denver": {
+      "name": "Colorado",
+      "property_id": "565235258",
+      "measurement_id": "G-CJCGEVHHCX",
+      "stream_id": "16397786010",
+      "stream_name": "DTE Denver .com",
+      "stream_url": "https://dogtrainingelite.com/denver",
+      "google_tag": "GTM-PXBPCZM3"
+    },
+    "des-moines": {
+      "name": "Des Moines",
+      "property_id": "565243959",
+      "measurement_id": "G-VHWLSVDNE1",
+      "stream_id": "16396881578",
+      "stream_name": "DTE Des Moines .com",
+      "stream_url": "https://dogtrainingelite.com/des-moines",
+      "google_tag": "GTM-MBWT674Q"
+    },
+    "durham": {
+      "name": "NC Triangle - Durham",
+      "property_id": "565174929",
+      "measurement_id": "G-000NDD6Q00",
+      "stream_id": "16396463566",
+      "stream_name": "DTE Durham .com",
+      "stream_url": "https://dogtrainingelite.com/durham",
+      "google_tag": "GTM-NT44J88C"
+    },
+    "fitchburg": {
+      "name": "Fitchburg",
+      "property_id": "",
+      "measurement_id": ""
+    },
+    "fort-lauderdale": {
+      "name": "Broward",
+      "property_id": "565239527",
+      "measurement_id": "G-ZLTK17C8DR",
+      "stream_id": "16397026918",
+      "stream_name": "DTE Broward .com",
+      "stream_url": "https://dogtrainingelite.com/fort-lauderdale",
+      "google_tag": "GTM-WFQ9529M"
+    },
+    "fort-wayne": {
+      "name": "Northeast Indiana",
+      "property_id": "565250116",
+      "measurement_id": "G-DVSKWJ0MTG",
+      "stream_id": "16397113023",
+      "stream_name": "DTE Northeast Indiana .com",
+      "stream_url": "https://dogtrainingelite.com/fort-wayne",
+      "google_tag": "GTM-5P97BLTW"
+    },
+    "fort-worth": {
+      "name": "Fort Worth",
+      "property_id": "549818751",
+      "measurement_id": "G-16Z30KZTX1",
+      "stream_id": "16397876884",
+      "stream_name": "DTE Fort Worth .com",
+      "stream_url": "https://dogtrainingelite.com/fort-worth",
+      "google_tag": "GTM-TGTQGGNZ"
+    },
+    "frisco": {
+      "name": "Frisco",
+      "property_id": "549792767",
+      "measurement_id": "G-H1T00J4S26",
+      "stream_id": "16397835132",
+      "stream_name": "DTE Frisco .com",
+      "stream_url": "https://dogtrainingelite.com/frisco",
+      "google_tag": "GTM-PMWK3FL6"
+    },
+    "gilbert": {
+      "name": "Gilbert",
+      "property_id": "565126379",
+      "measurement_id": "G-MFWV6CMT3Y",
+      "stream_id": "16396717274",
+      "stream_name": "DTE Gilbert .com",
+      "stream_url": "https://dogtrainingelite.com/gilbert",
+      "google_tag": "GTM-5W6RHKF3"
+    },
+    "grand-rapids": {
+      "name": "West Michigan",
+      "property_id": "565143117",
+      "measurement_id": "G-RCW5RGZ4JQ",
+      "stream_id": "16397867547",
+      "stream_name": "DTE West Michigan .com",
+      "stream_url": "https://dogtrainingelite.com/grand-rapids",
+      "google_tag": "GTM-52SX7MX6"
+    },
+    "greater-cleveland": {
+      "name": "Greater Cleveland",
+      "property_id": "565239923",
+      "measurement_id": "G-GZ0W3B2KQP",
+      "stream_id": "16397939478",
+      "stream_name": "DTE Greater Cleveland .com",
+      "stream_url": "https://dogtrainingelite.com/greater-cleveland",
+      "google_tag": "GTM-K96ZV33B"
+    },
+    "greater-philadelphia": {
+      "name": "Greater Philadelphia",
+      "property_id": "565254955",
+      "measurement_id": "G-3GCZZG5W0R",
+      "stream_id": "16398134266",
+      "stream_name": "DTE Greater Philadelphia .com",
+      "stream_url": "https://dogtrainingelite.com/greater-philadelphia"
+    },
+    "greater-tampa-south-hillsborough": {
+      "name": "Greater Tampa",
+      "property_id": "508985900",
+      "measurement_id": "G-X6LMX9VR0Y",
+      "stream_id": "16399975327",
+      "stream_name": "DTE Greater Tampa .com",
+      "stream_url": "https://dogtrainingelite.com/greater-tampa-south-hillsborough"
+    },
+    "green-bay": {
+      "name": "Northeast Wisconsin",
+      "property_id": "565234200",
+      "measurement_id": "G-R1C3DPJ3L9",
+      "stream_id": "16398175088",
+      "stream_name": "DTE Northeast Wisconsin .com",
+      "stream_url": "https://dogtrainingelite.com/green-bay"
+    },
+    "greenville": {
+      "name": "Upstate SC",
+      "property_id": "565227968",
+      "measurement_id": "G-VFZBG1MMRC",
+      "stream_id": "16398302763",
+      "stream_name": "DTE Upstate SC .com",
+      "stream_url": "https://dogtrainingelite.com/greenville"
+    },
+    "henderson": {
+      "name": "Henderson",
+      "property_id": "565235986",
+      "measurement_id": "G-5GHDYYRC3P",
+      "stream_id": "16398330970",
+      "stream_name": "DTE Henderson .com",
+      "stream_url": "https://dogtrainingelite.com/henderson"
+    },
+    "hendersonville": {
+      "name": "Greater Nashville",
+      "property_id": "565246304",
+      "measurement_id": ""
+    },
+    "hillcountry": {
+      "name": "Hill Country",
+      "property_id": "565250033",
+      "measurement_id": ""
+    },
+    "howard-county": {
+      "name": "Central Maryland",
+      "property_id": "565188529",
+      "measurement_id": ""
+    },
+    "huntsville": {
+      "name": "Huntsville",
+      "property_id": "508958327",
+      "measurement_id": ""
+    },
+    "indianapolis": {
+      "name": "Indianapolis",
+      "property_id": "565132344",
+      "measurement_id": ""
+    },
+    "jacksonville": {
+      "name": "First Coast",
+      "property_id": "565229830",
+      "measurement_id": "G-PCWLB21HLB",
+      "stream_id": "16396660364",
+      "stream_name": "DTE First Coast .com",
+      "stream_url": "https://dogtrainingelite.com/jacksonville",
+      "google_tag": "GTM-M4Q43F5V"
+    },
+    "kansas-city": {
+      "name": "Kansas City",
+      "property_id": "508997821",
+      "measurement_id": ""
+    },
+    "katy": {
+      "name": "Katy",
+      "property_id": "565159979",
+      "measurement_id": ""
+    },
+    "kenosha": {
+      "name": "Kenosha & Racine",
+      "property_id": "565246455",
+      "measurement_id": ""
+    },
+    "kentuckiana": {
+      "name": "Kentuckiana",
+      "property_id": "565233406",
+      "measurement_id": ""
+    },
+    "knoxville": {
+      "name": "Knoxville",
+      "property_id": "565149857",
+      "measurement_id": ""
+    },
+    "lancaster": {
+      "name": "Lancaster",
+      "property_id": "565139974",
+      "measurement_id": ""
+    },
+    "las-vegas": {
+      "name": "Southwest Las Vegas",
+      "property_id": "565232666",
+      "measurement_id": ""
+    },
+    "lexington": {
+      "name": "Lexington",
+      "property_id": "565235172",
+      "measurement_id": ""
+    },
+    "little-rock": {
+      "name": "Little Rock",
+      "property_id": "565252521",
+      "measurement_id": ""
+    },
+    "los-angeles": {
+      "name": "Los Angeles",
+      "property_id": "565243961",
+      "measurement_id": ""
+    },
+    "louisville": {
+      "name": "Louisville",
+      "property_id": "565134932",
+      "measurement_id": ""
+    },
+    "lowell": {
+      "name": "Lowell / Chelmsford",
+      "property_id": "",
+      "measurement_id": ""
+    },
+    "madison": {
+      "name": "Madison",
+      "property_id": "565148876",
+      "measurement_id": ""
+    },
+    "manchester": {
+      "name": "Greater New Hampshire",
+      "property_id": "565202617",
+      "measurement_id": ""
+    },
+    "mesa": {
+      "name": "Mesa",
+      "property_id": "565132430",
+      "measurement_id": ""
+    },
+    "metro-detroit": {
+      "name": "Southeast Michigan",
+      "property_id": "563325951",
+      "measurement_id": ""
+    },
+    "mid-oregon": {
+      "name": "Mid Oregon",
+      "property_id": "565150574",
+      "measurement_id": ""
+    },
+    "milwaukee": {
+      "name": "Milwaukee",
+      "property_id": "565179354",
+      "measurement_id": ""
+    },
+    "minneapolis": {
+      "name": "Twin Cities",
+      "property_id": "565150581",
+      "measurement_id": ""
+    },
+    "montgomery-county": {
+      "name": "Montgomery County",
+      "property_id": "565246377",
+      "measurement_id": ""
+    },
+    "murfreesboro": {
+      "name": "Greater Nashville",
+      "property_id": "565133952",
+      "measurement_id": ""
+    },
+    "naperville": {
+      "name": "Western Chicago",
+      "property_id": "508986001",
+      "measurement_id": ""
+    },
+    "nashville": {
+      "name": "Central Nashville",
+      "property_id": "565142207",
+      "measurement_id": ""
+    },
+    "north-boston": {
+      "name": "Boston",
+      "property_id": "",
+      "measurement_id": ""
+    },
+    "north-east-houston": {
+      "name": "North East Houston",
+      "property_id": "565237028",
+      "measurement_id": ""
+    },
+    "north-orlando": {
+      "name": "North Orlando",
+      "property_id": "565236953",
+      "measurement_id": ""
+    },
+    "north-shore": {
+      "name": "North Shore",
+      "property_id": "",
+      "measurement_id": ""
+    },
+    "northeast-ohio": {
+      "name": "Northeast Ohio",
+      "property_id": "565150578",
+      "measurement_id": ""
+    },
+    "oklahoma-city": {
+      "name": "Oklahoma",
+      "property_id": "565247818",
+      "measurement_id": ""
+    },
+    "omaha": {
+      "name": "Omaha",
+      "property_id": "565235513",
+      "measurement_id": ""
+    },
+    "orlando-fl": {
+      "name": "Orlando",
+      "property_id": "508987730",
+      "measurement_id": ""
+    },
+    "palm-beach-county": {
+      "name": "Palm Beach County",
+      "property_id": "565238795",
+      "measurement_id": ""
+    },
+    "panama-city": {
+      "name": "Emerald Coast",
+      "property_id": "565216678",
+      "measurement_id": "G-JDXL6N6ZHQ",
+      "stream_id": "16396592462",
+      "stream_name": "DTE Emerald Coast - Panama City .com",
+      "stream_url": "https://dogtrainingelite.com/panama-city",
+      "google_tag": "GTM-MNXSFF2J"
+    },
+    "park-city": {
+      "name": "Park City",
+      "property_id": "565185519",
+      "measurement_id": ""
+    },
+    "phoenix": {
+      "name": "Phoenix",
+      "property_id": "565171291",
+      "measurement_id": ""
+    },
+    "pittsburgh": {
+      "name": "Pittsburgh",
+      "property_id": "565225308",
+      "measurement_id": ""
+    },
+    "port-st-lucie": {
+      "name": "Treasure Coast / North PB County",
+      "property_id": "509008722",
+      "measurement_id": ""
+    },
+    "providence": {
+      "name": "Rhode Island",
+      "property_id": "565246450",
+      "measurement_id": ""
+    },
+    "raleigh": {
+      "name": "NC Triangle \u2013 Raleigh",
+      "property_id": "565181256",
+      "measurement_id": ""
+    },
+    "reno": {
+      "name": "Reno",
+      "property_id": "534980141",
+      "measurement_id": ""
+    },
+    "richmond": {
+      "name": "Richmond",
+      "property_id": "508962877",
+      "measurement_id": "G-7SN5D08LGX",
+      "stream_id": "16398990966",
+      "stream_name": "DTE Richmond .com",
+      "stream_url": "https://dogtrainingelite.com/richmond",
+      "google_tag": "GTM-K6XS585P"
+    },
+    "salt-lake-city": {
+      "name": "Salt Lake City",
+      "property_id": "565233409",
+      "measurement_id": "G-F68GGBE70S",
+      "stream_id": "16398981138",
+      "stream_name": "DTE Salt Lake City .com",
+      "stream_url": "https://dogtrainingelite.com/salt-lake-city",
+      "google_tag": "GTM-N6RX5HSK"
+    },
+    "san-antonio": {
+      "name": "San Antonio",
+      "property_id": "508957526",
+      "measurement_id": "G-96P4C4D6JD",
+      "stream_id": "16399058838",
+      "stream_name": "DTE San Antonio .com",
+      "stream_url": "https://dogtrainingelite.com/san-antonio"
+    },
+    "san-francisco": {
+      "name": "San Francisco",
+      "property_id": "565239451",
+      "measurement_id": "G-BJL634JXJH",
+      "stream_id": "16398834618",
+      "stream_name": "DTE San Francisco .com",
+      "stream_url": "https://dogtrainingelite.com/san-francisco",
+      "google_tag": "GTM-58DLQWMN"
+    },
+    "sarasota": {
+      "name": "Southwest Florida",
+      "property_id": "565236956",
+      "measurement_id": "G-QKB11L9X2N",
+      "stream_id": "16399100387",
+      "stream_name": "DTE Southwest Florida .com",
+      "stream_url": "https://dogtrainingelite.com/sarasota"
+    },
+    "savannah": {
+      "name": "Savannah",
+      "property_id": "565179647",
+      "measurement_id": "G-J5TCEZBZD5",
+      "stream_id": "16399174183",
+      "stream_name": "DTE Savannah .com",
+      "stream_url": "https://dogtrainingelite.com/savannah",
+      "google_tag": "GTM-PN8HN9MQ"
+    },
+    "scottsdale": {
+      "name": "Scottsdale",
+      "property_id": "565150164",
+      "measurement_id": "G-4YY9048ZPW",
+      "stream_id": "16399286304",
+      "stream_name": "DTE Scottsdale .com",
+      "stream_url": "https://dogtrainingelite.com/scottsdale",
+      "google_tag": "GTM-5T3Z5TZ4"
+    },
+    "south-bend": {
+      "name": "Michiana",
+      "property_id": "565170792",
+      "measurement_id": "G-BKS7VJNYGY",
+      "stream_id": "16399341193",
+      "stream_name": "DTE Michiana .com",
+      "stream_url": "https://dogtrainingelite.com/south-bend",
+      "google_tag": "GTM-KL9VQFMQ"
+    },
+    "south-houston": {
+      "name": "South Houston",
+      "property_id": "565231435",
+      "measurement_id": "G-1VLJD6GDWH",
+      "stream_id": "16399589286",
+      "stream_name": "DTE South Houston .com",
+      "stream_url": "https://dogtrainingelite.com/south-houston",
+      "google_tag": "GTM-ML974PTK"
+    },
+    "southie": {
+      "name": "Bristol - Plymouth",
+      "property_id": "565139363",
+      "measurement_id": "G-PRLXBRBGXM",
+      "stream_id": "16399398982",
+      "stream_name": "DTE South Boston .com",
+      "stream_url": "https://dogtrainingelite.com/southie",
+      "google_tag": "GTM-T3J4PZ87"
+    },
+    "springfield": {
+      "name": "Springfield",
+      "property_id": "565229833",
+      "measurement_id": "G-S53Q10CZXG",
+      "stream_id": "16399673780",
+      "stream_name": "DTE Springfield .com",
+      "stream_url": "https://dogtrainingelite.com/springfield",
+      "google_tag": "GTM-KZX44MV8"
+    },
+    "st-george": {
+      "name": "St. George",
+      "property_id": "565161975",
+      "measurement_id": "G-81F9PXMBMT",
+      "stream_id": "16399792188",
+      "stream_name": "DTE St. George .com",
+      "stream_url": "https://dogtrainingelite.com/st-george",
+      "google_tag": "GTM-WSDVCJSP"
+    },
+    "st-louis": {
+      "name": "St. Louis",
+      "property_id": "508997226",
+      "measurement_id": "G-8E0T553DBN",
+      "stream_id": "16399846398",
+      "stream_name": "DTE St. Louis .com",
+      "stream_url": "https://dogtrainingelite.com/st-louis"
+    },
+    "st-petersburg": {
+      "name": "St. Petersburg",
+      "property_id": "565147336",
+      "measurement_id": "G-HBSDZK709C",
+      "stream_id": "16399946146",
+      "stream_name": "DTE St. Petersburg .com",
+      "stream_url": "https://dogtrainingelite.com/st-petersburg"
+    },
+    "suncoast": {
+      "name": "Suncoast",
+      "property_id": "565235988",
+      "measurement_id": "G-KG6CEYXC29",
+      "stream_id": "16399984174",
+      "stream_name": "DTE Suncoast .com",
+      "stream_url": "https://dogtrainingelite.com/suncoast"
+    },
+    "the-woodlands": {
+      "name": "The Woodlands",
+      "property_id": "565177825",
+      "measurement_id": ""
+    },
+    "traverse-city": {
+      "name": "Northern Michigan",
+      "property_id": "565148874",
+      "measurement_id": ""
+    },
+    "tulsa": {
+      "name": "Oklahoma",
+      "property_id": "565168843",
+      "measurement_id": ""
+    },
+    "utah-county": {
+      "name": "Utah County",
+      "property_id": "565229836",
+      "measurement_id": ""
+    },
+    "west-houston": {
+      "name": "West Houston",
+      "property_id": "565237029",
+      "measurement_id": ""
+    },
+    "west-philadelphia": {
+      "name": "Main Line",
+      "property_id": "565231104",
+      "measurement_id": ""
+    },
+    "westchester-county": {
+      "name": "Westchester",
+      "property_id": "509001863",
+      "measurement_id": ""
+    },
+    "wilmington": {
+      "name": "Wilmington",
+      "property_id": "565170168",
+      "measurement_id": ""
+    },
+    "worcester": {
+      "name": "Worcester",
+      "property_id": "",
+      "measurement_id": ""
+    }
+  }
+}

@@ -1,0 +1,21 @@
+﻿# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.code-workspace
+
+# Local-only media binaries (optional). Theme falls back to Supabase Storage.
+site/media/oak/files/
+site/media/combinedCss/
+site/media/nitro/
+site/cache/
+site/node_modules/
+site/.next/
+
+# Temp
+_tmp*
+*.har

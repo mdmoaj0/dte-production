@@ -1,0 +1,11 @@
+{
+  "updated_at": "2026-10-15T15:45:29Z",
+  "total": 3161,
+  "counts": {
+    "done": 2582,
+    "skipped": 485,
+    "failed": 94
+  },
+  "dest": "D:\\Klizos\\laragon\\www\\wp-content\\themes\\dogtrainingelite\\site\\media",
+  "note": "done = saved locally. skipped = guessed extra extension/webp not on Supabase. failed = referenced URL returned 400/404 from Supabase (often an HTML .jpg while .jpeg exists, or a removed instagram/blog still in page HTML)."
+}

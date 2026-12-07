@@ -1,0 +1,34 @@
+/*
+Theme Name: Dog Training Elite Prd Edition
+Theme URI: https://dogtrainingelite.com
+Author: Klizo
+Description: Production WordPress theme for Dog Training Elite (approved feature set). Front-end pages, Customizer panels, locations, blog, analytics, and A2P compliance.
+Version: 1.0.0
+Text Domain: dogtrainingelite
+Requires at least: 6.0
+Requires PHP: 7.4
+*/
+
+.wi-subnav-card-slider-1 .scroll-cols .page {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+.wi-subnav-card-slider-1 .scroll-cols .page .details {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+}
+.wi-subnav-card-slider-1 .scroll-cols .page .details .link {
+	margin-top: auto;
+}
+.wi-subnav-card-slider-1 .slider {
+	align-items: stretch;
+}
+.wi-subnav-card-slider-1 .scroll-cols {
+	display: flex;
+}
+.wi-subnav-card-slider-1 .scroll-cols .page .details .description {
+	flex: 1 1 auto;
+}
+

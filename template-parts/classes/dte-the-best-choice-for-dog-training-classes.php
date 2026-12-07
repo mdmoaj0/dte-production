@@ -1,0 +1,5 @@
+<?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+?><section id="" class="wi-content-icon-simple "> <div class="container"> <div class="row justify-content-center"> <div class="col-12 wi-icon-heading mb-0"> <i class="icon fa-sharp fa-light fa-shield-dog " style="--icon-size:2.8125rem"></i> <h2 class="heading "> DTE: the Best Choice for Dog Training Classes </h2> <h2 class="subheading sub "> Learn How Training Classes Can Improve Your Dog&rsquo;s Life </h2> <div class="content empty-d-none"> </div> </div> <div class="col-lg-7 col-8"> <hr class="quinary" /> </div> <div class="col-12"> <p> Dog Training Elite is your top choice for dog training. We provide the tools and guidance necessary for lasting success, whether you&rsquo;re aiming to address specific behavioral issues, improve obedience, or strengthen the bond with your pet. </p> <p> Our expert trainers use proven techniques for lasting behavior improvements. With a focus on balance and personalized training, your dog will learn quickly and retain those skills over time. </p> <p> Contact us today to start seeing the benefits of professional training! </p> </div> </div> </div> </section> 
