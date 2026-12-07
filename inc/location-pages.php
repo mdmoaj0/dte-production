@@ -2158,6 +2158,9 @@ function dte_apply_location_admin( $html, $path ) {
 	if ( $stored === 'suncoast' || $slug === 'suncoast' ) {
 		$html = dte_location_reprefix( $html, 'tampa', 'suncoast' );
 	}
+	if ( $stored === 'north-boston' || $slug === 'north-boston' ) {
+		$html = dte_location_reprefix( $html, 'boston', 'north-boston' );
+	}
 
 	$fetched_city = ! empty( $GLOBALS['dte_city_document_fetched'] );
 	if ( ! $saved && $slug !== '' && $slug !== 'phoenix' && ! $fetched_city ) {
@@ -2182,7 +2185,7 @@ function dte_apply_location_admin( $html, $path ) {
 		$html = dte_apply_location_frontend( $html, $path );
 		// Shared Tampa HTML shell: retitle from the location city (Suncoast, etc.).
 		$loc_slug = function_exists( 'dte_location_slug' ) ? dte_location_slug( $location['path'] ) : '';
-		if ( in_array( $loc_slug, array( 'suncoast', 'greater-cleveland' ), true ) && function_exists( 'dte_location_heading_place' ) ) {
+		if ( in_array( $loc_slug, array( 'suncoast', 'greater-cleveland', 'north-boston' ), true ) && function_exists( 'dte_location_heading_place' ) ) {
 			$place = dte_location_heading_place( $location );
 			if ( $place !== '' ) {
 				$html = dte_location_retitle_generated( $html, 'Dog Training in ' . $place );
