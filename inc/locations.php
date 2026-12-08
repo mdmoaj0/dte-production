@@ -2449,6 +2449,12 @@ function dte_location_public_place( $location ) {
 function dte_location_point( $location ) {
 	$slug = function_exists( 'dte_location_slug' ) ? dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' ) : '';
 	$facility = function_exists( 'dte_location_public_facility_address' ) ? dte_location_public_facility_address( $location ) : '';
+	if ( $facility !== '' && function_exists( 'dte_location_facility_pin_directory' ) ) {
+		$pins = dte_location_facility_pin_directory();
+		if ( isset( $pins[ $facility ] ) ) {
+			return $pins[ $facility ];
+		}
+	}
 	if ( $slug === 'albuquerque' && $facility === '' ) {
 		return array(
 			'lat' => '35.0844',
@@ -3753,6 +3759,41 @@ function dte_location_facility_directory() {
 			$map[ $slug ] = $row[0];
 		}
 	}
+
+	return $map;
+}
+
+/**
+ * Map pins for published facility streets.
+ *
+ * Admin lat/lng is often the franchisee mailing / home line. When a studio
+ * has a public facility, the locations map and schema must use that pin.
+ * Coordinates come from the Oak GMB facility embeds (not the territory center).
+ *
+ * @return array<string, array{lat:string,lng:string}> Facility address => pin.
+ */
+function dte_location_facility_pin_directory() {
+	static $map = null;
+	if ( is_array( $map ) ) {
+		return $map;
+	}
+
+	$map = array(
+		'28921 US Hwy 19N, Clearwater, FL 33761'                   => array( 'lat' => '28.0356663', 'lng' => '-82.7376011' ),
+		'468 Gradle Drive, Suite 100, Carmel, IN 46032'            => array( 'lat' => '39.9287687', 'lng' => '-86.0952946' ),
+		'2004 Commercial Way, Green Bay, WI 54311'                 => array( 'lat' => '44.4696725', 'lng' => '-87.9833371' ),
+		'180 Apple White Drive, Katy, TX 77450'                    => array( 'lat' => '29.7826781', 'lng' => '-95.7551516' ),
+		'605 W Edison Rd, Ste. K, Mishawaka, IN 46545'             => array( 'lat' => '41.6938874', 'lng' => '-86.1905682' ),
+		'1488 Bond Street Suite 101, Naperville, IL 60563'         => array( 'lat' => '41.7941111', 'lng' => '-88.2014884' ),
+		'6839 E 40th St, Tulsa, OK 74145'                          => array( 'lat' => '36.106622', 'lng' => '-95.8994884' ),
+		'622 Virginia Drive, Orlando, FL 32803'                    => array( 'lat' => '28.5639587', 'lng' => '-81.3691529' ),
+		'8147 Staples Mill Road, Henrico, VA 23228'                => array( 'lat' => '37.43503245', 'lng' => '-77.62007755' ),
+		'1470 New State Highway, Raynham, MA 02767'                => array( 'lat' => '41.9048355', 'lng' => '-71.0111723' ),
+		'740 W College St, Springfield, MO 65806'                  => array( 'lat' => '37.208159', 'lng' => '-93.3001646' ),
+		'1562 S Tamiami Trail, Venice, FL 34293'                   => array( 'lat' => '27.0757127', 'lng' => '-82.4272181' ),
+		'4104 Okeechobee Rd, Ft. Pierce, FL 34957'                 => array( 'lat' => '27.4275653', 'lng' => '-80.368284' ),
+		'2514 River Rd Ste 108 & 109, Piedmont, SC 29673'          => array( 'lat' => '34.7642947', 'lng' => '-82.4747445' ),
+	);
 
 	return $map;
 }
