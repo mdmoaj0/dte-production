@@ -1976,6 +1976,9 @@ function dte_send_html($html, $status) {
         }
     }
     $html = dte_inject_admin_bar($html);
+    if ((int) $status === 200) {
+        $html = dte_attribution_prepare_page($html, $req);
+    }
     if (function_exists('dte_send_staging_headers')) {
         dte_send_staging_headers();
     }
@@ -2328,6 +2331,8 @@ function dte_serve_public_request() {
         dte_serve_xml_location_sitemap($sitemap_match[1]);
     }
 
+    dte_attribution_form_frame($path);
+
     $slash_redirect = dte_trailing_slash_redirect_url();
     if ($slash_redirect !== '') {
         wp_redirect($slash_redirect, 301);
@@ -2488,6 +2493,7 @@ function dte_serve_public_request() {
 }
 
 require_once __DIR__ . '/blog.php';
+require_once __DIR__ . '/form-attribution.php';
 
 add_action('send_headers', 'dte_off_hub_early', -30);
 add_action('init', 'dte_purge_offhub_caches_once', 0);
