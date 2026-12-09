@@ -1544,78 +1544,6 @@ function dte_apply_copy_standards($html) {
 }
 
 function dte_enhance_html($html) {
-    // Keep campaign attribution on same-location inquiry links.
-    if (strpos($html, 'id="dte-campaign-links"') === false) {
-        $campaign_script = <<<'DTE_CAMPAIGN_LINKS'
-<script id="dte-campaign-links" nitro-exclude>
-(function () {
-    const site = 'https://www.dogtrainingelite.com';
-    if (window.location.origin !== site) return;
-
-    const fields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-    const explicit = /^(utm_(source|medium|campaign|term|content|id|source_platform)|gclid|gbraid|wbraid|msclkid|fbclid|ttclid|dclid|gad_source|gad_campaignid)$/i;
-    const searchHosts = new Set(['google.com', 'google.ca', 'google.co.uk', 'bing.com', 'duckduckgo.com',
-        'ecosia.org', 'search.yahoo.com', 'search.brave.com']);
-    const hasExplicit = (url) => [...url.searchParams.keys()].some((key) => explicit.test(key));
-    const current = new URL(window.location.href);
-    const existing = current.searchParams.getAll('referrer_host');
-    let host;
-    if (URL.canParse(document.referrer) && !hasExplicit(current)) {
-        const referrer = new URL(document.referrer);
-        if (/^https?:$/.test(referrer.protocol) && !referrer.username && !referrer.password && !referrer.port) {
-            const candidate = referrer.origin === site
-                ? (existing.length === 1 ? existing[0] : '')
-                : referrer.hostname.replace(/^www\./, '');
-            if (searchHosts.has(candidate)) host = candidate;
-        }
-    }
-    if (host) current.searchParams.set('referrer_host', host);
-    else current.searchParams.delete('referrer_host');
-    if (current.href !== window.location.href) {
-        try { window.history.replaceState(window.history.state, '', current.href); }
-        catch { host = undefined; }
-    }
-
-    const inquiry = /^\/(?:(?<location>[a-z0-9][a-z0-9-]*)\/)?(?:contact|get-started)\/?$/;
-    function keepAttribution(event) {
-        const link = event.target?.closest?.('a[href]');
-        if (!(link instanceof HTMLAnchorElement) || link.hasAttribute('download') ||
-            !URL.canParse(link.href, window.location.href)) return;
-        const page = new URL(window.location.href);
-        const target = new URL(link.href, page);
-        const destination = inquiry.exec(target.pathname);
-        const source = inquiry.exec(page.pathname);
-        const location = source ? source.groups.location : page.pathname.split('/')[1];
-        if (target.origin !== site || !destination ||
-            (destination.groups.location || '') !== (location || '') ||
-            fields.some((field) => target.searchParams.has(field))) return;
-
-        let changed = false;
-        for (const field of fields) {
-            const values = page.searchParams.getAll(field);
-            if (values.length !== 1 || !/^[\p{L}\p{N} .,+_~()-]{1,120}$/u.test(values[0])) continue;
-            target.searchParams.set(field, values[0]);
-            changed = true;
-        }
-        const referrers = page.searchParams.getAll('referrer_host');
-        if (referrers.length === 1 && referrers[0] === host && !hasExplicit(page) && !hasExplicit(target) &&
-            !target.searchParams.has('referrer_host')) {
-            target.searchParams.set('referrer_host', host);
-            changed = true;
-        }
-        if (changed) link.href = target.href;
-    }
-    for (const event of ['pointerdown', 'click', 'auxclick', 'contextmenu']) {
-        document.addEventListener(event, keepAttribution, true);
-    }
-})();
-</script>
-DTE_CAMPAIGN_LINKS;
-        $html = preg_replace_callback('#<head\b[^>]*>#i', static function ($match) use ($campaign_script) {
-            return $match[0] . "\n" . $campaign_script;
-        }, $html, 1);
-    }
-
     $media = dte_media_base();
     $html = dte_repair_empty_payment_picture($html);
     $html = preg_replace('#/oak//+#', '/oak/', $html);
@@ -2048,6 +1976,9 @@ function dte_send_html($html, $status) {
         }
     }
     $html = dte_inject_admin_bar($html);
+    if ((int) $status === 200) {
+        $html = dte_attribution_prepare_page($html, $req);
+    }
     if (function_exists('dte_send_staging_headers')) {
         dte_send_staging_headers();
     }
@@ -2400,6 +2331,8 @@ function dte_serve_public_request() {
         dte_serve_xml_location_sitemap($sitemap_match[1]);
     }
 
+    dte_attribution_form_frame($path);
+
     $slash_redirect = dte_trailing_slash_redirect_url();
     if ($slash_redirect !== '') {
         wp_redirect($slash_redirect, 301);
@@ -2560,6 +2493,7 @@ function dte_serve_public_request() {
 }
 
 require_once __DIR__ . '/blog.php';
+require_once __DIR__ . '/form-attribution.php';
 
 add_action('send_headers', 'dte_off_hub_early', -30);
 add_action('init', 'dte_purge_offhub_caches_once', 0);
