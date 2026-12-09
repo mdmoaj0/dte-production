@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const DTE_REVIEWS_DB = '3';
+const DTE_REVIEWS_DB = '4';
 
 add_action( 'init', 'dte_reviews_install' );
 add_action( 'admin_menu', 'dte_reviews_admin_menu' );
@@ -580,7 +580,168 @@ function dte_apply_page_reviews( $html, $path ) {
 		$offset = $span[0] + strlen( $full );
 	}
 
+	// Few cards: drop mirrored "load more" expand so the same review cannot
+	// appear stacked under a truncated / expanded clone.
+	if ( $full !== '' ) {
+		$html = str_replace( 'needs-expanding', 'dte-reviews-expanded', $html );
+		$stripped = preg_replace( '#<a class="expand-btn[^<]*</a>#', '', $html );
+		if ( is_string( $stripped ) ) {
+			$html = $stripped;
+		}
+	}
+
+	// Real Google totals from imported CSV meta — rewrite existing AggregateRating only.
+	$html = dte_reviews_apply_aggregate_rating( $html, $lookup );
+
 	return $html;
+}
+
+/**
+ * Option key for per-path Google Place meta (rating + total review count).
+ *
+ * @return string
+ */
+function dte_reviews_place_meta_option() {
+	return 'dte_reviews_place_meta';
+}
+
+/**
+ * Place meta for one public path (from last import). Never calls Google.
+ *
+ * @param string $path Request / seen_on_page path.
+ * @return array{place_id?:string,place_title?:string,place_rating?:string,place_rating_count?:string}
+ */
+function dte_reviews_get_place_meta( $path ) {
+	static $all = null;
+	$path = dte_reviews_page_path( (string) $path );
+	if ( null === $all ) {
+		$all = get_option( dte_reviews_place_meta_option(), array() );
+		if ( ! is_array( $all ) ) {
+			$all = array();
+		}
+	}
+	if ( ! isset( $all[ $path ] ) || ! is_array( $all[ $path ] ) ) {
+		return array();
+	}
+	return $all[ $path ];
+}
+
+/**
+ * Merge Place meta from import rows into the option map.
+ *
+ * @param array<int, array<string, mixed>> $rows Import rows (may include place_* columns).
+ * @return void
+ */
+function dte_reviews_merge_place_meta_from_rows( $rows ) {
+	$all = get_option( dte_reviews_place_meta_option(), array() );
+	if ( ! is_array( $all ) ) {
+		$all = array();
+	}
+
+	foreach ( $rows as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		$page = dte_reviews_page_path( isset( $row['seen_on_page'] ) ? (string) $row['seen_on_page'] : '' );
+		$pid  = isset( $row['place_id'] ) ? trim( (string) $row['place_id'] ) : '';
+		if ( '' === $page || '' === $pid ) {
+			continue;
+		}
+		$count = isset( $row['place_rating_count'] ) ? trim( (string) $row['place_rating_count'] ) : '';
+		$rating = isset( $row['place_rating'] ) ? trim( (string) $row['place_rating'] ) : '';
+		$title  = isset( $row['place_title'] ) ? trim( (string) $row['place_title'] ) : '';
+		if ( '' === $count && '' === $rating ) {
+			continue;
+		}
+		$all[ $page ] = array(
+			'place_id'           => $pid,
+			'place_title'        => $title,
+			'place_rating'       => $rating,
+			'place_rating_count' => $count,
+		);
+	}
+
+	update_option( dte_reviews_place_meta_option(), $all, false );
+}
+
+/**
+ * Rewrite existing AggregateRating ratingValue / ratingCount from stored Place meta.
+ * No design changes — only JSON-LD fields that already exist in mirrored HTML.
+ *
+ * @param string $html Page HTML.
+ * @param string $path Lookup path used for reviews.
+ * @return string
+ */
+function dte_reviews_apply_aggregate_rating( $html, $path ) {
+	if ( ! is_string( $html ) || '' === $html ) {
+		return $html;
+	}
+	$meta = dte_reviews_get_place_meta( $path );
+	if ( ! $meta ) {
+		return $html;
+	}
+	$count  = isset( $meta['place_rating_count'] ) ? trim( (string) $meta['place_rating_count'] ) : '';
+	$rating = isset( $meta['place_rating'] ) ? trim( (string) $meta['place_rating'] ) : '';
+	if ( '' === $count && '' === $rating ) {
+		return $html;
+	}
+	if ( '' !== $count && ! preg_match( '/^\d+$/', $count ) ) {
+		$count = '';
+	}
+	if ( '' !== $rating && ! preg_match( '/^\d+(\.\d+)?$/', $rating ) ) {
+		$rating = '';
+	}
+	if ( '' === $count && '' === $rating ) {
+		return $html;
+	}
+
+	$needle = '"@type": "AggregateRating"';
+	$at     = strpos( $html, $needle );
+	if ( false === $at ) {
+		$needle = '"@type":"AggregateRating"';
+		$at     = strpos( $html, $needle );
+	}
+	if ( false === $at ) {
+		return $html;
+	}
+
+	// Bound to the AggregateRating object only (avoid scanning the whole document).
+	$start = strrpos( substr( $html, 0, $at ), '{' );
+	if ( false === $start ) {
+		return $html;
+	}
+	$end = function_exists( 'dte_json_object_end' ) ? dte_json_object_end( $html, $start ) : false;
+	if ( false === $end || $end <= $start || ( $end - $start ) > 800 ) {
+		// Fallback: small slice after the type marker.
+		$end = min( strlen( $html ), $at + 400 );
+		$start = $at;
+	}
+
+	$block = substr( $html, $start, $end - $start );
+	$orig  = $block;
+
+	if ( '' !== $rating ) {
+		$block = preg_replace(
+			'/"ratingValue"\s*:\s*"?[\d.]+"?/',
+			'"ratingValue": ' . $rating,
+			$block,
+			1
+		);
+	}
+	if ( '' !== $count ) {
+		$block = preg_replace(
+			'/"ratingCount"\s*:\s*"?\d+"?/',
+			'"ratingCount": "' . $count . '"',
+			$block,
+			1
+		);
+	}
+
+	if ( ! is_string( $block ) || $block === $orig ) {
+		return $html;
+	}
+
+	return substr( $html, 0, $start ) . $block . substr( $html, $end );
 }
 
 /**
@@ -705,21 +866,21 @@ function dte_reviews_for_path( $path ) {
 
 	if ( '/about/reviews' === $path ) {
 		$rows = $wpdb->get_results(
-			"SELECT * FROM {$table} WHERE rating = 5 ORDER BY reviewed_at DESC, id DESC LIMIT 5",
+			"SELECT * FROM {$table} WHERE rating = 5 ORDER BY reviewed_at DESC, id DESC LIMIT 40",
 			ARRAY_A
 		);
-		return dte_reviews_shape_rows( $rows );
+		return dte_reviews_public_subset( dte_reviews_shape_rows( $rows ) );
 	}
 
 	$rows = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT * FROM {$table} WHERE seen_on_page = %s AND rating = 5 ORDER BY reviewed_at DESC, id DESC LIMIT 5",
+			"SELECT * FROM {$table} WHERE seen_on_page = %s AND rating = 5 ORDER BY reviewed_at DESC, id DESC LIMIT 40",
 			$path
 		),
 		ARRAY_A
 	);
 	if ( is_array( $rows ) && $rows ) {
-		return dte_reviews_shape_rows( $rows );
+		return dte_reviews_public_subset( dte_reviews_shape_rows( $rows ) );
 	}
 
 	if ( function_exists( 'dte_match_location_prefix' ) && dte_match_location_prefix( $path ) ) {
@@ -727,11 +888,11 @@ function dte_reviews_for_path( $path ) {
 	}
 
 	$rows = $wpdb->get_results(
-		"SELECT * FROM {$table} WHERE seen_on_page = '/' AND rating = 5 ORDER BY reviewed_at DESC, id DESC LIMIT 5",
+		"SELECT * FROM {$table} WHERE seen_on_page = '/' AND rating = 5 ORDER BY reviewed_at DESC, id DESC LIMIT 40",
 		ARRAY_A
 	);
 
-	return dte_reviews_shape_rows( $rows );
+	return dte_reviews_public_subset( dte_reviews_shape_rows( $rows ) );
 }
 
 /**
@@ -742,11 +903,27 @@ function dte_reviews_for_path( $path ) {
  */
 function dte_reviews_public_subset( $reviews ) {
 	$picked = array();
+	$seen   = array();
 	foreach ( $reviews as $review ) {
 		if ( (int) $review['rating'] !== 5 ) {
 			continue;
 		}
-		$picked[] = $review;
+		$author = strtolower( trim( (string) ( $review['author'] ?? '' ) ) );
+		$body   = strtolower( trim( (string) ( $review['body'] ?? '' ) ) );
+		$body   = preg_replace( '/\s+/', ' ', $body );
+		// Dedupe on author+body prefix so the same Google review cannot render twice.
+		$key = md5( $author . '|' . substr( (string) $body, 0, 160 ) );
+		if ( $body === '' || isset( $seen[ $key ] ) ) {
+			continue;
+		}
+		if ( $author !== '' ) {
+			if ( isset( $seen[ 'a:' . $author ] ) ) {
+				continue;
+			}
+			$seen[ 'a:' . $author ] = true;
+		}
+		$seen[ $key ] = true;
+		$picked[]     = $review;
 	}
 
 	usort(
@@ -1172,6 +1349,11 @@ function dte_reviews_import_rows( $rows ) {
 		$data['menu_order'] = (int) $wpdb->get_var( "SELECT MAX(menu_order) FROM {$table}" ) + 1;
 		$wpdb->insert( $table, $data, array( '%s', '%d', '%s', '%s', '%s', '%d' ) );
 		++$added;
+	}
+
+	// Cache Google Place totals per path (from CSV place_* columns). No live API.
+	if ( function_exists( 'dte_reviews_merge_place_meta_from_rows' ) ) {
+		dte_reviews_merge_place_meta_from_rows( $rows );
 	}
 
 	return array(

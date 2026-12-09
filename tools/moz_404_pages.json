@@ -1,0 +1,2927 @@
+[
+    {
+        "url": "https://www.dogtrainingelite.com/charlotte ",
+        "path": "/charlotte ",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/charlotte",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/service-dog/service-and-therapy-dog-training/emotional-support-animal",
+        "path": "/training/service-dog/service-and-therapy-dog-training/emotional-support-animal",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/service-dog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/west-palm-beach/blog?p=2",
+        "path": "/west-palm-beach/blog?p=2",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/palm-beach-county/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/training/service-dog.",
+        "path": "/salt-lake-city/training/service-dog.",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/training/service-dog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/in-home-training/in-home-dog-trainer/classical-conditioning/training-with-ecollar",
+        "path": "/training/in-home-training/in-home-dog-trainer/classical-conditioning/training-with-ecollar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?post=dog-training-franchise-opens-denver",
+        "path": "/franchise/research/blog?post=dog-training-franchise-opens-denver",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/privacy-policy",
+        "path": "/privacy-policy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/about",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/st-george/blog?post=false-service-and-support-dogs-in-utah",
+        "path": "/st-george/blog?post=false-service-and-support-dogs-in-utah",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/st-george/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/professional-dog-trainers",
+        "path": "/miami/professional-dog-trainers",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/cities-we-serve/avondale-dog-training?",
+        "path": "/phoenix/cities-we-serve/avondale-dog-training?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/cities-we-serve/avondale-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-haven/free-evaluation",
+        "path": "/new-haven/free-evaluation",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/connecticut/get-started",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/about/real-stories?stories-i=431",
+        "path": "/about/real-stories?stories-i=431",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/about/reviews",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/utah-county/cities-we-serve/orem-dog-training?",
+        "path": "/utah-county/cities-we-serve/orem-dog-training?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/utah-county/cities-we-serve/orem-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/training/personal-dog-trainer/strengthen-bond-dog-training",
+        "path": "/tooele-valley/training/personal-dog-trainer/strengthen-bond-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/lexington/training/page path not found",
+        "path": "/lexington/training/page path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/lexington/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=how-to-help-your-dog-if-overheated",
+        "path": "/miami/blog?post=how-to-help-your-dog-if-overheated",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/des-moines/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/des-moines/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/des-moines/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/sarasota/about/in-the-community/contact",
+        "path": "/sarasota/about/in-the-community/contact",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/sarasota/contact",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/cities-we-serve/dog-training-erda?",
+        "path": "/tooele-valley/cities-we-serve/dog-training-erda?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/cities-we-serve/dog-training-erda",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/news?blog-i=524",
+        "path": "/salt-lake-city/news?blog-i=524",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/puppy/puppy-trainers-near-me",
+        "path": "/training/puppy/puppy-trainers-near-me",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cities-we-serve/dog-training-banning-lewis-ranch",
+        "path": "/cities-we-serve/dog-training-banning-lewis-ranch",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/atlanta/training/page path not found",
+        "path": "/atlanta/training/page path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/houston/contact/north-east-houston",
+        "path": "/houston/contact/north-east-houston",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/houston/contact?location=north-east-houston",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/fort-worth/highland-village-tx-dog-trainer",
+        "path": "/fort-worth/highland-village-tx-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/fort-worth/cities-we-serve/highland-village-tx-dog-trainer",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/spartanburg/training/positive-reinforcement-dog-training",
+        "path": "/spartanburg/training/positive-reinforcement-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/spartanburg/training/obedience/positive-reinforcement",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/learn-more/dog-training-programs/obedience/dog-obedience-training/basic-commands",
+        "path": "/learn-more/dog-training-programs/obedience/dog-obedience-training/basic-commands",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/how-to-train-a-puppy-to-lie-down",
+        "path": "/how-to-train-a-puppy-to-lie-down",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/metro-detroit/events/promo/print-event-promo",
+        "path": "/metro-detroit/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/metro-detroit",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/austin/training/facility-training/{fran_google_plus_id}",
+        "path": "/austin/training/facility-training/{fran_google_plus_id}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/austin/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/professional-dog-trainers/hire-a-dog-trainer",
+        "path": "/miami/professional-dog-trainers/hire-a-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/miami/professional-dog-trainers",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/houston/training/\"/franchise\"",
+        "path": "/houston/training/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/houston/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/training/personal-protection",
+        "path": "/miami/training/personal-protection",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=back-to-school-for-dogs",
+        "path": "/miami/blog?post=back-to-school-for-dogs",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=benefits-of-dog-ownership",
+        "path": "/miami/blog?post=benefits-of-dog-ownership",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/petsafe-yard-park-remote-dog-trainer-review-best-selling-and-highest-rated-dog-training-collar",
+        "path": "/petsafe-yard-park-remote-dog-trainer-review-best-selling-and-highest-rated-dog-training-collar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/port-st-lucie/events/promo",
+        "path": "/port-st-lucie/events/promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/port-st-lucie",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/corpus-christi/blog?post=gift-ideas-for-your-dog-fran",
+        "path": "/corpus-christi/blog?post=gift-ideas-for-your-dog-fran",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/corpus-christi/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=prepare-your-dog-for-spring",
+        "path": "/miami/blog?post=prepare-your-dog-for-spring",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/learn-more/dog-training-programs/obedience/dog-obedience-training/obedience-training-near-me",
+        "path": "/learn-more/dog-training-programs/obedience/dog-obedience-training/obedience-training-near-me",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/scottsdale/training/personal-dog-trainer",
+        "path": "/scottsdale/training/personal-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/scottsdale/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/fitchburg/blog?post=how-service-dogs-improve-the-lives-of-children-with-autism",
+        "path": "/fitchburg/blog?post=how-service-dogs-improve-the-lives-of-children-with-autism",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/fitchburg/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?post=better-franchise-option",
+        "path": "/franchise/research/blog?post=better-franchise-option",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/training/obedience/dog-obedience-basics",
+        "path": "/phoenix/training/obedience/dog-obedience-basics",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/asheville/blog?post=fake-service-dogs",
+        "path": "/asheville/blog?post=fake-service-dogs",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/asheville/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-braunfels/dog-trainer-ecollar",
+        "path": "/new-braunfels/dog-trainer-ecollar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/new-braunfels/about/in-the-community/e-collar-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/learn-more/dog-training-programs/therapy-animal/therapy-animal-faqs",
+        "path": "/learn-more/dog-training-programs/therapy-animal/therapy-animal-faqs",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/therapy-dog-training-program",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/service-dog/{fran_gmb_url}",
+        "path": "/training/service-dog/{fran_gmb_url}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/service-dog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/des-moines/training/facility-training/puppy-class",
+        "path": "/des-moines/training/facility-training/puppy-class",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/des-moines/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/oklahoma-city/blog?post=dog-sitting-or-boarding",
+        "path": "/oklahoma-city/blog?post=dog-sitting-or-boarding",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/oklahoma-city/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/boulderpage path not found",
+        "path": "/boulderpage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/boulder",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/corpus-christi/blog?post=signs-of-seasonal-allergies-dogs",
+        "path": "/corpus-christi/blog?post=signs-of-seasonal-allergies-dogs",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/corpus-christi/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/panama-city/850-829-4364",
+        "path": "/panama-city/850-829-4364",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/panama-city",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/{fran_facebook_url}",
+        "path": "/{fran_facebook_url}",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/search",
+        "path": "/salt-lake-city/search",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/orlando/training/\"/franchise\"",
+        "path": "/orlando/training/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/orlando/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=quarantined-with-a-naughty-dog-tips",
+        "path": "/miami/blog?post=quarantined-with-a-naughty-dog-tips",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/dallas/training/puppy/how-to-train-a-puppy",
+        "path": "/dallas/training/puppy/how-to-train-a-puppy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/dallas/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/training/k9-training",
+        "path": "/miami/training/k9-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/miami/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kenosha/blog?post=gift-ideas-for-your-dog-fran",
+        "path": "/kenosha/blog?post=gift-ideas-for-your-dog-fran",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/kenosha/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/nashville/615-314-8514",
+        "path": "/nashville/615-314-8514",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/nashville",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/charleston/blog?post=ways-to-prepare-your-dog-for-spring",
+        "path": "/charleston/blog?post=ways-to-prepare-your-dog-for-spring",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/charleston/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/atlanta/training/\"/franchise\"",
+        "path": "/atlanta/training/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/st-george/training/puppy/puppy-webinar",
+        "path": "/st-george/training/puppy/puppy-webinar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/st-george/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/news?post=fun-facts-about-dogs",
+        "path": "/news?post=fun-facts-about-dogs",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/scottsdale/fountain-hills-dog-training",
+        "path": "/scottsdale/fountain-hills-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/scottsdale/cities-we-serve/fountain-hills-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/austin/training/service-dog/service-dogs-for-veterans/service-and-therapy-dog-training",
+        "path": "/austin/training/service-dog/service-dogs-for-veterans/service-and-therapy-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/austin/training/service-dog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/pensacola-fl",
+        "path": "/pensacola-fl",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/pensacola",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/mesapage path not found",
+        "path": "/mesapage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/mesa",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/dallas/mesquite-tx-dog-trainer",
+        "path": "/dallas/mesquite-tx-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/dallas/cities-we-serve/mesquite-tx-dog-trainer",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/des-moines/training/facility-training/elite-training-camp",
+        "path": "/des-moines/training/facility-training/elite-training-camp",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/des-moines/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/events/promo/print-event-promo",
+        "path": "/tooele-valley/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/durham/dog-training-carrboro",
+        "path": "/durham/dog-training-carrboro",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/durham/cities-we-serve/dog-training-carrboro",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/scottsdale/training/obedience/dog-obedience-basics",
+        "path": "/scottsdale/training/obedience/dog-obedience-basics",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/scottsdale/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/training/in-home-training/in-home-dog-trainers-near-me",
+        "path": "/gilbert/training/in-home-training/in-home-dog-trainers-near-me",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/chattanooga/cities-we-serve/dog-training-birchwood",
+        "path": "/chattanooga/cities-we-serve/dog-training-birchwood",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?p=8",
+        "path": "/franchise/research/blog?p=8",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/louisville/events/promo/print-event-promo",
+        "path": "/louisville/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/louisville",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cities-we-serve/dog-training-gleneagle",
+        "path": "/cities-we-serve/dog-training-gleneagle",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/colorado-springs/about/reviews/leave-a-review",
+        "path": "/colorado-springs/about/reviews/leave-a-review",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/colorado-springs/about/reviews",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kansas-citypage path not found",
+        "path": "/kansas-citypage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/kansas-city",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/scottsdale/training/elite-training-camp",
+        "path": "/scottsdale/training/elite-training-camp",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/scottsdale/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/panama-citypage path not found",
+        "path": "/panama-citypage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/panama-city",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/houston/jersey-village",
+        "path": "/houston/jersey-village",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/mesa/dog-training-gold-canyon",
+        "path": "/mesa/dog-training-gold-canyon",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/mesa/cities-we-serve/dog-training-gold-canyon",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/privacy-policy",
+        "path": "/phoenix/privacy-policy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/about",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=why-choose-in-home-dog-trainers",
+        "path": "/miami/blog?post=why-choose-in-home-dog-trainers",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/cities-we-serve/dog-training-vernon?",
+        "path": "/tooele-valley/cities-we-serve/dog-training-vernon?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/cities-we-serve/dog-training-vernon",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/raleigh/dog-training-clayton",
+        "path": "/raleigh/dog-training-clayton",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/raleigh/cities-we-serve/dog-training-clayton",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/salt-lake-city/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/las-vegas/classes/puppy/\"/franchise\"",
+        "path": "/las-vegas/classes/puppy/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/las-vegas/classes/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/puppy-training-classes",
+        "path": "/puppy-training-classes",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/utah-county/news?p=4",
+        "path": "/utah-county/news?p=4",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/utah-county/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/training/page path not found",
+        "path": "/tooele-valley/training/page path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/las-vegas/\"/franchise\"",
+        "path": "/las-vegas/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/las-vegas",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/boston/about/\"/franchise\"",
+        "path": "/boston/about/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/boston/about",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/dog-on-the-bed",
+        "path": "/dog-on-the-bed",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cobb-county/cities-we-serve/dog-training-roswell?",
+        "path": "/cobb-county/cities-we-serve/dog-training-roswell?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/cities-we-serve/dog-training-roswell",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/training/puppy/puppy-socialization-classes",
+        "path": "/miami/training/puppy/puppy-socialization-classes",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/miami/classes/puppy/socialization",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/training/service-dog/emotional-support-animal/therapy-dog-training",
+        "path": "/miami/training/service-dog/emotional-support-animal/therapy-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/miami/training/therapy-dog-training-program",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/house-training-a-dog",
+        "path": "/house-training-a-dog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/behavior-solutions/potty-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/boston/training/obedience/\"/franchise\"",
+        "path": "/boston/training/obedience/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/boston/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/san-antonio/news?p=2",
+        "path": "/san-antonio/news?p=2",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/san-antonio/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/dallas/training/facility-training/elite-training-camp",
+        "path": "/dallas/training/facility-training/elite-training-camp",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/dallas/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/durham/dog-training-oak-grove",
+        "path": "/durham/dog-training-oak-grove",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/durham/cities-we-serve/dog-training-oak-grove",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/bridgewater/training",
+        "path": "/bridgewater/training",
+        "status": "Done",
+        "category": "Already live",
+        "live": "https://www.dogtrainingelite.com/bridgewater/training",
+        "note": "Route already in the theme",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/west-tampa/pricing",
+        "path": "/west-tampa/pricing",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tampa/pricing",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/wilmington/training/training/obedience/classical-conditioning",
+        "path": "/wilmington/training/training/obedience/classical-conditioning",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kentuckiana/cities-we-serve/memphis-in",
+        "path": "/kentuckiana/cities-we-serve/memphis-in",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-haven/sitemap",
+        "path": "/new-haven/sitemap",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/connecticut/sitemap",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=how-to-recognize-signs-of-stress-in-your-dog-fran",
+        "path": "/miami/blog?post=how-to-recognize-signs-of-stress-in-your-dog-fran",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/st-louis/training/puppy/puppy-evaluation",
+        "path": "/st-louis/training/puppy/puppy-evaluation",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/st-louis/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/dallas/professional-dog-trainers/doberman-training",
+        "path": "/dallas/professional-dog-trainers/doberman-training",
+        "status": "Done",
+        "category": "Already live",
+        "live": "https://www.dogtrainingelite.com/dallas/professional-dog-trainers/doberman-training",
+        "note": "Route already in the theme",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/frisco/blog?post=ease-your-dogs-separation-anxiety-when-you-travel",
+        "path": "/frisco/blog?post=ease-your-dogs-separation-anxiety-when-you-travel",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/frisco/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/{fran_facebook_url}",
+        "path": "/salt-lake-city/{fran_facebook_url}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/training/off-leash-dog-training",
+        "path": "/miami/training/off-leash-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/miami/training/obedience/off-leash",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/connecticut/blog?post=ideas-get-dog-active-spring",
+        "path": "/connecticut/blog?post=ideas-get-dog-active-spring",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/connecticut/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/news?blog-i=524",
+        "path": "/phoenix/news?blog-i=524",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/training/elite-training-camp",
+        "path": "/gilbert/training/elite-training-camp",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/obedience/{fran_yelp_url}",
+        "path": "/training/obedience/{fran_yelp_url}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/utah-county/training/therapy-animal",
+        "path": "/utah-county/training/therapy-animal",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/utah-county/training/therapy-dog-training-program",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/columbia-sc/training/puppy-webinar",
+        "path": "/columbia-sc/training/puppy-webinar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/columbia-sc/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/denver-co",
+        "path": "/denver-co",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/denver",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/training/therapy-animal",
+        "path": "/gilbert/training/therapy-animal",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert/training/therapy-dog-training-program",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/atlanta/about/\"/franchise\"",
+        "path": "/atlanta/about/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/about",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/west-palm-beach/about/faqs",
+        "path": "/west-palm-beach/about/faqs",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/palm-beach-county/about/faqs",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/training/puppy/how-to-train-a-puppy",
+        "path": "/salt-lake-city/training/puppy/how-to-train-a-puppy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/springfield/blog?post=benefits-of-dog-ownership",
+        "path": "/springfield/blog?post=benefits-of-dog-ownership",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/springfield/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/savannah/training/service-dog/service-dogs-for-veterans/service-and-therapy-dog-training",
+        "path": "/savannah/training/service-dog/service-dogs-for-veterans/service-and-therapy-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/savannah/training/service-dog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cleveland/training/service-dog/medical-response-dog-training/\"/franchise\"",
+        "path": "/cleveland/training/service-dog/medical-response-dog-training/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/cleveland/training/service-dog/medical-response-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/nashville/training/page path not found",
+        "path": "/nashville/training/page path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/nashville/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cobbcounty",
+        "path": "/cobbcounty",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/utah-county/training/in-home-training/private-dog-trainers-near-me",
+        "path": "/utah-county/training/in-home-training/private-dog-trainers-near-me",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/utah-county/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/austin/{fran_google_plus_id}",
+        "path": "/austin/{fran_google_plus_id}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/austin",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/west-palm-beach/blog",
+        "path": "/west-palm-beach/blog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/palm-beach-county/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/utah-county/training/service-dog/seizure-alert-dog-training",
+        "path": "/utah-county/training/service-dog/seizure-alert-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/utah-county/training/service-dog/medical-response-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/spartanburg/training/in-home-training/professional-dog-trainers",
+        "path": "/spartanburg/training/in-home-training/professional-dog-trainers",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/spartanburg/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/about/reviews/reviews",
+        "path": "/salt-lake-city/about/reviews/reviews",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/about/reviews",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cobbcounty/pricing",
+        "path": "/cobbcounty/pricing",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/pricing",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/entrenadores-de-perros",
+        "path": "/training/entrenadores-de-perros",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/north-east-houston/contact",
+        "path": "/north-east-houston/contact",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/houston/contact?location=north-east-houston",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-braunfels/privacy-policy",
+        "path": "/new-braunfels/privacy-policy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/new-braunfels/about",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/richmond/804-944-8500",
+        "path": "/richmond/804-944-8500",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/richmond",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/west-palm-beach/training/service-dog/autism-support",
+        "path": "/west-palm-beach/training/service-dog/autism-support",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/palm-beach-county/training/service-dog/autism-support",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/minneapolis/763-342-9250",
+        "path": "/minneapolis/763-342-9250",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/minneapolis",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/training/obedience/basic-commands",
+        "path": "/gilbert/training/obedience/basic-commands",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/training/puppy/how-to-train-a-puppy",
+        "path": "/miami/training/puppy/how-to-train-a-puppy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/miami/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/scottsdale/training/facility-training/private-essentials",
+        "path": "/scottsdale/training/facility-training/private-essentials",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/scottsdale/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-braunfels/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/new-braunfels/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/new-braunfels/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/corpus-christi-tx",
+        "path": "/corpus-christi-tx",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/corpus-christi",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?post=winter-activities-to-enjoy-with-your-dog",
+        "path": "/franchise/research/blog?post=winter-activities-to-enjoy-with-your-dog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-braunfels/training/facility-training/private-essentials",
+        "path": "/new-braunfels/training/facility-training/private-essentials",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/new-braunfels/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/baton-rouge/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/baton-rouge/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/baton-rouge/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/cities-we-serve/dog-training-stansbury-park?",
+        "path": "/tooele-valley/cities-we-serve/dog-training-stansbury-park?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/cities-we-serve/dog-training-stansbury-park",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/annapolis/blog?post=dog-vaccination",
+        "path": "/annapolis/blog?post=dog-vaccination",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/annapolis/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/fort-collins/blog?post=safer-home-for-your-dog",
+        "path": "/fort-collins/blog?post=safer-home-for-your-dog",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/fort-collins/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/park-city/training/page path not found",
+        "path": "/park-city/training/page path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/park-city/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/des-moines/training/service-dog/service-dogs-for-veterans/service-and-therapy-dog-training",
+        "path": "/des-moines/training/service-dog/service-dogs-for-veterans/service-and-therapy-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/des-moines/training/service-dog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/training/facility-lessons",
+        "path": "/salt-lake-city/training/facility-lessons",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/denver/cities-we-serve/dog-training-douglas-county?",
+        "path": "/denver/cities-we-serve/dog-training-douglas-county?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/denver/cities-we-serve/dog-training-douglas-county",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/frisco/ess",
+        "path": "/frisco/ess",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/frisco",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/boston/behavior-solutions/\"/franchise\"",
+        "path": "/boston/behavior-solutions/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/boston/behavior-solutions",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/pensacola/850-990-4364",
+        "path": "/pensacola/850-990-4364",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/pensacola",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/page path not found?post=dog-training-business-owner-brings-vet-a-new-bff",
+        "path": "/page path not found?post=dog-training-business-owner-brings-vet-a-new-bff",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/page path not found",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/denver/{back_href}",
+        "path": "/denver/{back_href}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/denver",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tampa/training/page path not found",
+        "path": "/tampa/training/page path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tampa/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=license-your-dog",
+        "path": "/miami/blog?post=license-your-dog",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/san-antonio/210-723-5288",
+        "path": "/san-antonio/210-723-5288",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/san-antonio",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/des-moines/training/puppy/how-to-train-a-puppy",
+        "path": "/des-moines/training/puppy/how-to-train-a-puppy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/des-moines/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/san-antonio/training/obedience/obedience-training-near-me",
+        "path": "/san-antonio/training/obedience/obedience-training-near-me",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/san-antonio/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?post=former-mba-new-dog-franchise",
+        "path": "/franchise/research/blog?post=former-mba-new-dog-franchise",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/corpus-christi/blog?post=maynard-dog-training",
+        "path": "/corpus-christi/blog?post=maynard-dog-training",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/corpus-christi/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/atlanta/training/puppy/puppy-webinar",
+        "path": "/atlanta/training/puppy/puppy-webinar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/durham/dog-training-genlee",
+        "path": "/durham/dog-training-genlee",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/durham/cities-we-serve/dog-training-genlee",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?p=2",
+        "path": "/miami/blog?p=2",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?p=3",
+        "path": "/franchise/research/blog?p=3",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooelevalley/training/group-classes",
+        "path": "/tooelevalley/training/group-classes",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/training/group-classes",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/baltimore/training/service-dog/service-dogs-for-veterans",
+        "path": "/baltimore/training/service-dog/service-dogs-for-veterans",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/baltimore/training/service-dog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/san-antonio/training/service-dog/diabetic-alert-service-dog/faqs",
+        "path": "/san-antonio/training/service-dog/diabetic-alert-service-dog/faqs",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/san-antonio/training/service-dog/medical-response-dog-training/diabetic-alert",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/fort-worth/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/fort-worth/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/fort-worth/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/fort-worth/events/promo/print-event-promo",
+        "path": "/fort-worth/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/fort-worth",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/san-antonio/news",
+        "path": "/san-antonio/news",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/san-antonio/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/boston-ma/training/group-classes",
+        "path": "/boston-ma/training/group-classes",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/boston/training/group-classes",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/south-hillsborough/hometown-hero",
+        "path": "/south-hillsborough/hometown-hero",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tampa/about/in-the-community/military-retired-vet-programs",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/training/facility-training/elite-training-camp",
+        "path": "/gilbert/training/facility-training/elite-training-camp",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog",
+        "path": "/franchise/research/blog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miamipage path not found",
+        "path": "/miamipage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/miami",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/search",
+        "path": "/phoenix/search",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/orlando/behavior-solutions/\"/franchise\"",
+        "path": "/orlando/behavior-solutions/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/orlando/behavior-solutions",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/utah-county/training/in-home-training/in-home-dog-trainers-near-me",
+        "path": "/utah-county/training/in-home-training/in-home-dog-trainers-near-me",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/utah-county/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/west-palm-beach/training/puppy-webinar",
+        "path": "/west-palm-beach/training/puppy-webinar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/palm-beach-county/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/south-hillsborough/ess",
+        "path": "/south-hillsborough/ess",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tampa",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/+dogtrainingeliteinc",
+        "path": "/+dogtrainingeliteinc",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=proven-benefits-of-dog-ownership",
+        "path": "/miami/blog?post=proven-benefits-of-dog-ownership",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/fort-worth/ess",
+        "path": "/fort-worth/ess",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/fort-worth",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/manchesterpage path not found",
+        "path": "/manchesterpage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/manchester",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/worcester/508-290-0363",
+        "path": "/worcester/508-290-0363",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/worcester",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/utah-county/training/puppy/potty-training",
+        "path": "/utah-county/training/puppy/potty-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/utah-county/behavior-solutions/potty-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/fitchburg/978-480-6298",
+        "path": "/fitchburg/978-480-6298",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/fitchburg",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/training/in-home-training/private-dog-trainers-near-me",
+        "path": "/gilbert/training/in-home-training/private-dog-trainers-near-me",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/jacksonville/professional-dog-trainers/golden-doodle-dog-training",
+        "path": "/jacksonville/professional-dog-trainers/golden-doodle-dog-training",
+        "status": "Done",
+        "category": "Already live",
+        "live": "https://www.dogtrainingelite.com/jacksonville/professional-dog-trainers/golden-doodle-dog-training",
+        "note": "Route already in the theme",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/okc/contact",
+        "path": "/okc/contact",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/oklahoma-city/contact",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/therapy-animal",
+        "path": "/training/therapy-animal",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/therapy-dog-training-program",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/spartanburg/864-920-3647",
+        "path": "/spartanburg/864-920-3647",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/spartanburg",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-haven/events",
+        "path": "/new-haven/events",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/connecticut",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tampa/about/in-the-community/\"/franchise\"",
+        "path": "/tampa/about/in-the-community/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tampa/about/in-the-community",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-braunfels/cities-we-serve/cibolo-dog-training?",
+        "path": "/new-braunfels/cities-we-serve/cibolo-dog-training?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/new-braunfels/cities-we-serve/cibolo-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/charlotte/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/charlotte/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/charlotte/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/anthem-dog-training",
+        "path": "/phoenix/anthem-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/cities-we-serve/anthem-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/dallas-fort-worth-tx",
+        "path": "/dallas-fort-worth-tx",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/dallas",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/sarasota/training/training/obedience/classical-conditioning",
+        "path": "/sarasota/training/training/obedience/classical-conditioning",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/denver/training/puppy/start-puppy-training",
+        "path": "/denver/training/puppy/start-puppy-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/denver/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/training/facility-lessons",
+        "path": "/phoenix/training/facility-lessons",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/pittsburgh-pa",
+        "path": "/pittsburgh-pa",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/pittsburgh",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/events/promo/print-event-promo",
+        "path": "/phoenix/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/mesa/about/reviews/leave-a-review",
+        "path": "/mesa/about/reviews/leave-a-review",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/mesa/about/reviews",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/corpus-christi/training/obedience}",
+        "path": "/corpus-christi/training/obedience}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/corpus-christi/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/anxiety-aggression/{fran_google_plus_id}",
+        "path": "/training/anxiety-aggression/{fran_google_plus_id}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/anxiety-aggression",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/dog-trainer",
+        "path": "/gilbert/dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/greenvillepage path not found",
+        "path": "/greenvillepage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/greenville",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?p=11",
+        "path": "/miami/blog?p=11",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/training/obedience/dog-obedience-basics",
+        "path": "/tooele-valley/training/obedience/dog-obedience-basics",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?post=back-to-school-dog-training-tips",
+        "path": "/franchise/research/blog?post=back-to-school-dog-training-tips",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/dallas/waxahachie-tx-dog-trainer",
+        "path": "/dallas/waxahachie-tx-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/dallas/cities-we-serve/waxahachie-tx-dog-trainer",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/training/service-dog/seizure-alert-dog-training",
+        "path": "/salt-lake-city/training/service-dog/seizure-alert-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/training/service-dog/medical-response-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/chicago/blog?post=thanksgiving-treats-for-your-dog",
+        "path": "/chicago/blog?post=thanksgiving-treats-for-your-dog",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/chicago/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/san-antonio/training/facility-training/elite-training-camp",
+        "path": "/san-antonio/training/facility-training/elite-training-camp",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/san-antonio/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/st-louis/training/puppy/how-to-train-a-puppy",
+        "path": "/st-louis/training/puppy/how-to-train-a-puppy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/st-louis/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/news?blog-i=528",
+        "path": "/salt-lake-city/news?blog-i=528",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/raleigh/events/promo/print-event-promo",
+        "path": "/raleigh/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/raleigh",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/nashville/blog?post=quarantined-with-a-naughty-dog-tips",
+        "path": "/nashville/blog?post=quarantined-with-a-naughty-dog-tips",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/nashville/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kenosha/cities-we-serve/glenview-il-dog-trainer",
+        "path": "/kenosha/cities-we-serve/glenview-il-dog-trainer",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/dog-training-el-mirage",
+        "path": "/phoenix/dog-training-el-mirage",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/cities-we-serve/dog-training-el-mirage",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/about/about",
+        "path": "/about/about",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/about",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/anxiety-aggression/aggressive-dog-training",
+        "path": "/training/anxiety-aggression/aggressive-dog-training",
+        "status": "Done",
+        "category": "Already live",
+        "live": "https://www.dogtrainingelite.com/training/anxiety-aggression/aggressive-dog-training",
+        "note": "Route already in the theme",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cobb-county/cities-we-serve/dog-training-north-atlanta?",
+        "path": "/cobb-county/cities-we-serve/dog-training-north-atlanta?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/cities-we-serve/dog-training-north-atlanta",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cincinnati&location-a=cincinnati-east",
+        "path": "/cincinnati&location-a=cincinnati-east",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/san-antonio/news?p=4",
+        "path": "/san-antonio/news?p=4",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/san-antonio/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kansas-city/events/promo/print-event-promo",
+        "path": "/kansas-city/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/kansas-city",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/milwaukee/training/puppy/puppy-evaluation",
+        "path": "/milwaukee/training/puppy/puppy-evaluation",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/milwaukee/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/news?author=12",
+        "path": "/news?author=12",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?post=therapy-training",
+        "path": "/franchise/research/blog?post=therapy-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/obedience/dog-obedience-training/faqs",
+        "path": "/training/obedience/dog-obedience-training/faqs",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/dog-tricks",
+        "path": "/dog-tricks",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/lake-countypage path not found",
+        "path": "/lake-countypage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/lake-county",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/durham/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/durham/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/durham/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/boulder-co/contact",
+        "path": "/boulder-co/contact",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/boulder/contact",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?post=prepare-your-dog-for-spring",
+        "path": "/franchise/research/blog?post=prepare-your-dog-for-spring",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/chattanoogapage path not found",
+        "path": "/chattanoogapage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/chattanooga",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/blog?post=can-dogs-have-pumpkin-pie-near-you",
+        "path": "/phoenix/blog?post=can-dogs-have-pumpkin-pie-near-you",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/phoenix/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kansas-city/training/page path not found",
+        "path": "/kansas-city/training/page path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/kansas-city/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/davis-weber-county/training/puppy/puppy-webinar",
+        "path": "/davis-weber-county/training/puppy/puppy-webinar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/davis-weber-county/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/news",
+        "path": "/news",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/frisco/214-383-3391",
+        "path": "/frisco/214-383-3391",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/frisco",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/durhampage path not found",
+        "path": "/durhampage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/durham",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/about/blog",
+        "path": "/salt-lake-city/about/blog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/des-moines/training/service-dog/seizure-alert-dog-training",
+        "path": "/des-moines/training/service-dog/seizure-alert-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/des-moines/training/service-dog/medical-response-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/training/personal-dog-trainer",
+        "path": "/phoenix/training/personal-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/huntsville/events/promo/print-event-promo",
+        "path": "/huntsville/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/huntsville",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/denver/training/obedience/dog-obedience-training",
+        "path": "/denver/training/obedience/dog-obedience-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/denver/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/philadelphia/about/\"/franchise\"",
+        "path": "/philadelphia/about/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/philadelphia/about",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/cities-we-serve/dog-training-herriman?",
+        "path": "/salt-lake-city/cities-we-serve/dog-training-herriman?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/cities-we-serve/dog-training-herriman",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/news?author=17",
+        "path": "/news?author=17",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/huntsville&gclid=eaiaiqobchmitplzic26ggmvcy7uar2iua5seaayasaaeglsq_d_bwe",
+        "path": "/huntsville&gclid=eaiaiqobchmitplzic26ggmvcy7uar2iua5seaayasaaeglsq_d_bwe",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/panama-city/blog?post=why-is-my-dog-aggressive-training",
+        "path": "/panama-city/blog?post=why-is-my-dog-aggressive-training",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/panama-city/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/cities-we-serve/kaysville-dog-training?",
+        "path": "/salt-lake-city/cities-we-serve/kaysville-dog-training?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/cities-we-serve/kaysville-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/385-743-9185",
+        "path": "/salt-lake-city/385-743-9185",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-braunfels/blog?p=9",
+        "path": "/new-braunfels/blog?p=9",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/new-braunfels/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/in-home-training/in-home-dog-trainer/strengthen-bond-dog-training",
+        "path": "/training/in-home-training/in-home-dog-trainer/strengthen-bond-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cobb-county/cities-we-serve/dog-training-metro-atlanta?",
+        "path": "/cobb-county/cities-we-serve/dog-training-metro-atlanta?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/cities-we-serve/dog-training-metro-atlanta",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/franchise/research/blog?post=teaching-professionals-choose-dog-training-franchise",
+        "path": "/franchise/research/blog?post=teaching-professionals-choose-dog-training-franchise",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cities-we-serve/dog-training-falon",
+        "path": "/cities-we-serve/dog-training-falon",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/raleigh/dog-training-rolesville",
+        "path": "/raleigh/dog-training-rolesville",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/raleigh/cities-we-serve/dog-training-rolesville",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/professional-dog-trainers/golden-doodle-dog-training",
+        "path": "/miami/professional-dog-trainers/golden-doodle-dog-training",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/west-palm-beach/about/careers",
+        "path": "/west-palm-beach/about/careers",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/palm-beach-county/about/careers",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/learn-more/dog-training-programs/personal-dog-trainer",
+        "path": "/learn-more/dog-training-programs/personal-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/indianapolis/training/anxiety-aggression}",
+        "path": "/indianapolis/training/anxiety-aggression}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/indianapolis/training/anxiety-aggression",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-haven/training/puppy/puppy-training-classes-prices",
+        "path": "/new-haven/training/puppy/puppy-training-classes-prices",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/connecticut/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valleypage path not found",
+        "path": "/tooele-valleypage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kansas-city/816-308-6985",
+        "path": "/kansas-city/816-308-6985",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/kansas-city",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/training/puppy/potty-training",
+        "path": "/tooele-valley/training/puppy/potty-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/behavior-solutions/potty-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/west-valley/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/west-valley/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/west-valley/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/pittsburgh/training/service-dog/service-dogs-for-veterans/service-and-therapy-dog-training",
+        "path": "/pittsburgh/training/service-dog/service-dogs-for-veterans/service-and-therapy-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/pittsburgh/training/service-dog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/pensacola/training/service-dog/diabetic-alert-service-dog",
+        "path": "/pensacola/training/service-dog/diabetic-alert-service-dog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/pensacola/training/service-dog/medical-response-dog-training/diabetic-alert",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=fake-service-dogs",
+        "path": "/miami/blog?post=fake-service-dogs",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/boulder-co/pricing",
+        "path": "/boulder-co/pricing",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/boulder/pricing",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tooele-valley/training/service-dog/seizure-alert-dog-training",
+        "path": "/tooele-valley/training/service-dog/seizure-alert-dog-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tooele-valley/training/service-dog/medical-response-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/south-hillsborough/813-591-9890",
+        "path": "/south-hillsborough/813-591-9890",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/tampa",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/st-louis/cities-we-serve/dog-training-saint-louis?",
+        "path": "/st-louis/cities-we-serve/dog-training-saint-louis?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/st-louis/cities-we-serve/dog-training-saint-louis",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tampa/blog?post=ptsd-success-story-malinois",
+        "path": "/tampa/blog?post=ptsd-success-story-malinois",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/tampa/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/southeast-louisana/contact",
+        "path": "/southeast-louisana/contact",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/new-orleans/contact",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/san-antonio/training/personal-dog-trainer/how-to-choose-a-dog-trainer",
+        "path": "/san-antonio/training/personal-dog-trainer/how-to-choose-a-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/san-antonio/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/training/elite-bootcamp",
+        "path": "/phoenix/training/elite-bootcamp",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/boston/cities-we-serve/{href}",
+        "path": "/boston/cities-we-serve/{href}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/boston/cities-we-serve",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-orleans/985-800-0118",
+        "path": "/new-orleans/985-800-0118",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/new-orleans",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/lancaster/training/service-dog/diabetic-alert-service-dog",
+        "path": "/lancaster/training/service-dog/diabetic-alert-service-dog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/lancaster/training/service-dog/medical-response-dog-training/diabetic-alert",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/training/obedience/puppy-obedience-training",
+        "path": "/phoenix/training/obedience/puppy-obedience-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/training/obedience/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/training/service-dog/diabetic-alert-service-dog/{fran_yelp_url}",
+        "path": "/training/service-dog/diabetic-alert-service-dog/{fran_yelp_url}",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/training/service-dog/medical-response-dog-training/diabetic-alert",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/myrtle-beach/blog?post=importance-of-spaying-neutering-dog",
+        "path": "/myrtle-beach/blog?post=importance-of-spaying-neutering-dog",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/myrtle-beach/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=halloween-safety-dogs",
+        "path": "/miami/blog?post=halloween-safety-dogs",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/cities-we-serve/dog-training-peoria?",
+        "path": "/phoenix/cities-we-serve/dog-training-peoria?",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/cities-we-serve/dog-training-peoria",
+        "note": "Old Oak URL now redirects",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/atlanta/training/obedience/\"/franchise\"",
+        "path": "/atlanta/training/obedience/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/atlanta/training/obedience",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/dog-training-buckeye",
+        "path": "/phoenix/dog-training-buckeye",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/cities-we-serve/dog-training-buckeye",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/indianapolis/dogtrainingeliteindianapolis/reviews",
+        "path": "/indianapolis/dogtrainingeliteindianapolis/reviews",
+        "status": "Not done",
+        "category": "Still 404",
+        "live": "",
+        "note": "Leftover / junk / unmapped city",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/scottsdale/about/blog",
+        "path": "/scottsdale/about/blog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/scottsdale/blog",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/cleveland/\"/franchise\"",
+        "path": "/cleveland/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/cleveland",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/denver-co/pricing",
+        "path": "/denver-co/pricing",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/denver/pricing",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/houston/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/houston/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/houston/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/frisco/prosper-tx-dog-trainer",
+        "path": "/frisco/prosper-tx-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/frisco/cities-we-serve/prosper-tx-dog-trainer",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kansas-city/training/puppy/how-to-train-a-puppy",
+        "path": "/kansas-city/training/puppy/how-to-train-a-puppy",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/kansas-city/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/training/personal-dog-trainer/how-to-choose-a-dog-trainer",
+        "path": "/gilbert/training/personal-dog-trainer/how-to-choose-a-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/frisco/allen-tx-dog-trainer",
+        "path": "/frisco/allen-tx-dog-trainer",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/frisco/cities-we-serve/allen-tx-dog-trainer",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/new-haven/training/service-dog/mobility-support",
+        "path": "/new-haven/training/service-dog/mobility-support",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/connecticut/training/service-dog/mobility-support",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/shreveportpage path not found",
+        "path": "/shreveportpage path not found",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/shreveport",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/tulsa/blog?post=homemade-dog-treats",
+        "path": "/tulsa/blog?post=homemade-dog-treats",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/tulsa/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "403"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/louisville/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "path": "/louisville/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/louisville/training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/gilbert/training/obedience/puppy-obedience-training",
+        "path": "/gilbert/training/obedience/puppy-obedience-training",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/gilbert/training/obedience/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/dog-trainer-ecollar",
+        "path": "/salt-lake-city/dog-trainer-ecollar",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/about/in-the-community/e-collar-dog-training",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/kansas-city/training/puppy/puppy-evaluation",
+        "path": "/kansas-city/training/puppy/puppy-evaluation",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/kansas-city/training/puppy",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/murfreesboro/training/service-dog/diabetic-alert-service-dog",
+        "path": "/murfreesboro/training/service-dog/diabetic-alert-service-dog",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/murfreesboro/training/service-dog/medical-response-dog-training/diabetic-alert",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/baton-rouge/events/promo/print-event-promo",
+        "path": "/baton-rouge/events/promo/print-event-promo",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/baton-rouge",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/phoenix/dog-training-alhambra",
+        "path": "/phoenix/dog-training-alhambra",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/phoenix/cities-we-serve/dog-training-alhambra",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/miami/blog?post=why-is-my-dog-aggressive-training",
+        "path": "/miami/blog?post=why-is-my-dog-aggressive-training",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/miami/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/chicago/professional-dog-trainers/\"/franchise\"",
+        "path": "/chicago/professional-dog-trainers/\"/franchise\"",
+        "status": "Done",
+        "category": "301 redirect",
+        "live": "https://www.dogtrainingelite.com/chicago/professional-dog-trainers",
+        "note": "Old Oak URL now redirects",
+        "moz": "404"
+    },
+    {
+        "url": "https://www.dogtrainingelite.com/salt-lake-city/blog?post=dog-vaccination",
+        "path": "/salt-lake-city/blog?post=dog-vaccination",
+        "status": "Done",
+        "category": "Blog query",
+        "live": "https://www.dogtrainingelite.com/salt-lake-city/blog",
+        "note": "Blog page exists; not a missing template",
+        "moz": "404"
+    }
+]

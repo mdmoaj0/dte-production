@@ -1,0 +1,4 @@
+Systematic staging bug fixed in clean_theme/inc/locations.php + inc/locations.php: empty middle image column when Location photo blank.
+Affected hubs at audit time (31): carmel-fishers, dallas, davis-weber-county, des-moines, fort-worth, frisco, gilbert, green-bay, greenville, huntsville, indianapolis, katy, madison, mesa, milwaukee, naperville, panama-city, park-city, phoenix, port-st-lucie, richmond, salt-lake-city, san-antonio, sarasota, scottsdale, south-bend, springfield, st-louis, st-petersburg, the-woodlands, tulsa
+Other noisy diffs were mostly Vendasta markers / nitro-lazy class / Package Details CTA copy in mirror HTML — not theme section stripping.
+Boston/southie staging uses multi-location mirror (nv3-location-select); production still uses single studio card — content/source difference, not fill_card.

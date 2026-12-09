@@ -881,6 +881,37 @@ function dte_resolve_redirect($path) {
         return '';
     }
 
+    // Management Draft: entire /{location}/* tree redirects (default /). Published rows are unchanged.
+    if (function_exists('dte_get_location_by_exact_slug') && function_exists('dte_location_is_draft')) {
+        $draft_slug = $segments[0];
+        if (function_exists('dte_slug_aliases')) {
+            $aliases = dte_slug_aliases();
+            if (isset($aliases[$draft_slug]) && $aliases[$draft_slug] !== '') {
+                $draft_slug = $aliases[$draft_slug];
+            }
+        }
+        $draft_loc = dte_get_location_by_exact_slug($draft_slug);
+        if (!$draft_loc) {
+            $draft_loc = dte_get_location_by_exact_slug($segments[0]);
+        }
+        if ($draft_loc && dte_location_is_draft($draft_loc)) {
+            $own = dte_location_slug(isset($draft_loc['path']) ? $draft_loc['path'] : '');
+            $target = function_exists('dte_location_redirect_target') ? dte_location_redirect_target($draft_loc) : '/';
+            $target_path = $target;
+            $qpos = strpos($target_path, '?');
+            if ($qpos !== false) {
+                $target_path = substr($target_path, 0, $qpos);
+            }
+            $target_path = $target_path === '/' ? '/' : rtrim($target_path, '/');
+            // Never redirect a draft back into its own URL tree.
+            if ($own !== '' && ($target_path === '/' . $own || strpos($target_path . '/', '/' . $own . '/') === 0)) {
+                $target = '/';
+                $target_path = '/';
+            }
+            return $target_path === $clean ? '' : $target;
+        }
+    }
+
     $collapsed = dte_collapsed_redirects();
     if (isset($collapsed[$segments[0]])) {
         $target = $collapsed[$segments[0]];
@@ -1429,6 +1460,27 @@ function dte_pin_oak_theme_assets($html) {
 }
 
 /**
+ * Remove former vendor credit from mirrored footers.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_strip_ninthroot_footer_credit($html) {
+    if (!is_string($html) || $html === '' || stripos($html, 'ninthroot') === false) {
+        return $html;
+    }
+
+    // Optional pipe separator + "Digital Marketing By Ninthroot" span.
+    $updated = preg_replace(
+        '#(?:\s*<span class="me-1 vert-bar">\|</span>\s*)?<span>\s*Digital Marketing By\s*<a\b[^>]*ninthroot\.com[^>]*>\s*Ninthroot\s*</a>\s*</span>#i',
+        '',
+        $html
+    );
+
+    return is_string($updated) ? $updated : $html;
+}
+
+/**
  * Sitewide copy fixes that must not change URLs or legal clauses.
  *
  * @param string $html Document HTML.
@@ -1438,6 +1490,8 @@ function dte_apply_copy_standards($html) {
     if (!is_string($html) || $html === '') {
         return $html;
     }
+
+    $html = dte_strip_ninthroot_footer_credit($html);
 
     $html = str_replace(
         array(

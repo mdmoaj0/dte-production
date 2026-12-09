@@ -1,0 +1,3119 @@
+{
+  "checked": 511,
+  "mismatches": 72,
+  "by_issue": {
+    "heading": 58,
+    "sections": 14,
+    "title": 54,
+    "status": 10,
+    "redirect": 11
+  },
+  "findings": [
+    {
+      "path": "/albuquerque/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Albuquerque / Santa Fe, NM",
+        "h1": "Areas We Service Near Albuquerque / Santa Fe, NM",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/albuquerque/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Albuquerque / Santa Fe, NM",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite New Mexico",
+          "Areas We Service Near Albuquerque / Santa Fe, NM",
+          "Personalized Training Programs for Family & Service Dogs in and Around Albuquerque / Santa Fe, NM",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/annapolis",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Annapolis, MD",
+        "h1": "Dog Training in Annapolis, MD",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/annapolis",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Annapolis / Anne Arundel County, MD",
+        "h1": "Dog Training in Annapolis / Anne Arundel County, MD",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/annapolis/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Annapolis, MD",
+        "h1": "Areas We Service Near Annapolis, MD",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/annapolis/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Annapolis / Anne Arundel County, MD",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite Annapolis",
+          "Areas We Service Near Annapolis / Anne Arundel County, MD",
+          "Personalized Training Programs for Family & Service Dogs in and Around Annapolis / Anne Arundel County, MD",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/atlanta",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Northeast Atlanta, GA",
+        "h1": "Dog Training in Northeast Atlanta, GA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/atlanta",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Atlanta, GA",
+        "h1": "Dog Training in Atlanta, GA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/austin",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Hill Country, TX",
+        "h1": "Dog Training in Hill Country, TX",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/austin",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Austin, TX",
+        "h1": "Dog Training in Austin, TX",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/austin/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Hill Country, TX",
+        "h1": "Areas We Service Near Hill Country, TX",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/austin/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Austin, TX",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite in Austin Metro",
+          "Areas We Service Near Austin, TX",
+          "Personalized Training Programs for Family & Service Dogs in and Around Austin, TX",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/baltimore",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Baltimore, MD",
+        "h1": "Dog Training in Baltimore, MD",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/baltimore",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Baltimore / Towson , MD",
+        "h1": "Dog Training in Baltimore / Towson , MD",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/blog?p=11",
+      "local": {
+        "status": 200,
+        "title": "Dog Training Blogs. Dog Training Elite",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in your local area",
+          "Get Your Free Assessment",
+          "About Dog Training Elite"
+        ],
+        "canonical": "/blog",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 302,
+        "title": "",
+        "h1": "",
+        "h2": [],
+        "canonical": "",
+        "location": "/blog",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/blog?post=this-article-does-not-exist",
+      "local": {
+        "status": 200,
+        "title": "Dog Training Blogs. Dog Training Elite",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in your local area",
+          "Get Your Free Assessment",
+          "About Dog Training Elite"
+        ],
+        "canonical": "/blog?post=this-article-does-not-exist",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 302,
+        "title": "",
+        "h1": "",
+        "h2": [],
+        "canonical": "",
+        "location": "/blog",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/boston",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in South Boston, MA",
+        "h1": "Dog Training in South Boston, MA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/boston",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Boston, MA",
+        "h1": "Dog Training in Boston, MA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Bristol - Plymouth",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/boston/blog",
+      "local": {
+        "status": 200,
+        "title": "Dog Training Blogs. DTE in Boston, MA",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in Boston",
+          "Get Your Free Assessment",
+          "About Dog Training Elite in Boston Metro"
+        ],
+        "canonical": "/boston/blog",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training Blogs. DTE in Boston, MA",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in Boston, MA",
+          "Get Your Free Assessment",
+          "About Dog Training Elite Bristol - Plymouth"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "sections"
+      ]
+    },
+    {
+      "path": "/boston/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near South Boston, MA",
+        "h1": "Areas We Service Near South Boston, MA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/boston/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Boston, MA",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite Bristol - Plymouth",
+          "Areas We Service Near Boston, MA",
+          "Personalized Training Programs for Family & Service Dogs in and Around Boston, MA",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/bridgewater",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Northern Central New Jersey, NJ",
+        "h1": "Dog Training in Northern Central New Jersey, NJ",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/bridgewater",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Bridgewater / Westfield, NJ",
+        "h1": "Dog Training in Bridgewater / Westfield, NJ",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/charleston",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Lowcountry, SC",
+        "h1": "Dog Training in Lowcountry, SC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/charleston",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Charleston, SC",
+        "h1": "Dog Training in Charleston, SC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Helping Abused and Neglected Rescue Dogs Learn to Trust Again",
+          "How Dog Training Elite Helps Families Prepare for Back-to-School Season",
+          "Training Programs"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/chicago/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Chicago, IL",
+        "h1": "Areas We Service Near Chicago, IL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/chicago/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Chicago, IL",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite in Chicago",
+          "Areas We Service Near Chicago, IL",
+          "Personalized Training Programs for Family & Service Dogs in and Around Chicago, IL",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/cincinnati",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Greater Cincinnati, OH",
+        "h1": "Dog Training in Greater Cincinnati, OH",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Supporting Families Through Service Dogs: How Dog Training Elite Helps Children With Autism Thrive",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/cincinnati",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Cincinnati, OH",
+        "h1": "Dog Training in Cincinnati, OH",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Supporting Families Through Service Dogs: How Dog Training Elite Helps Children With Autism Thrive",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/cleveland",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Greater Cleveland, OH",
+        "h1": "Dog Training in Greater Cleveland, OH",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/cleveland",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Cleveland, OH",
+        "h1": "Dog Training in Cleveland, OH",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/columbia-sc",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Midlands SC, SC",
+        "h1": "Dog Training in Midlands SC, SC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/columbia-sc",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Columbia, SC",
+        "h1": "Dog Training in Columbia, SC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/connecticut",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Southern CT, CT",
+        "h1": "Dog Training in Southern CT, CT",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/connecticut",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Connecticut",
+        "h1": "Dog Training in Connecticut",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/corpus-christi",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Coastal Bend, TX",
+        "h1": "Dog Training in Coastal Bend, TX",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/corpus-christi",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Corpus Christi, TX",
+        "h1": "Dog Training in Corpus Christi, TX",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/davis-weber-county",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Northern Utah, UT",
+        "h1": "Dog Training in Northern Utah, UT",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Northern Utah",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/davis-weber-county",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Davis / Weber County, UT",
+        "h1": "Dog Training in Davis / Weber County, UT",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Northern Utah",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/durham",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Durham, NC",
+        "h1": "Dog Training in Durham, NC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/durham",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Durham and Chapel Hill, NC",
+        "h1": "Dog Training in Durham and Chapel Hill, NC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/fitchburg",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Fitchburg / Leominster, MA",
+        "h1": "Dog Training in Fitchburg / Leominster, MA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Fitchburg",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/fitchburg",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/fitchburg/blog",
+      "local": {
+        "status": 200,
+        "title": "Dog Training Blogs. DTE in Fitchburg / Leominster, MA",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in Fitchburg / Leominster, MA",
+          "Get Your Free Assessment",
+          "About Dog Training Elite Fitchburg"
+        ],
+        "canonical": "/fitchburg/blog",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/fort-lauderdale",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Broward, FL",
+        "h1": "Dog Training in Broward, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/fort-lauderdale",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Broward / Fort Lauderdale, FL",
+        "h1": "Dog Training in Broward / Fort Lauderdale, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/fort-wayne",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Northeast Indiana, IN",
+        "h1": "Dog Training in Northeast Indiana, IN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/fort-wayne",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Fort Wayne, IN",
+        "h1": "Dog Training in Fort Wayne, IN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/fort-wayne/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Northeast Indiana, IN",
+        "h1": "Areas We Service Near Northeast Indiana, IN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/fort-wayne/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Fort Wayne, IN",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite Northeast Indiana",
+          "Areas We Service Near Fort Wayne, IN",
+          "Personalized Training Programs for Family & Service Dogs in and Around Fort Wayne, IN",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/fort-wayne/not-a-real-page",
+      "local": {
+        "status": 404,
+        "title": "404 - Page Not Found. Dog Training Elite in Northeast Indiana, IN",
+        "h1": "404. Page Not Found.",
+        "h2": [
+          "We\u2019re sorry! Please look below for some helpful links."
+        ],
+        "canonical": "/fort-wayne/not-a-real-page",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": true
+      },
+      "live": {
+        "status": 404,
+        "title": "404 - Page Not Found. Dog Training Elite in Fort Wayne, IN",
+        "h1": "404. Page Not Found.",
+        "h2": [
+          "We\u2019re sorry! Please look below for some helpful links."
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": true
+      },
+      "issues": [
+        "title"
+      ]
+    },
+    {
+      "path": "/grand-rapids",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in West Michigan, MI",
+        "h1": "Dog Training in West Michigan, MI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/grand-rapids",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Grand Rapids, MI",
+        "h1": "Dog Training in Grand Rapids, MI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/green-bay",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Northeast Wisconsin, WI",
+        "h1": "Dog Training in Northeast Wisconsin, WI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Northeast Wisconsin",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/green-bay",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Green Bay / Appleton, WI",
+        "h1": "Dog Training in Green Bay / Appleton, WI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Northeast Wisconsin",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/greenville",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Upstate SC, SC",
+        "h1": "Dog Training in Upstate SC, SC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Upstate SC",
+          "Dog Training Tips for Patio Season",
+          "Training Programs"
+        ],
+        "canonical": "/greenville",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Greenville, SC",
+        "h1": "Dog Training in Greenville, SC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Upstate SC",
+          "Dog Training Tips for Patio Season",
+          "Helping Your Dog with Back to School Anxiety"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/hendersonville",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Hendersonville, TN",
+        "h1": "Dog Training in Hendersonville, TN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/hendersonville",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Hendersonville / Mt. Juliet, TN",
+        "h1": "Dog Training in Hendersonville / Mt. Juliet, TN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/houston",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in North East Houston, TX",
+        "h1": "Dog Training in North East Houston, TX",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/houston",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Houston, TX",
+        "h1": "Dog Training in Houston, TX",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/houston/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near North East Houston, TX",
+        "h1": "Areas We Service Near North East Houston, TX",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/houston/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Houston, TX",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite in Houston",
+          "Areas We Service Near Houston, TX",
+          "Personalized Training Programs for Family & Service Dogs in and Around Houston, TX",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/howard-county",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Howard & Anne Arundel County, MD",
+        "h1": "Dog Training in Howard & Anne Arundel County, MD",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/howard-county",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Howard County, MD",
+        "h1": "Dog Training in Howard County, MD",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/jacksonville",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in First Coast, FL",
+        "h1": "Dog Training in First Coast, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/jacksonville",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Jacksonville / St. Johns, FL",
+        "h1": "Dog Training in Jacksonville / St. Johns, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/kansas-city/blog",
+      "local": {
+        "status": 200,
+        "title": "Dog Training Blogs. DTE in Kansas City, MO/KS",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in Kansas City, MO/KS",
+          "Get Your Free Assessment",
+          "About Dog Training Elite Kansas City"
+        ],
+        "canonical": "/kansas-city/blog",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training Blogs. DTE in Kansas City, MO",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in Kansas City, MO",
+          "Get Your Free Assessment",
+          "About Dog Training Elite Kansas City"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title"
+      ]
+    },
+    {
+      "path": "/kentuckiana",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Kentuckiana, KY",
+        "h1": "Dog Training in Kentuckiana, KY",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/kentuckiana",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Elizabethtown, KY",
+        "h1": "Dog Training in Elizabethtown, KY",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/las-vegas",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Southwest Las Vegas, NV",
+        "h1": "Dog Training in Southwest Las Vegas, NV",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/las-vegas",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Las Vegas, NV",
+        "h1": "Dog Training in Las Vegas, NV",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/little-rock",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Little Rock, AR",
+        "h1": "Dog Training in Little Rock, AR",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/little-rock",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Little Rock / Chenal Valley, AR",
+        "h1": "Dog Training in Little Rock / Chenal Valley, AR",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/lowell",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Lowell / Chelmsford, MA",
+        "h1": "Dog Training in Lowell / Chelmsford, MA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Lowell / Chelmsford",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/lowell",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/lowell/blog",
+      "local": {
+        "status": 200,
+        "title": "Dog Training Blogs. DTE in Lowell, MA",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in Lowell, MA",
+          "Get Your Free Assessment",
+          "About Dog Training Elite Lowell / Chelmsford"
+        ],
+        "canonical": "/lowell/blog",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/madison/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Madison, WI",
+        "h1": "Areas We Service Near Madison, WI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Madison",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/madison/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Madison, WI",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite Madison",
+          "Areas We Service Near Madison, WI",
+          "Personalized Training Programs for Family & Service Dogs in and Around Madison, WI",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/manchester",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Greater New Hampshire, NH",
+        "h1": "Dog Training in Greater New Hampshire, NH",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/manchester",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Manchester, NH",
+        "h1": "Dog Training in Manchester, NH",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/mesa/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Mesa, AZ",
+        "h1": "Areas We Service Near Mesa, AZ",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Mesa",
+          "Dog Safety in the Arizona Heat",
+          "AZ Family Dog Days of Summer"
+        ],
+        "canonical": "/mesa/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Mesa, AZ",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite Mesa",
+          "Areas We Service Near Mesa, AZ",
+          "Personalized Training Programs for Family & Service Dogs in and Around Mesa, AZ",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/metro-detroit",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Southeast Michigan, MI",
+        "h1": "Dog Training in Southeast Michigan, MI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/metro-detroit",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Metro Detroit, MI",
+        "h1": "Dog Training in Metro Detroit, MI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/mid-oregon",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Mid Oregon, OR",
+        "h1": "Dog Training in Mid Oregon, OR",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/mid-oregon",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Bend, OR",
+        "h1": "Dog Training in Bend, OR",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/minneapolis",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Twin Cities, MN",
+        "h1": "Dog Training in Twin Cities, MN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/minneapolis",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Minneapolis / St. Paul, MN",
+        "h1": "Dog Training in Minneapolis / St. Paul, MN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/minneapolis/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Twin Cities, MN",
+        "h1": "Areas We Service Near Twin Cities, MN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/minneapolis/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Minneapolis / St. Paul, MN",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite Twin Cities",
+          "Areas We Service Near Minneapolis / St. Paul, MN",
+          "Personalized Training Programs for Family & Service Dogs in and Around Minneapolis / St. Paul, MN",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/murfreesboro",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Murfreesboro, TN",
+        "h1": "Dog Training in Murfreesboro, TN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/murfreesboro",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Murfreesboro / Spring Hill, TN",
+        "h1": "Dog Training in Murfreesboro / Spring Hill, TN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/nashville",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Central Nashville, TN",
+        "h1": "Dog Training in Central Nashville, TN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/nashville",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Nashville, TN",
+        "h1": "Dog Training in Nashville, TN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/north-boston",
+      "local": {
+        "status": 301,
+        "title": "",
+        "h1": "",
+        "h2": [],
+        "canonical": "",
+        "location": "/",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "redirect"
+      ]
+    },
+    {
+      "path": "/north-shore",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in North Shore, MA",
+        "h1": "Dog Training in North Shore, MA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/north-shore",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/north-shore/blog",
+      "local": {
+        "status": 200,
+        "title": "Dog Training Blogs. DTE in Essex County, MA",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in Essex County, MA",
+          "Get Your Free Assessment",
+          "About Dog Training Elite North Shore"
+        ],
+        "canonical": "/north-shore/blog",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/oklahoma-city",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in OKC, OK",
+        "h1": "Dog Training in OKC, OK",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/oklahoma-city",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Oklahoma City, OK",
+        "h1": "Dog Training in Oklahoma City, OK",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/orlando/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Orlando, FL",
+        "h1": "Areas We Service Near Orlando, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/orlando/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Orlando, FL",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite in Orlando",
+          "Areas We Service Near Orlando, FL",
+          "Personalized Training Programs for Family & Service Dogs in and Around Orlando, FL",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/palm-beach-county",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Palm Beach County, FL",
+        "h1": "Dog Training in Palm Beach County, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/palm-beach-county",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in West Palm Beach / Boca Raton, FL",
+        "h1": "Dog Training in West Palm Beach / Boca Raton, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/philadelphia",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Greater Philadelphia, PA",
+        "h1": "Dog Training in Greater Philadelphia, PA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/philadelphia",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Philadelphia, PA",
+        "h1": "Dog Training in Philadelphia, PA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/phoenix/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Phoenix, AZ",
+        "h1": "Areas We Service Near Phoenix, AZ",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Phoenix",
+          "Dog Safety in the Arizona Heat",
+          "AZ Family Dog Days of Summer"
+        ],
+        "canonical": "/phoenix/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Phoenix, AZ",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite Phoenix",
+          "Areas We Service Near Phoenix, AZ",
+          "Personalized Training Programs for Family & Service Dogs in and Around Phoenix, AZ",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/pittsburgh",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Greater Pittsburgh, PA",
+        "h1": "Dog Training in Greater Pittsburgh, PA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Shares Tips To Ease Dog Anxiety for 4th of July",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/pittsburgh",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Pittsburgh, PA",
+        "h1": "Dog Training in Pittsburgh, PA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Shares Tips To Ease Dog Anxiety for 4th of July",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/port-st-lucie",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Treasure Coast, FL",
+        "h1": "Dog Training in Treasure Coast, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Treasure Coast / North PB County",
+          "Celebrating Service Dogs: Why Proper Training Changes Lives - And How Dog Training Elite Is Leading the Way",
+          "Training Programs"
+        ],
+        "canonical": "/port-st-lucie",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Treasure Coast / Port St. Lucie, FL",
+        "h1": "Dog Training in Treasure Coast / Port St. Lucie, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Treasure Coast / North PB County",
+          "Celebrating Service Dogs: Why Proper Training Changes Lives - And How Dog Training Elite Is Leading the Way",
+          "Training Programs"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/providence",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Providence, RI",
+        "h1": "Dog Training in Providence, RI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/providence",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Providence / New Bedford, RI",
+        "h1": "Dog Training in Providence / New Bedford, RI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/raleigh",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Raleigh, NC",
+        "h1": "Dog Training in Raleigh, NC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/raleigh",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Raleigh / Cary, NC",
+        "h1": "Dog Training in Raleigh / Cary, NC",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/sarasota",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Sarasota / Venice, FL",
+        "h1": "Dog Training in Sarasota / Venice, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Southwest Florida",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/sarasota",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Sarasota, FL",
+        "h1": "Dog Training in Sarasota, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Southwest Florida",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/south-bend",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Michiana, IN",
+        "h1": "Dog Training in Michiana, IN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Michiana",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/south-bend",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in South Bend / Elkhart, IN",
+        "h1": "Dog Training in South Bend / Elkhart, IN",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Michiana",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/st-petersburg",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in St. Petersburg, FL",
+        "h1": "Dog Training in St. Petersburg, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite St. Petersburg",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/st-petersburg",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in St. Petersburg / Clearwater, FL",
+        "h1": "Dog Training in St. Petersburg / Clearwater, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite St. Petersburg",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/tampa",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Suncoast, FL",
+        "h1": "Dog Training in Suncoast, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/tampa",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Tampa, FL",
+        "h1": "Dog Training in Tampa, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/tampa/cities-we-serve",
+      "local": {
+        "status": 200,
+        "title": "Areas We Service Near Suncoast, FL",
+        "h1": "Areas We Service Near Suncoast, FL",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Find Your Trainer"
+        ],
+        "canonical": "/tampa/cities-we-serve",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Areas We Service Near Tampa, FL",
+        "h1": "Make Life with Your Dog Easier, Safer, and More Enjoyable",
+        "h2": [
+          "Dog Training Elite in Tampa",
+          "Areas We Service Near Tampa, FL",
+          "Personalized Training Programs for Family & Service Dogs in and Around Tampa, FL",
+          "Educate, Empower, Elevate, Elite",
+          "Hear From Our Customers"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading",
+        "sections"
+      ]
+    },
+    {
+      "path": "/traverse-city",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Northern Michigan, MI",
+        "h1": "Dog Training in Northern Michigan, MI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/traverse-city",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Traverse City, MI",
+        "h1": "Dog Training in Traverse City, MI",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/westchester-county",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Westchester, NY",
+        "h1": "Dog Training in Westchester, NY",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "/westchester-county",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 200,
+        "title": "Dog Training in Westchester County, NY",
+        "h1": "Dog Training in Westchester County, NY",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Training Programs",
+          "Our Story",
+          "Our Team"
+        ],
+        "canonical": "",
+        "location": "",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "title",
+        "heading"
+      ]
+    },
+    {
+      "path": "/worcester",
+      "local": {
+        "status": 200,
+        "title": "Dog Training in Worcester, MA",
+        "h1": "Dog Training in Worcester, MA",
+        "h2": [
+          "Obedience Training",
+          "Service Dog Training",
+          "Empowering Owners",
+          "Dog Training Elite Worcester",
+          "Training Programs",
+          "Our Story"
+        ],
+        "canonical": "/worcester",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    },
+    {
+      "path": "/worcester/blog",
+      "local": {
+        "status": 200,
+        "title": "Dog Training Blogs. DTE in Worcester, MA",
+        "h1": "Our Blog",
+        "h2": [
+          "Dog Training Elite in Worcester, MA",
+          "Get Your Free Assessment",
+          "About Dog Training Elite Worcester"
+        ],
+        "canonical": "/worcester/blog",
+        "location": "",
+        "empty_src": 0,
+        "robots": "noindex, nofollow",
+        "x_robots": "noindex, nofollow",
+        "is_404_copy": false
+      },
+      "live": {
+        "status": 301,
+        "title": "301 Moved Permanently",
+        "h1": "Moved Permanently",
+        "h2": [],
+        "canonical": "",
+        "location": "https://dogtrainingelite.com",
+        "empty_src": 0,
+        "robots": "",
+        "x_robots": "",
+        "is_404_copy": false
+      },
+      "issues": [
+        "status",
+        "redirect"
+      ]
+    }
+  ]
+}

@@ -619,6 +619,13 @@ function dte_sitemap_force_www() {
         return;
     }
     $uri = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '/';
+    $query = isset($_SERVER['QUERY_STRING']) ? (string) wp_unslash($_SERVER['QUERY_STRING']) : '';
+    if ($query !== '' && strpos($uri, '?') === false) {
+        $uri .= '?' . $query;
+    }
+    if (!headers_sent()) {
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    }
     wp_redirect('https://www.dogtrainingelite.com' . $uri, 301);
     exit;
 }

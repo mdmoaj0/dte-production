@@ -36,6 +36,8 @@
     address: document.getElementById("dte-address"),
     path: document.getElementById("dte-path"),
     url: document.getElementById("dte-url"),
+    publishStatus: document.getElementById("dte-publish-status"),
+    redirectUrl: document.getElementById("dte-redirect-url"),
     areas: document.getElementById("dte-areas"),
     about: document.getElementById("dte-about"),
     webchatEnabled: document.getElementById("dte-webchat-enabled"),
@@ -47,6 +49,18 @@
     hero: document.getElementById("dte-hero"),
     photo: document.getElementById("dte-photo"),
   };
+  const redirectWrap = document.getElementById("dte-redirect-wrap");
+
+  function syncRedirectVisibility() {
+    if (!fields.publishStatus || !redirectWrap) {
+      return;
+    }
+    const isDraft = fields.publishStatus.value === "draft";
+    redirectWrap.hidden = !isDraft;
+    if (isDraft && fields.redirectUrl && !String(fields.redirectUrl.value || "").trim()) {
+      fields.redirectUrl.value = "/";
+    }
+  }
 
   function showToast(message, ms) {
     toast.textContent = message || "";
@@ -106,6 +120,8 @@
       if (mode === "form-off") return !widgetOn(item, "lead_form_enabled");
       if (mode === "tracking-on") return widgetOn(item, "tracking_enabled");
       if (mode === "tracking-off") return !widgetOn(item, "tracking_enabled");
+      if (mode === "published") return (item.publish_status || "published") !== "draft";
+      if (mode === "draft") return (item.publish_status || "published") === "draft";
       return true;
     });
   }
@@ -187,6 +203,18 @@
         }
         tr.children[2].appendChild(badges);
       }
+      if ((item.publish_status || "published") === "draft") {
+        let badges = tr.children[2].querySelector(".dte-widget-badges");
+        if (!badges) {
+          badges = document.createElement("div");
+          badges.className = "dte-widget-badges";
+          tr.children[2].appendChild(badges);
+        }
+        const draft = document.createElement("span");
+        draft.className = "dte-widget-badge dte-widget-badge-off";
+        draft.textContent = "Draft → " + (item.redirect_url || "/");
+        badges.appendChild(draft);
+      }
       tr.children[3].textContent = item.address;
       tr.children[4].textContent = item.path;
 
@@ -265,6 +293,13 @@
     fields.address.value = editing ? item.address : "";
     fields.path.value = editing ? item.path : "";
     fields.url.value = editing ? item.url : "";
+    if (fields.publishStatus) {
+      fields.publishStatus.value = editing && item.publish_status === "draft" ? "draft" : "published";
+    }
+    if (fields.redirectUrl) {
+      fields.redirectUrl.value = editing && item.redirect_url ? item.redirect_url : "/";
+    }
+    syncRedirectVisibility();
     fields.areas.value = editing ? item.areas || "" : "";
     fields.about.value = editing ? item.about || "" : "";
     fields.webchat.value = editing ? item.webchat_snippet || "" : "";
@@ -333,11 +368,15 @@
       const parts = choice.split(":");
       bulkApply.disabled = true;
       try {
-        const data = await request("bulk_widgets", {
+        const payload = {
           ids: JSON.stringify(ids),
           field: parts[0],
           enabled: parts[1] === "1" ? "1" : "0",
-        });
+        };
+        if (parts[0] === "publish_status") {
+          payload.value = parts[1] === "draft" ? "draft" : "published";
+        }
+        const data = await request("bulk_widgets", payload);
         items = data.locations;
         render();
         showToast(data.message);
@@ -411,6 +450,8 @@
       address: fields.address.value.trim(),
       path: fields.path.value.trim(),
       url: fields.url.value.trim(),
+      publish_status: fields.publishStatus && fields.publishStatus.value === "draft" ? "draft" : "published",
+      redirect_url: fields.redirectUrl ? fields.redirectUrl.value.trim() || "/" : "/",
       areas: fields.areas.value.trim(),
       about: fields.about.value.trim(),
       webchat_snippet: fields.webchat.value.trim(),
@@ -436,8 +477,12 @@
     }
   });
 
+  if (fields.publishStatus) {
+    fields.publishStatus.addEventListener("change", syncRedirectVisibility);
+  }
+
   function downloadCsv() {
-    const header = ["location_num", "name", "city", "state", "tagline", "phone", "address", "areas", "about", "hero_image", "photo", "path", "url", "webchat_snippet", "lead_form_snippet", "webchat_enabled", "lead_form_enabled", "tracking_enabled", "tracking_scripts"];
+    const header = ["location_num", "name", "city", "state", "tagline", "phone", "address", "areas", "about", "hero_image", "photo", "path", "url", "publish_status", "redirect_url", "webchat_snippet", "lead_form_snippet", "webchat_enabled", "lead_form_enabled", "tracking_enabled", "tracking_scripts"];
     const lines = [header.join(",")];
     items.forEach((item) => {
       lines.push(header.map((key) => csvCell(item[key], key)).join(","));

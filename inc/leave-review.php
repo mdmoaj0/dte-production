@@ -52,46 +52,165 @@ function dte_google_listing_directory() {
 	return $map;
 }
 
+/**
+ * Slug => Place ID map (fresh Places sync).
+ *
+ * @return array<string,string>
+ */
+function dte_google_place_ids_directory() {
+	static $map = null;
+	if ( is_array( $map ) ) {
+		return $map;
+	}
+	$file = get_template_directory() . '/inc/google-place-ids.php';
+	$map  = is_readable( $file ) ? require $file : array();
+	if ( ! is_array( $map ) ) {
+		$map = array();
+	}
+
+	return $map;
+}
+
+/**
+ * Google Maps URL for a Place ID (always opens the business on Maps).
+ *
+ * @param string $place_id Places ID.
+ * @return string
+ */
+function dte_google_maps_place_url( $place_id ) {
+	$place_id = trim( (string) $place_id );
+	if ( $place_id === '' || ! preg_match( '/^ChIJ[A-Za-z0-9_-]+$/', $place_id ) ) {
+		return '';
+	}
+
+	// query= is required — query_place_id alone opens a blank map at the user's location.
+	return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Dog Training Elite' ) . '&query_place_id=' . rawurlencode( $place_id );
+}
+
+/**
+ * Candidate slugs for a location row (member / path / public / hub).
+ *
+ * @param array<string,mixed> $location Location row.
+ * @return array<int,string>
+ */
+function dte_location_google_slug_candidates( $location ) {
+	if ( ! is_array( $location ) ) {
+		return array();
+	}
+
+	$path   = function_exists( 'dte_location_slug' ) ? dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' ) : '';
+	$public = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : $path;
+	$member = function_exists( 'dte_requested_hub_member' ) ? dte_requested_hub_member( $public ) : '';
+	$slugs  = array( $member, $path, $public );
+
+	if ( function_exists( 'dte_shared_hubs' ) ) {
+		$hubs = dte_shared_hubs();
+		if ( isset( $hubs[ $public ] ) && is_array( $hubs[ $public ] ) ) {
+			$slugs[] = $member !== '' ? $member : $hubs[ $public ][0];
+			foreach ( $hubs[ $public ] as $hub_slug ) {
+				$slugs[] = $hub_slug;
+			}
+		}
+	}
+
+	$out = array();
+	foreach ( $slugs as $slug ) {
+		$slug = sanitize_title( (string) $slug );
+		if ( $slug !== '' && ! in_array( $slug, $out, true ) ) {
+			$out[] = $slug;
+		}
+	}
+
+	return $out;
+}
+
+/**
+ * Resolve Place ID for a studio (place-ids file, then imported reviews meta).
+ *
+ * @param array<string,mixed>|null $location Location row.
+ * @return string
+ */
+function dte_location_google_place_id( $location ) {
+	if ( ! is_array( $location ) ) {
+		return '';
+	}
+
+	$ids = dte_google_place_ids_directory();
+	foreach ( dte_location_google_slug_candidates( $location ) as $slug ) {
+		if ( ! empty( $ids[ $slug ] ) ) {
+			return (string) $ids[ $slug ];
+		}
+	}
+
+	if ( function_exists( 'dte_reviews_get_place_meta' ) ) {
+		foreach ( dte_location_google_slug_candidates( $location ) as $slug ) {
+			foreach ( array( '/' . $slug, '/' . $slug . '/about/reviews' ) as $path ) {
+				$meta = dte_reviews_get_place_meta( $path );
+				if ( ! empty( $meta['place_id'] ) ) {
+					return (string) $meta['place_id'];
+				}
+			}
+		}
+	}
+
+	$listing = dte_location_google_listing_url( $location );
+	if ( preg_match( '/place_id[:=](ChIJ[A-Za-z0-9_-]+)/', (string) $listing, $match ) ) {
+		return $match[1];
+	}
+
+	return '';
+}
+
 function dte_location_google_listing_url( $location ) {
 	if ( ! is_array( $location ) ) {
 		return '';
 	}
 
-	$map    = dte_google_listing_directory();
-	$path   = function_exists( 'dte_location_slug' ) ? dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' ) : '';
-	$public = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : $path;
-	$member = function_exists( 'dte_requested_hub_member' ) ? dte_requested_hub_member( $public ) : '';
-
-	foreach ( array( $member, $path, $public ) as $slug ) {
-		$slug = sanitize_title( (string) $slug );
-		if ( $slug !== '' && ! empty( $map[ $slug ] ) ) {
+	$map = dte_google_listing_directory();
+	foreach ( dte_location_google_slug_candidates( $location ) as $slug ) {
+		if ( ! empty( $map[ $slug ] ) ) {
 			return (string) $map[ $slug ];
-		}
-	}
-
-	if ( function_exists( 'dte_shared_hubs' ) ) {
-		$hubs = dte_shared_hubs();
-		if ( isset( $hubs[ $public ] ) ) {
-			$pick = $member !== '' ? $member : $hubs[ $public ][0];
-			if ( ! empty( $map[ $pick ] ) ) {
-				return (string) $map[ $pick ];
-			}
 		}
 	}
 
 	return '';
 }
 
+/**
+ * Normalize a stored listing URL into a Maps (or write-review) destination.
+ *
+ * @param string $listing Stored listing URL.
+ * @return string
+ */
 function dte_google_write_review_url( $listing ) {
 	$listing = trim( (string) $listing );
 	if ( $listing === '' ) {
 		return '';
 	}
+
+	// Prefer Place ID → Maps whenever we can extract one.
+	if ( preg_match( '/place_id[:=](ChIJ[A-Za-z0-9_-]+)/', $listing, $match ) ) {
+		$maps = dte_google_maps_place_url( $match[1] );
+		if ( $maps !== '' ) {
+			return $maps;
+		}
+	}
+
 	if ( preg_match( '#https?://(?:www\.)?g\.page/([^/?#]+)#i', $listing, $match ) ) {
 		if ( strcasecmp( $match[1], 'r' ) === 0 ) {
 			return rtrim( $listing, '/' );
 		}
 		return 'https://g.page/' . $match[1] . '/review';
+	}
+
+	// Already a Maps short link / place URL — keep it.
+	if ( preg_match( '#https?://(?:maps\.app\.goo\.gl/|www\.google\.com/maps/)#i', $listing ) ) {
+		return $listing;
+	}
+
+	// Search URLs are not Maps — treat as missing so callers can use place_id / fallback.
+	if ( preg_match( '#https?://(?:www\.)?google\.com/search\?#i', $listing ) ) {
+		return '';
 	}
 
 	return $listing;
@@ -110,14 +229,58 @@ function dte_facebook_reviews_url( $facebook ) {
 	return $facebook . '/reviews';
 }
 
+/**
+ * Human place label for leave-a-review copy and Google fallback search.
+ *
+ * @param array<string,mixed>|null $location Location row.
+ * @return string
+ */
+function dte_leave_review_place_name( $location ) {
+	$place = 'Dog Training Elite';
+	if ( ! is_array( $location ) ) {
+		return $place;
+	}
+	if ( ! empty( $location['name'] ) ) {
+		return (string) $location['name'];
+	}
+	if ( function_exists( 'dte_location_public_place' ) ) {
+		$here = dte_location_public_place( $location );
+		if ( $here !== '' ) {
+			return 'Dog Training Elite ' . $here;
+		}
+	}
+
+	return $place;
+}
+
+/**
+ * Last-resort Google search when no Business Profile URL is stored.
+ *
+ * @param array<string,mixed>|null $location Location row.
+ * @return string
+ */
+function dte_leave_review_google_fallback( $location ) {
+	$place = dte_leave_review_place_name( $location );
+	$query = trim( $place . ' reviews' );
+	if ( $query === 'reviews' ) {
+		$query = 'Dog Training Elite reviews';
+	}
+
+	return 'https://www.google.com/search?q=' . rawurlencode( $query );
+}
+
 function dte_leave_review_targets( $location ) {
 	$google   = '';
 	$facebook = '';
 	if ( is_array( $location ) ) {
-		$google = dte_google_write_review_url( dte_location_google_listing_url( $location ) );
+		// Always prefer Place ID → Google Maps so "Review us on Google" is consistent.
+		$google = dte_google_maps_place_url( dte_location_google_place_id( $location ) );
+		if ( $google === '' ) {
+			$google = dte_google_write_review_url( dte_location_google_listing_url( $location ) );
+		}
 		if ( function_exists( 'dte_location_directory_social' ) ) {
 			$social = dte_location_directory_social( $location );
-			if ( is_array( $social ) ) {
+			if ( is_array( $social ) && ! empty( $social['facebook'] ) ) {
 				$facebook = dte_facebook_reviews_url( $social['facebook'] );
 			}
 		}
@@ -126,34 +289,45 @@ function dte_leave_review_targets( $location ) {
 		$facebook = 'https://www.facebook.com/dogtrainingelite/reviews';
 	}
 
+	// Always keep a Google path so Yes is never a dead end.
+	if ( $google === '' ) {
+		$google = dte_leave_review_google_fallback( $location );
+	}
+
 	return array(
 		'google'   => $google,
 		'facebook' => $facebook,
 	);
 }
 
-function dte_leave_review_thumbs_html( $location ) {
-	$place = 'Dog Training Elite';
-	if ( is_array( $location ) ) {
-		if ( ! empty( $location['name'] ) ) {
-			$place = (string) $location['name'];
-		} elseif ( function_exists( 'dte_location_public_place' ) ) {
-			$here = dte_location_public_place( $location );
-			if ( $here !== '' ) {
-				$place = 'Dog Training Elite ' . $here;
-			}
-		}
+/**
+ * Strip Vendasta/Nitro chat embeds so the floating prompt cannot cover Yes/No.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_leave_review_strip_chat( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	if ( function_exists( 'dte_location_strip_vendor_widgets' ) ) {
+		$html = dte_location_strip_vendor_widgets( $html );
 	}
 
+	return $html;
+}
+
+function dte_leave_review_thumbs_html( $location ) {
+	$place    = dte_leave_review_place_name( $location );
 	$targets  = dte_leave_review_targets( $location );
 	$google   = $targets['google'];
 	$facebook = $targets['facebook'];
 	$badges   = '';
 	if ( $google !== '' ) {
-		$badges .= '<div class="col-md-4 col-sm-5 col-6"><a class="review-option dte-leave-review-google" href="' . esc_url( $google ) . '" rel="nofollow" target="_blank">Review us on Google</a></div>';
+		$badges .= '<div class="col-md-4 col-sm-5 col-6"><a class="review-option dte-leave-review-google" href="' . esc_url( $google ) . '" rel="nofollow noopener" target="_blank">Review us on Google</a></div>';
 	}
 	if ( $facebook !== '' ) {
-		$badges .= '<div class="col-md-4 col-sm-5 col-6"><a class="review-option dte-leave-review-facebook" href="' . esc_url( $facebook ) . '" rel="nofollow" target="_blank">Review us on Facebook</a></div>';
+		$badges .= '<div class="col-md-4 col-sm-5 col-6"><a class="review-option dte-leave-review-facebook" href="' . esc_url( $facebook ) . '" rel="nofollow noopener" target="_blank">Review us on Facebook</a></div>';
 	}
 	if ( $badges === '' ) {
 		$badges = '<div class="col-12"><p class="text-center">Thank you. A team member can help you leave a review.</p></div>';
@@ -174,14 +348,49 @@ function dte_leave_review_thumbs_html( $location ) {
 		$form = '<p class="text-center"><a class="btn btn-primary" href="' . esc_url( $contact ) . '">Contact this location</a></p>';
 	}
 
-	$css = '<style>.wi-leave-a-review-thumbs{margin:1.5rem 0}.wi-leave-a-review-thumbs .thumbs-wrapper{display:flex;gap:2rem;justify-content:center;margin:1.5rem 0}.wi-leave-a-review-thumbs .thumbs-circle{width:5.5rem;height:5.5rem;border-radius:50%;border:2px solid var(--primary,#c8102e);display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;margin:0 auto}.wi-leave-a-review-thumbs .thumbs-circle:hover{background:var(--primary,#c8102e);color:#fff}.wi-leave-a-review-thumbs .review-option{display:block;text-align:center;font-weight:700;padding:1rem;border:1px solid var(--primary,#c8102e);border-radius:.5rem;margin:.5rem 0}.wi-leave-a-review-thumbs .main-heading{text-align:center}</style>';
-	$js  = '<script>(function(){document.addEventListener("click",function(e){var root=e.target.closest&&e.target.closest(".wi-leave-a-review-thumbs");if(!root)return;var up=e.target.closest(".thumb-up");var down=e.target.closest(".thumb-down");var showUp=root.querySelector(".thumbs-up-display");var showDown=root.querySelector(".thumbs-down-display");if(up){if(showUp)showUp.style.display="";if(showDown)showDown.style.display="none";}if(down){if(showDown)showDown.style.display="";if(showUp)showUp.style.display="none";}});})();</script>';
+	$css = '<style id="dte-leave-review-css">'
+		. '.wi-leave-a-review-thumbs{margin:1.5rem 0;position:relative;z-index:30;pointer-events:auto}'
+		. '.wi-leave-a-review-thumbs .thumbs-wrapper{display:flex;gap:2rem;justify-content:center;margin:1.5rem 0}'
+		. '.wi-leave-a-review-thumbs .thumbs-circle{width:5.5rem;height:5.5rem;border-radius:50%;border:2px solid var(--primary,#c8102e);display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;margin:0 auto;position:relative;z-index:31;background:#fff;appearance:none;-webkit-appearance:none;padding:0;color:inherit;pointer-events:auto}'
+		. '.wi-leave-a-review-thumbs .thumbs-circle:hover,.wi-leave-a-review-thumbs .thumbs-circle:focus{background:var(--primary,#c8102e);color:#fff;outline:0}'
+		. '.wi-leave-a-review-thumbs .review-option{display:block;text-align:center;font-weight:700;padding:1rem;border:1px solid var(--primary,#c8102e);border-radius:.5rem;margin:.5rem 0}'
+		. '.wi-leave-a-review-thumbs .main-heading{text-align:center}'
+		. '.wi-leave-a-review-thumbs .thumbs-up-display.is-open,.wi-leave-a-review-thumbs .thumbs-down-display.is-open{display:flex!important;flex-wrap:wrap}'
+		/* Mirrored reviews column uses needs-expanding + fade overlay — that traps Yes/No clicks. */
+		. 'html.dte-leave-review-page .needs-expanding{max-height:none!important;overflow:visible!important;pointer-events:auto!important}'
+		. 'html.dte-leave-review-page .needs-expanding .fade-overlay,'
+		. 'html.dte-leave-review-page .cl-reviews-full-3 .fade-overlay,'
+		. 'html.dte-leave-review-page .expand-btn{display:none!important;pointer-events:none!important;visibility:hidden!important}'
+		. 'html.dte-leave-review-page .reviews-list,'
+		. 'html.dte-leave-review-page .wi-leave-a-review-thumbs,'
+		. 'html.dte-leave-review-page .wi-leave-a-review-thumbs *{pointer-events:auto!important}'
+		/* Chat prompt covers Yes/No on many studios — hide every known floating shell on this page only. */
+		. 'html.dte-leave-review-page iframe[id^="webchat-floating"],'
+		. 'html.dte-leave-review-page iframe[title="Live chat support"],'
+		. 'html.dte-leave-review-page [id^="webchat-floating"],'
+		. 'html.dte-leave-review-page [class*="webchat-floating"]{display:none!important;pointer-events:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}'
+		. '</style>';
+
+	$js = '<script id="dte-leave-review-js">(function(){'
+		. 'document.documentElement.classList.add("dte-leave-review-page");'
+		. 'function unlockExpand(){try{var nodes=document.querySelectorAll(".needs-expanding");for(var i=0;i<nodes.length;i++){var el=nodes[i];el.classList.remove("needs-expanding");el.style.maxHeight="none";el.style.overflow="visible";el.style.pointerEvents="auto";}var fades=document.querySelectorAll(".cl-reviews-full-3 .fade-overlay,.reviews-list .fade-overlay,a.expand-btn");for(var j=0;j<fades.length;j++){fades[j].style.setProperty("display","none","important");fades[j].style.setProperty("pointer-events","none","important");}}catch(e){}}'
+		. 'function killChat(){try{var nodes=document.querySelectorAll(\'iframe[id^="webchat-floating"],iframe[title="Live chat support"],[id^="webchat-floating"],[class*="webchat-floating"]\');for(var i=0;i<nodes.length;i++){var n=nodes[i];n.style.setProperty("display","none","important");n.style.setProperty("pointer-events","none","important");n.style.setProperty("visibility","hidden","important");n.setAttribute("aria-hidden","true");}}catch(e){}}'
+		. 'function showPanel(root,which){var up=root.querySelector(".thumbs-up-display");var down=root.querySelector(".thumbs-down-display");if(up){up.classList.toggle("is-open",which==="up");up.style.display=which==="up"?"":"none";}if(down){down.classList.toggle("is-open",which==="down");down.style.display=which==="down"?"":"none";}}'
+		. 'function onPick(e){var t=e.target;if(!t||!t.closest)return;var root=t.closest(".wi-leave-a-review-thumbs");if(!root)return;var up=t.closest(".thumb-up");var down=t.closest(".thumb-down");if(!up&&!down)return;e.preventDefault();e.stopPropagation();showPanel(root,up?"up":"down");}'
+		. 'document.addEventListener("click",onPick,true);'
+		. 'document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target;if(!t||!t.closest)return;if(!t.closest(".thumb-up")&&!t.closest(".thumb-down"))return;onPick(e);},true);'
+		. 'unlockExpand();killChat();'
+		. 'if(window.MutationObserver){var mo=new MutationObserver(function(){unlockExpand();killChat();});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);}'
+		. 'setTimeout(function(){unlockExpand();killChat();},0);setTimeout(function(){unlockExpand();killChat();},500);setTimeout(function(){unlockExpand();killChat();},1500);'
+		. '})();</script>';
 
 	return $css
-		. '<div class="row wi-leave-a-review-thumbs"><div class="col-12">'
+		. '<div class="row wi-leave-a-review-thumbs" data-dte-leave-review="1"><div class="col-12">'
 		. '<h2 class="main-heading heading">Would you recommend ' . esc_html( $place ) . ' to friends?</h2>'
-		. '<div class="thumbs-wrapper"><div class="thumb-wrapper"><div class="thumbs-circle thumb-up" role="button" tabindex="0" aria-label="Yes"><i class="fa-light fa-thumbs-up"></i></div><h3 class="sub text-center">Yes</h3></div>'
-		. '<div class="thumb-wrapper"><div class="thumbs-circle thumb-down" role="button" tabindex="0" aria-label="No"><i class="fa-light fa-thumbs-down"></i></div><h3 class="sub text-center">No</h3></div></div>'
+		. '<div class="thumbs-wrapper">'
+		. '<div class="thumb-wrapper"><button type="button" class="thumbs-circle thumb-up" aria-label="Yes"><i class="fa-light fa-thumbs-up" aria-hidden="true"></i></button><h3 class="sub text-center">Yes</h3></div>'
+		. '<div class="thumb-wrapper"><button type="button" class="thumbs-circle thumb-down" aria-label="No"><i class="fa-light fa-thumbs-down" aria-hidden="true"></i></button><h3 class="sub text-center">No</h3></div>'
+		. '</div>'
 		. '<div class="row thumbs-down-display" style="display:none"><div class="col-12"><h3 class="sub text-primary mb-1 text-center">Need to talk to a member of our team?</h3><h4 class="text-center mb-8">We Want to Hear From You</h4><div class="dte-leave-review-form">' . $form . '</div></div></div>'
 		. '<div class="row thumbs-up-display" style="display:none"><div class="col-12"><h3 class="thumbs-up-heading sub text-primary text-center">Please choose where you would like to leave your review.</h3></div>' . $badges . '</div>'
 		. '<p class="text-center" style="font-weight:700">Thank you for your time, and thank you for being a valued ' . esc_html( $place ) . ' customer!</p>'
@@ -194,6 +403,13 @@ function dte_apply_leave_review_gate( $html, $path ) {
 		return $html;
 	}
 
+	$html = dte_leave_review_strip_chat( $html );
+
+	// Idempotent: location-pages + reviews both call this; do not inject twice.
+	if ( strpos( $html, 'data-dte-leave-review=' ) !== false || strpos( $html, 'wi-leave-a-review-thumbs' ) !== false ) {
+		return $html;
+	}
+
 	$location = null;
 	if ( function_exists( 'dte_match_location_prefix' ) ) {
 		$match = dte_match_location_prefix( $path );
@@ -203,12 +419,29 @@ function dte_apply_leave_review_gate( $html, $path ) {
 	}
 
 	$widget = dte_leave_review_thumbs_html( $location );
+
+	// Prefer replacing the whole needs-expanding column (open tag → close) so the
+	// mirrored max-height / fade overlay cannot sit on top of Yes/No.
+	if ( function_exists( 'dte_html_div_span' ) && preg_match( '#<div class="col-12 needs-expanding"[^>]*>#', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+		$at   = (int) $m[0][1];
+		$span = dte_html_div_span( $html, $at );
+		if ( $span ) {
+			$close_end = $span[1] + 6; // past </div>
+			$html      = substr( $html, 0, $at ) . '<div class="col-12">' . $widget . '</div>' . substr( $html, $close_end );
+			$html      = preg_replace( '#Hear From Our Customers#', 'Leave a Review', $html, 1 );
+			$updated   = preg_replace( '#<a class="expand-btn[^<]*</a>#', '', $html );
+			return is_string( $updated ) ? $updated : $html;
+		}
+	}
+
 	if ( function_exists( 'dte_html_div_span' ) && false !== ( $at = strpos( $html, '<div class="reviews-list">' ) ) ) {
 		$span = dte_html_div_span( $html, $at );
 		if ( $span ) {
-			$html = substr( $html, 0, $span[0] ) . $widget . substr( $html, $span[1] );
-			$html = preg_replace( '#Hear From Our Customers#', 'Leave a Review', $html, 1 );
-			$updated = preg_replace( '#<a class="expand-btn[^<]*</a>#', '', $html );
+			// dte_html_div_span returns inner bounds — replace whole reviews-list element.
+			$close_end = $span[1] + 6;
+			$html      = substr( $html, 0, $at ) . $widget . substr( $html, $close_end );
+			$html      = preg_replace( '#Hear From Our Customers#', 'Leave a Review', $html, 1 );
+			$updated   = preg_replace( '#<a class="expand-btn[^<]*</a>#', '', $html );
 			return is_string( $updated ) ? $updated : $html;
 		}
 	}
@@ -222,13 +455,49 @@ function dte_apply_leave_review_gate( $html, $path ) {
 	return is_string( $html ) ? $html : '';
 }
 
+/**
+ * Drop mirrored "Leave a Review!" /reviews CTAs that collide with ours.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_leave_review_strip_legacy_ctas( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	// Anchors whose label is leave-a-review (optional !) — keep our marked CTA.
+	$updated = preg_replace(
+		'#<a\b(?![^>]*\bdte-leave-review-cta\b)[^>]*>\s*Leave a Review!?\s*</a>#i',
+		'',
+		$html
+	);
+	if ( is_string( $updated ) ) {
+		$html = $updated;
+	}
+
+	// Orphaned /{slug}/reviews buttons (old Vendasta leave-review target; not /about/reviews).
+	$updated = preg_replace(
+		'#<a\b(?![^>]*\bdte-leave-review-cta\b)[^>]*href=(["\'])(?![^"\']*about/reviews)[^"\']*/reviews/?\1[^>]*>[^<]*</a>#i',
+		'',
+		$html
+	);
+	if ( is_string( $updated ) ) {
+		$html = $updated;
+	}
+
+	return $html;
+}
+
 function dte_ensure_leave_review_cta( $html, $path ) {
 	if ( ! dte_path_is_reviews_index( $path ) || ! is_string( $html ) || $html === '' ) {
 		return $html;
 	}
 
+	$html = dte_leave_review_strip_legacy_ctas( $html );
+
 	$href = dte_leave_review_href_for_path( $path );
-	$btn  = '<a class="btn btn-primary dte-leave-review-cta" href="' . esc_attr( $href ) . '">Leave a Review</a>';
+	$btn  = '<a class="btn btn-secondary dte-leave-review-cta" href="' . esc_attr( $href ) . '">Leave a Review</a>';
 
 	if ( strpos( $html, 'dte-leave-review-cta' ) !== false ) {
 		return $html;

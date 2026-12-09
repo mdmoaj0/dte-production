@@ -1,0 +1,229 @@
+Redirect From,Redirect To,Live HTTP status,Implemented,Sheet status,Notes
+https://dogtrainingelite.com/fitchburg,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/about/meet-trainers,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/cities-we-serve/dog-training-harvard,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/cities-we-serve/dog-training-hudson,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/about/reviews,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/nm,https://dogtrainingelite.com/albuquerque,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/baton-rouge,https://dogtrainingelite.com/albuquerque,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-cambridge,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-framingham,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-medford,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-walpole,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-waltham,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/south-attleboro,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/cleveland/cities-we-serve/warren-oh,https://dogtrainingelite.com/cleveland/cities-we-serve/dog-training-cleveland-heights,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/cities-we-serve/dog-training-sudbury,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/greater-cincinnati,https://dogtrainingelite.com/cincinnati,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/greater-tampa,https://dogtrainingelite.com/tampa,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell-ma,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/lowell/cities-we-serve/woburn,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/cities-we-serve/dog-training-tewksbury,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/myrtle-beach,https://dogtrainingelite.com/charleston,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/new-orleans,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/north-shore/cities-we-serve/beverly-ma,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore/cities-we-serve/danvers-ma,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/training/therapy-dog-training-program,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/training/service-dog,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/behavior-solutions/fear-and-reactiveness,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/training/obedience/agility,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/cities-we-serve/dog-training-shrewsbury,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/west-la/pricing,https://dogtrainingelite.com/los-angeles/pricing,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/tampa/training/service-dog/diabetic-alert-service-dog,https://dogtrainingelite.com/tampa/training/service-dog/medical-response-dog-training/diabetic-alert,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/suncoast,https://dogtrainingelite.com/tampa,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/atlanta/cities-we-serve/dog-training-alpharetta,https://dogtrainingelite.com/atlanta,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/atlanta/cities-we-serve/dog-training-dallas,https://dogtrainingelite.com/atlanta,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/atlanta/cities-we-serve/dog-training-douglasville,https://dogtrainingelite.com/atlanta,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/blog?post=ballard-family-brings-dog-training-franchise-to-denver,https://dogtrainingelite.com/blog,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/arlington-ma,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/ashland,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/bellingham,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-dedham,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-newton,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-somerville,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/boston/cities-we-serve/dog-training-west-newton,https://dogtrainingelite.com/boston/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/chicago/training/service-dog/medical-response-dog-training?post=dog-training-business-owner-brings-vet-a-new-bff,https://dogtrainingelite.com/chicago/training/service-dog?post=dog-training-business-owner-brings-vet-a-new-bff,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/cincinnati/cities-we-serve/youngstown-oh,https://dogtrainingelite.com/cincinnati/cities-we-serve/dog-training-lebanon,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/connecticut/training/in-home-training/classical-conditioning,https://dogtrainingelite.com/connecticut/training/obedience/classical-conditioning,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/dallas-fort-worth/training/therapy-dog-training-program?post=dog-training-business-owner-brings-vet-a-new-bff,https://dogtrainingelite.com/dallas/training/therapy-dog-training-program?post=dog-training-business-owner-brings-vet-a-new-bff,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/blog?post=understanding-reactivity-vs-aggression,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/cities-we-serve,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/cities-we-serve/dog-training-marlborough,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/professional-dog-trainers/border-collie-training,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fitchburg/training/anxiety-aggression,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/knoxville/professional-dog-trainers/hire-a-dog-trainer,https://dogtrainingelite.com/knoxville/about/in-the-community,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/knoxville/training/in-home-training/behavioral-training-in-dogs,https://dogtrainingelite.com/knoxville/behavior-solutions,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/about/meet-trainers,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/blog?post=understanding-reactivity-vs-aggression,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/cities-we-serve,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/pricing,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/professional-dog-trainers,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/professional-dog-trainers/pitbull-training,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/training/anxiety-aggression,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/training/service-dog/autism-support,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/training/service-dog/ptsd-service-dog,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lowell/training/therapy-dog-training-program,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/myrtle-beach/cities-we-serve,https://dogtrainingelite.com/charleston,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/myrtle-beach/pricing,https://dogtrainingelite.com/charleston,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore/behavior-solutions/staying-and-coming,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore/blog,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore/blog?post=maynard-dog-training,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore/cities-we-serve/essex-ma,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore/cities-we-serve/georgetown-ma,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore/contact,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/north-shore/training/service-dog/medical-response-dog-training/diabetic-alert,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/orlando/training/service-dog/emotional-support-animal?post=dog-training-business-owner-brings-vet-a-new-bff,https://dogtrainingelite.com/orlando/training/therapy-dog-training-program?post=dog-training-business-owner-brings-vet-a-new-bff,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/panama-city/training/puppy/how-to-stop-puppy-biting,https://dogtrainingelite.com/panama-city/behavior-solutions/biting,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/pensacola/training/service-dog/autism-support,https://dogtrainingelite.com/panama-city/training/service-dog/autism-support,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/port-charlotte,https://dogtrainingelite.com/sarasota,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/port-charlotte/blog?post=navigating-best-service-dog-breeds,https://dogtrainingelite.com/sarasota/blog,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/port-charlotte/blog?post=plants-toxic-to-dogs,https://dogtrainingelite.com/sarasota/blog,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/port-charlotte/cities-we-serve/dog-training-north-fort-myers,https://dogtrainingelite.com/sarasota,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/port-charlotte/facility-training,https://dogtrainingelite.com/sarasota/facility-training,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/port-st-lucie/training/puppy/how-to-housetrain-your-puppy,https://dogtrainingelite.com/port-st-lucie/behavior-solutions/potty-training,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/worcester/training/service-dog/psychiatric-service-dog-training,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/training/service-dog/autism-support,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/training/obedience/positive-reinforcement,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/training/anxiety-aggression,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/professional-dog-trainers/beagle-training,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/professional-dog-trainers/german-shepherd-training,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/es,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/cities-we-serve/dog-training-upton,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/cities-we-serve/dog-training-northbridge,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/cities-we-serve/dog-training-leicester,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/cities-we-serve/dog-training-charlton,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/cities-we-serve,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/blog?post=understanding-reactivity-vs-aggression,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/blog?post=toxic-plants-to-avoid,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/blog?post=can-dogs-have-pumpkin-pie-near-you,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/behavior-solutions,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/worcester/about/in-the-community/e-collar-dog-training,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/tulsa/professional-dog-trainers/hire-a-dog-trainer,https://dogtrainingelite.com/tulsa/about/in-the-community,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/shreveport/professional-dog-trainers,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/sarasota/cities-we-serve/cape-coral,https://dogtrainingelite.com/sarasota/cities-we-serve,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/west-valley/pricing,https://dogtrainingelite.com/salt-lake-city/cities-we-serve/dog-training-west-valley?location=westsaltlake,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/west-philadelphia,https://dogtrainingelite.com/philadelphia,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/west-michigan,https://dogtrainingelite.com/grand-rapids,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/west-houston,https://dogtrainingelite.com/houston,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/utah-county/training/in-home-training/professional-dog-trainers/how-to-choose-a-dog-trainer,https://dogtrainingelite.com/utah-county/home,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/utah-county/,https://dogtrainingelite.com/utah-county,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/service-dog/emotional-support-animal/service-dog-training,https://dogtrainingelite.com/training/service-dog,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/service-dog/emotional-support-animal,https://dogtrainingelite.com/training/therapy-dog-training-program,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/puppy/puppy-socialization-classes,https://dogtrainingelite.com/classes/puppy/socialization,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/puppy/how-to-train-a-puppy,https://dogtrainingelite.com/training/puppy,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/k9-training,https://dogtrainingelite.com/training,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/personal-protection/guard-dog-trainer-near-me,https://dogtrainingelite.com/training/personal-protection,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/training/in-home-training/classical-conditioning,https://dogtrainingelite.com/training,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/in-home-training/classical-conditioning/behavior-training-vs-obedience-training,https://dogtrainingelite.com/training/obedience/classical-conditioning,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/in-home-training,https://dogtrainingelite.com/about,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/training/in-home-training/strengthen-bond-dog-training,https://dogtrainingelite.com/training/puppy,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/tampa/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment,https://dogtrainingelite.com/tampa/training/obedience/positive-reinforcement,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/tooele-valley,https://dogtrainingelite.com/salt-lake-city,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/st-louis/training/service-dog/emotional-support-animal/therapy-dog-training,https://dogtrainingelite.com/st-louis/training/therapy-dog-training-program,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/springfield/training/puppy-webinar,https://dogtrainingelite.com/springfield/training/puppy,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/spartanburg,https://dogtrainingelite.com/greenville,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/south-miami,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/south-hillsborough,https://dogtrainingelite.com/greater-tampa-south-hillsborough,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/sarasota/free-evaluation,https://dogtrainingelite.com/sarasota/contact,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/shreveport,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/san-antonio/training/facility-training,https://dogtrainingelite.com/san-antonio/facility-training,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/san-antonio/,https://dogtrainingelite.com/san-antonio,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/richmond/training/in-home-training/professional-dog-trainers/how-to-choose-a-dog-trainer,https://dogtrainingelite.com/richmond/home,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/richmond/,https://dogtrainingelite.com/richmond,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/reno/training/service-dog/emotional-support-animal,https://dogtrainingelite.com/reno/training/therapy-dog-training-program,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/port-charlotte/blog?post=addressing-destructive-dog-behavior,https://dogtrainingelite.com/sarasota/blog,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/port-st-lucie/training/facility-training,https://dogtrainingelite.com/port-st-lucie/facility-training,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/phoenix?opi=79508299,https://dogtrainingelite.com/phoenix,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/phoenix/,https://dogtrainingelite.com/phoenix,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/pensacola,https://dogtrainingelite.com/panama-city,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/philadelphia/training/rescue-dog-training,https://dogtrainingelite.com/philadelphia/training/obedience,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/orlando/training/puppy/puppy-training-classes-prices,https://dogtrainingelite.com/orlando/classes/puppy,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/orlando/training/puppy/how-to-housetrain-your-puppy,https://dogtrainingelite.com/orlando/behavior-solutions/potty-training,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/orlando/free-evaluation,https://dogtrainingelite.com/orlando/contact,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/orlando/,https://dogtrainingelite.com/orlando,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/northern-utah,https://dogtrainingelite.com/davis-weber-county,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/new-orleans/professional-dog-trainers/german-shepherd-training,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/north-east-houston,https://dogtrainingelite.com/houston,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/new-haven,https://dogtrainingelite.com/connecticut,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/nashville/training/service-dog/service-dogs-for-veterans,https://dogtrainingelite.com/nashville/training/service-dog/ptsd-service-dog,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/new-braunfels,https://dogtrainingelite.com/san-antonio,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/nashville/training/in-home-training/dog-training-classes,https://dogtrainingelite.com/nashville/training/group-classes,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/minneapolis/training/rescue-dog-training,https://dogtrainingelite.com/minneapolis/training/obedience,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/minneapolis/training/in-home-training/behavioral-training-in-dogs,https://dogtrainingelite.com/minneapolis/behavior-solutions,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/mandeville,https://dogtrainingelite.com/new-orleans,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/miami/training/service-dog,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/learn-more/about-dog-training-elite,https://dogtrainingelite.com/about,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/lake-county,https://dogtrainingelite.com/northeast-ohio,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/kansas-city/training/puppy/how-to-train-a-puppy,https://dogtrainingelite.com/kansas-city/training/puppy,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/kansas-city/training/puppy/puppy-socialization-classes,https://dogtrainingelite.com/kansas-city/classes/puppy/socialization,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/kansas-city/,https://dogtrainingelite.com/kansas-city,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/greater-philadelphia/contact,https://dogtrainingelite.com/philadelphia/contact,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/greater-nashville,https://dogtrainingelite.com/hendersonville,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/louisville/cities-we-serve/versailles,https://dogtrainingelite.com/central-kentucky/cities-we-serve/versailles,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/glendale,https://dogtrainingelite.com/phoenix,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/giving-back,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/frisco/training/service-dog/emotional-support-animal/therapy-dog-training,https://dogtrainingelite.com/frisco/training/therapy-dog-training-program,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/frisco/training/in-home-training/classical-conditioning/training-with-ecollar,https://dogtrainingelite.com/frisco/about/in-the-community/e-collar-dog-training,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/franchise/why-dog-training-elite/tips-for-starting-a-dog-training-business,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/franchise/why-dog-training-elite/business-model,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/franchise/why-dog-training-elite/affordable-franchise-initial-investment,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/franchise/why-dog-training-elite,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/franchise/the-pet-care-industry/franchising-in-the-pet-industry,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/franchise/research/blog?post=2022-dog-training-industry,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/franchise/blog?post=first-responders-in-the-dog-training-franchise,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/franchise.,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/franchise/blog?post=2022-dog-training-industry,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/franchise,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fort-worth/,https://dogtrainingelite.com/fort-worth,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/fort-wayne/training/in-home-training,https://dogtrainingelite.com/fort-wayne/about,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/des-moines/training/facility-training,https://dogtrainingelite.com/des-moines/facility-training,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/fort-collins,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/denver/cities-we-serve/dog-training-commerce-city,https://dogtrainingelite.com/,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/denver,https://dogtrainingelite.com/,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/des-moines/free-evaluation,https://dogtrainingelite.com/des-moines/contact,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/dallas/training/puppy/puppy-training-classes,https://dogtrainingelite.com/dallas/classes/puppy,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/dallas/training/rescue-dog-training,https://dogtrainingelite.com/dallas/training/obedience,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/dallas/training/in-home-training/professional-dog-trainers,https://dogtrainingelite.com/dallas/home,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/dallas/payment,https://dogtrainingelite.com/dallas/contact,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/columbia-sc/training/anxiety-aggression/aggressive-dog-training,https://dogtrainingelite.com/columbia-sc/training/anxiety-aggression,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/dallas/training/in-home-training/dog-training-classes,https://dogtrainingelite.com/dallas/training/group-classes,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/dallas/about/partners,https://dogtrainingelite.com/dallas/about,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/colorado-springs/training/service-dog/ptsd-service-dog,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/colorado-springs/professional-dog-trainers/doberman-training,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/colorado-springs/cities-we-serve/dog-training-air-force-academy,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/colorado-springs/training/obedience/positive-reinforcement,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/colorado-springs/about/in-the-community/e-collar-dog-training,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/colorado-springs/about/faqs,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/colorado-springs,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/cincinnati/training/service-dog/medical-response-dog-training,https://dogtrainingelite.com/cincinnati/training/service-dog,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/cincinnati/cities-we-serve/dog-training-northern-kentucky,https://dogtrainingelite.com/cincinnati/cities-we-serve,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/chicago?location=western-chicago,https://dogtrainingelite.com/naperville,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/chicago/cities-we-serve/la-grange-dog-trainer,https://dogtrainingelite.com/chicago,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/boulder/cities-we-serve/evans,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/chicago/training/rescue-dog-training,https://dogtrainingelite.com/chicago/training/obedience,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/charlotte/training/k9-training,https://dogtrainingelite.com/charlotte/training,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/boulder,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/baton-rouge/contact,https://dogtrainingelite.com/new-orleans/contact,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/atlanta/training/service-dog/mobility-support,https://dogtrainingelite.com/atlanta,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/atlanta/training/service-dog/medical-response-dog-training,https://dogtrainingelite.com/atlanta/training/service-dog,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/blog?post=plan-a-trip-with-dog,https://dogtrainingelite.com/blog,302,No,Skip,Not a 404 — left unchanged
+https://dogtrainingelite.com/atlanta/training/service-dog/emotional-support-animal/therapy-dog-training,https://dogtrainingelite.com/atlanta/training/therapy-dog-training-program,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/atlanta/training/anxiety-aggression/aggressive-dog-training,https://dogtrainingelite.com/atlanta/training/anxiety-aggression,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/atlanta/cities-we-serve/dog-training-marietta,https://dogtrainingelite.com/atlanta,200,No,Skip,Live 200 — not redirected
+https://dogtrainingelite.com/Kenosha,https://dogtrainingelite.com/kenosha,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/ChiTown,https://dogtrainingelite.com/chitown,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/arizona,https://dogtrainingelite.com/phoenix/,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/central-kentucky/cities-we-serve/versailles,https://dogtrainingelite.com/lexington/cities-we-serve/versailles,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/coastal-bend,https://dogtrainingelite.com/corpus-christi,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/dallas/home,https://dogtrainingelite.com/dallas,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/greater-tampa-south-hillsborough,https://dogtrainingelite.com/tampa,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/new-orleans/contact,https://dogtrainingelite.com/,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/northeast-ohio,https://dogtrainingelite.com/cleveland,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/oklahoma,https://dogtrainingelite.com/tulsa,404,Yes,Done,301 added; source was 404
+https://dogtrainingelite.com/richmond/home,https://dogtrainingelite.com/richmond,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/salt-lake-city/cities-we-serve/dog-training-west-valley?location=westsaltlake,https://dogtrainingelite.com/tooele-valley?location=westsaltlake,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/utah-county/home,https://dogtrainingelite.com/utah-county,301,No,Skip,Already a redirect or www canonical — left unchanged
+https://dogtrainingelite.com/western-chicago,https://dogtrainingelite.com/naperville,301,No,Skip,Already a redirect or www canonical — left unchanged

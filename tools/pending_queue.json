@@ -1,0 +1,514 @@
+[
+  {
+    "row": 38,
+    "sheet_name": "Hill Country (TX)",
+    "pid": "565250033",
+    "key": "hillcountry",
+    "live_slug": "austin",
+    "ga_name": "Hill Country"
+  },
+  {
+    "row": 39,
+    "sheet_name": "Howard & Anne Arundel County (MD)",
+    "pid": "565188529",
+    "key": "howard-county",
+    "live_slug": "howard-county",
+    "ga_name": "Central Maryland"
+  },
+  {
+    "row": 40,
+    "sheet_name": "Huntsville (AL)",
+    "pid": "508958327",
+    "key": "huntsville",
+    "live_slug": "huntsville",
+    "ga_name": "Huntsville"
+  },
+  {
+    "row": 41,
+    "sheet_name": "Indianapolis (IN)",
+    "pid": "565132344",
+    "key": "indianapolis",
+    "live_slug": "indianapolis",
+    "ga_name": "Indianapolis"
+  },
+  {
+    "row": 43,
+    "sheet_name": "Kansas City (MO)",
+    "pid": "508997821",
+    "key": "kansas-city",
+    "live_slug": "kansas-city",
+    "ga_name": "Kansas City"
+  },
+  {
+    "row": 44,
+    "sheet_name": "Katy (TX)",
+    "pid": "565159979",
+    "key": "katy",
+    "live_slug": "katy",
+    "ga_name": "Katy"
+  },
+  {
+    "row": 45,
+    "sheet_name": "Kenosha & Racine (WI)",
+    "pid": "565246455",
+    "key": "kenosha",
+    "live_slug": "kenosha",
+    "ga_name": "Kenosha & Racine"
+  },
+  {
+    "row": 46,
+    "sheet_name": "Kentuckiana (KY)",
+    "pid": "565233406",
+    "key": "kentuckiana",
+    "live_slug": "kentuckiana",
+    "ga_name": "Kentuckiana"
+  },
+  {
+    "row": 47,
+    "sheet_name": "Knoxville (TN)",
+    "pid": "565149857",
+    "key": "knoxville",
+    "live_slug": "knoxville",
+    "ga_name": "Knoxville"
+  },
+  {
+    "row": 48,
+    "sheet_name": "Lancaster (PA)",
+    "pid": "565139974",
+    "key": "lancaster",
+    "live_slug": "lancaster",
+    "ga_name": "Lancaster"
+  },
+  {
+    "row": 49,
+    "sheet_name": "Southwest Las Vegas (NV)",
+    "pid": "565232666",
+    "key": "las-vegas",
+    "live_slug": "las-vegas",
+    "ga_name": "Southwest Las Vegas"
+  },
+  {
+    "row": 50,
+    "sheet_name": "Lexington (KY)",
+    "pid": "565235172",
+    "key": "lexington",
+    "live_slug": "lexington",
+    "ga_name": "Lexington"
+  },
+  {
+    "row": 51,
+    "sheet_name": "Little Rock (AR)",
+    "pid": "565252521",
+    "key": "little-rock",
+    "live_slug": "little-rock",
+    "ga_name": "Little Rock"
+  },
+  {
+    "row": 52,
+    "sheet_name": "Los Angeles (CA)",
+    "pid": "565243961",
+    "key": "los-angeles",
+    "live_slug": "los-angeles",
+    "ga_name": "Los Angeles"
+  },
+  {
+    "row": 53,
+    "sheet_name": "Louisville (KY)",
+    "pid": "565134932",
+    "key": "louisville",
+    "live_slug": "louisville",
+    "ga_name": "Louisville"
+  },
+  {
+    "row": 54,
+    "sheet_name": "Madison (WI)",
+    "pid": "565148876",
+    "key": "madison",
+    "live_slug": "madison",
+    "ga_name": "Madison"
+  },
+  {
+    "row": 55,
+    "sheet_name": "Greater New Hampshire (NH)",
+    "pid": "565202617",
+    "key": "manchester",
+    "live_slug": "manchester",
+    "ga_name": "Greater New Hampshire"
+  },
+  {
+    "row": 56,
+    "sheet_name": "Mesa (AZ)",
+    "pid": "565132430",
+    "key": "mesa",
+    "live_slug": "mesa",
+    "ga_name": "Mesa"
+  },
+  {
+    "row": 57,
+    "sheet_name": "Southeast Michigan (MI)",
+    "pid": "563325951",
+    "key": "metro-detroit",
+    "live_slug": "metro-detroit",
+    "ga_name": "Southeast Michigan"
+  },
+  {
+    "row": 58,
+    "sheet_name": "Mid Oregon (OR)",
+    "pid": "565150574",
+    "key": "mid-oregon",
+    "live_slug": "mid-oregon",
+    "ga_name": "Mid Oregon"
+  },
+  {
+    "row": 59,
+    "sheet_name": "Milwaukee (WI)",
+    "pid": "565179354",
+    "key": "milwaukee",
+    "live_slug": "milwaukee",
+    "ga_name": "Milwaukee"
+  },
+  {
+    "row": 60,
+    "sheet_name": "Twin Cities (MN)",
+    "pid": "565150581",
+    "key": "minneapolis",
+    "live_slug": "minneapolis",
+    "ga_name": "Twin Cities"
+  },
+  {
+    "row": 61,
+    "sheet_name": "Montgomery County (MD)",
+    "pid": "565246377",
+    "key": "montgomery-county",
+    "live_slug": "montgomery-county",
+    "ga_name": "Montgomery County"
+  },
+  {
+    "row": 62,
+    "sheet_name": "Murfreesboro (TN)",
+    "pid": "565133952",
+    "key": "murfreesboro",
+    "live_slug": "murfreesboro",
+    "ga_name": "Greater Nashville"
+  },
+  {
+    "row": 63,
+    "sheet_name": "Naperville (IL)",
+    "pid": "508986001",
+    "key": "naperville",
+    "live_slug": "naperville",
+    "ga_name": "Western Chicago"
+  },
+  {
+    "row": 64,
+    "sheet_name": "Central Nashville (TN)",
+    "pid": "565142207",
+    "key": "nashville",
+    "live_slug": "nashville",
+    "ga_name": "Central Nashville"
+  },
+  {
+    "row": 65,
+    "sheet_name": "North East Houston (TX)",
+    "pid": "565237028",
+    "key": "north-east-houston",
+    "live_slug": "houston",
+    "ga_name": "North East Houston"
+  },
+  {
+    "row": 66,
+    "sheet_name": "North Orlando (FL)",
+    "pid": "565236953",
+    "key": "north-orlando",
+    "live_slug": "orlando",
+    "ga_name": "North Orlando"
+  },
+  {
+    "row": 67,
+    "sheet_name": "Northeast Ohio (OH)",
+    "pid": "565150578",
+    "key": "northeast-ohio",
+    "live_slug": "cleveland",
+    "ga_name": "Northeast Ohio"
+  },
+  {
+    "row": 68,
+    "sheet_name": "OKC (OK)",
+    "pid": "565247818",
+    "key": "oklahoma-city",
+    "live_slug": "oklahoma-city",
+    "ga_name": "Oklahoma"
+  },
+  {
+    "row": 69,
+    "sheet_name": "Omaha (NE)",
+    "pid": "565235513",
+    "key": "omaha",
+    "live_slug": "omaha",
+    "ga_name": "Omaha"
+  },
+  {
+    "row": 70,
+    "sheet_name": "Orlando (FL)",
+    "pid": "508987730",
+    "key": "orlando-fl",
+    "live_slug": "orlando",
+    "ga_name": "Orlando"
+  },
+  {
+    "row": 71,
+    "sheet_name": "Palm Beach County (FL)",
+    "pid": "565238795",
+    "key": "palm-beach-county",
+    "live_slug": "palm-beach-county",
+    "ga_name": "Palm Beach County"
+  },
+  {
+    "row": 73,
+    "sheet_name": "Park City (UT)",
+    "pid": "565185519",
+    "key": "park-city",
+    "live_slug": "park-city",
+    "ga_name": "Park City"
+  },
+  {
+    "row": 74,
+    "sheet_name": "Phoenix (AZ)",
+    "pid": "565171291",
+    "key": "phoenix",
+    "live_slug": "phoenix",
+    "ga_name": "Phoenix"
+  },
+  {
+    "row": 75,
+    "sheet_name": "Greater Pittsburgh (PA)",
+    "pid": "565225308",
+    "key": "pittsburgh",
+    "live_slug": "pittsburgh",
+    "ga_name": "Pittsburgh"
+  },
+  {
+    "row": 76,
+    "sheet_name": "Treasure Coast (FL)",
+    "pid": "509008722",
+    "key": "port-st-lucie",
+    "live_slug": "port-st-lucie",
+    "ga_name": "Treasure Coast / North PB County"
+  },
+  {
+    "row": 77,
+    "sheet_name": "Providence (RI)",
+    "pid": "565246450",
+    "key": "providence",
+    "live_slug": "providence",
+    "ga_name": "Rhode Island"
+  },
+  {
+    "row": 78,
+    "sheet_name": "Raleigh (NC)",
+    "pid": "565181256",
+    "key": "raleigh",
+    "live_slug": "raleigh",
+    "ga_name": "NC Triangle \u2013 Raleigh"
+  },
+  {
+    "row": 79,
+    "sheet_name": "Reno (NV)",
+    "pid": "534980141",
+    "key": "reno",
+    "live_slug": "reno",
+    "ga_name": "Reno"
+  },
+  {
+    "row": 80,
+    "sheet_name": "Richmond (VA)",
+    "pid": "508962877",
+    "key": "richmond",
+    "live_slug": "richmond",
+    "ga_name": "Richmond"
+  },
+  {
+    "row": 81,
+    "sheet_name": "Salt Lake City (UT)",
+    "pid": "565233409",
+    "key": "salt-lake-city",
+    "live_slug": "salt-lake-city",
+    "ga_name": "Salt Lake City"
+  },
+  {
+    "row": 82,
+    "sheet_name": "San Antonio (TX)",
+    "pid": "508957526",
+    "key": "san-antonio",
+    "live_slug": "san-antonio",
+    "ga_name": "San Antonio"
+  },
+  {
+    "row": 83,
+    "sheet_name": "San Francisco (CA)",
+    "pid": "565239451",
+    "key": "san-francisco",
+    "live_slug": "san-francisco",
+    "ga_name": "San Francisco"
+  },
+  {
+    "row": 84,
+    "sheet_name": "Sarasota / Venice (FL)",
+    "pid": "565236956",
+    "key": "sarasota",
+    "live_slug": "sarasota",
+    "ga_name": "Southwest Florida"
+  },
+  {
+    "row": 85,
+    "sheet_name": "Savannah (GA)",
+    "pid": "565179647",
+    "key": "savannah",
+    "live_slug": "savannah",
+    "ga_name": "Savannah"
+  },
+  {
+    "row": 86,
+    "sheet_name": "Scottsdale (AZ)",
+    "pid": "565150164",
+    "key": "scottsdale",
+    "live_slug": "scottsdale",
+    "ga_name": "Scottsdale"
+  },
+  {
+    "row": 87,
+    "sheet_name": "Michiana (IN)",
+    "pid": "565170792",
+    "key": "south-bend",
+    "live_slug": "south-bend",
+    "ga_name": "Michiana"
+  },
+  {
+    "row": 88,
+    "sheet_name": "South Houston (TX)",
+    "pid": "565231435",
+    "key": "south-houston",
+    "live_slug": "houston",
+    "ga_name": "South Houston"
+  },
+  {
+    "row": 89,
+    "sheet_name": "South Boston (MA)",
+    "pid": "565139363",
+    "key": "southie",
+    "live_slug": "boston",
+    "ga_name": "Bristol - Plymouth"
+  },
+  {
+    "row": 90,
+    "sheet_name": "Springfield (MO)",
+    "pid": "565229833",
+    "key": "springfield",
+    "live_slug": "springfield",
+    "ga_name": "Springfield"
+  },
+  {
+    "row": 91,
+    "sheet_name": "St. George (UT)",
+    "pid": "565161975",
+    "key": "st-george",
+    "live_slug": "st-george",
+    "ga_name": "St. George"
+  },
+  {
+    "row": 92,
+    "sheet_name": "St. Louis (MO)",
+    "pid": "508997226",
+    "key": "st-louis",
+    "live_slug": "st-louis",
+    "ga_name": "St. Louis"
+  },
+  {
+    "row": 93,
+    "sheet_name": "St. Petersburg (FL)",
+    "pid": "565147336",
+    "key": "st-petersburg",
+    "live_slug": "st-petersburg",
+    "ga_name": "St. Petersburg"
+  },
+  {
+    "row": 94,
+    "sheet_name": "Suncoast (FL)",
+    "pid": "565235988",
+    "key": "suncoast",
+    "live_slug": "tampa",
+    "ga_name": "Suncoast"
+  },
+  {
+    "row": 95,
+    "sheet_name": "Greater Tampa (FL)",
+    "pid": "508985900",
+    "key": "greater-tampa-south-hillsborough",
+    "live_slug": "tampa",
+    "ga_name": "Greater Tampa"
+  },
+  {
+    "row": 96,
+    "sheet_name": "The Woodlands (TX)",
+    "pid": "565177825",
+    "key": "the-woodlands",
+    "live_slug": "the-woodlands",
+    "ga_name": "The Woodlands"
+  },
+  {
+    "row": 97,
+    "sheet_name": "Northern Michigan (MI)",
+    "pid": "565148874",
+    "key": "traverse-city",
+    "live_slug": "traverse-city",
+    "ga_name": "Northern Michigan"
+  },
+  {
+    "row": 98,
+    "sheet_name": "Tulsa (OK)",
+    "pid": "565168843",
+    "key": "tulsa",
+    "live_slug": "tulsa",
+    "ga_name": "Oklahoma"
+  },
+  {
+    "row": 99,
+    "sheet_name": "Utah County (UT)",
+    "pid": "565229836",
+    "key": "utah-county",
+    "live_slug": "utah-county",
+    "ga_name": "Utah County"
+  },
+  {
+    "row": 100,
+    "sheet_name": "West Houston (TX)",
+    "pid": "565237029",
+    "key": "west-houston",
+    "live_slug": "houston",
+    "ga_name": "West Houston"
+  },
+  {
+    "row": 101,
+    "sheet_name": "Main Line (PA)",
+    "pid": "565231104",
+    "key": "west-philadelphia",
+    "live_slug": "philadelphia",
+    "ga_name": "Main Line"
+  },
+  {
+    "row": 102,
+    "sheet_name": "Westchester (NY)",
+    "pid": "509001863",
+    "key": "westchester-county",
+    "live_slug": "westchester-county",
+    "ga_name": "Westchester"
+  },
+  {
+    "row": 103,
+    "sheet_name": "Wilmington (NC)",
+    "pid": "565170168",
+    "key": "wilmington",
+    "live_slug": "wilmington",
+    "ga_name": "Wilmington"
+  }
+]

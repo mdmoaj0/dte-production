@@ -1,0 +1,2232 @@
+{
+  "generated_at": "2026-12-01T23:18:33.895649+00:00",
+  "prod": "https://dogtrainingelite.com",
+  "stage": "https://dtelite.wpenginepowered.com",
+  "prod_location_sitemaps": 95,
+  "stage_json_locations": 95,
+  "same_count": 95,
+  "not_same_count": 0,
+  "locations": [
+    {
+      "slug": "albuquerque",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 66,
+      "stage_json_pages": 67,
+      "shared_listed": 66,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/albuquerque/reviews"
+      ]
+    },
+    {
+      "slug": "annapolis",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 80,
+      "stage_json_pages": 80,
+      "shared_listed": 79,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/annapolis/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/annapolis/reviews"
+      ]
+    },
+    {
+      "slug": "asheville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 84,
+      "stage_json_pages": 85,
+      "shared_listed": 84,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/asheville/reviews"
+      ]
+    },
+    {
+      "slug": "atlanta",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 92,
+      "stage_json_pages": 92,
+      "shared_listed": 91,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/atlanta/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/atlanta/reviews"
+      ]
+    },
+    {
+      "slug": "augusta",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 77,
+      "stage_json_pages": 77,
+      "shared_listed": 76,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/augusta/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/augusta/reviews"
+      ]
+    },
+    {
+      "slug": "austin",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 150,
+      "stage_json_pages": 150,
+      "shared_listed": 149,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/austin/cities-we-serve/cedar-park-dog-trainer"
+      ],
+      "sample_stage_only_listed": [
+        "/austin/reviews"
+      ]
+    },
+    {
+      "slug": "baltimore",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 82,
+      "stage_json_pages": 82,
+      "shared_listed": 81,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/baltimore/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/baltimore/reviews"
+      ]
+    },
+    {
+      "slug": "boston",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 122,
+      "stage_json_pages": 123,
+      "shared_listed": 122,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/boston/reviews"
+      ]
+    },
+    {
+      "slug": "bridgewater",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 62,
+      "stage_json_pages": 63,
+      "shared_listed": 62,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/bridgewater/reviews"
+      ]
+    },
+    {
+      "slug": "carmel-fishers",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 72,
+      "stage_json_pages": 73,
+      "shared_listed": 72,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/carmel-fishers/reviews"
+      ]
+    },
+    {
+      "slug": "charleston",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 116,
+      "stage_json_pages": 116,
+      "shared_listed": 115,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/charleston/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/charleston/reviews"
+      ]
+    },
+    {
+      "slug": "charlotte",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 91,
+      "stage_json_pages": 91,
+      "shared_listed": 90,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/charlotte/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/charlotte/reviews"
+      ]
+    },
+    {
+      "slug": "chattanooga",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 76,
+      "stage_json_pages": 77,
+      "shared_listed": 76,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/chattanooga/reviews"
+      ]
+    },
+    {
+      "slug": "chicago",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 140,
+      "stage_json_pages": 140,
+      "shared_listed": 139,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/chicago/cities-we-serve/lake-view"
+      ],
+      "sample_stage_only_listed": [
+        "/chicago/reviews"
+      ]
+    },
+    {
+      "slug": "cincinnati",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 91,
+      "stage_json_pages": 91,
+      "shared_listed": 90,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/cincinnati/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/cincinnati/reviews"
+      ]
+    },
+    {
+      "slug": "clarksville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 64,
+      "stage_json_pages": 65,
+      "shared_listed": 64,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/clarksville/reviews"
+      ]
+    },
+    {
+      "slug": "cleveland",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 174,
+      "stage_json_pages": 173,
+      "shared_listed": 172,
+      "prod_only_listed": 2,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 2,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/cleveland/about/payment-options",
+        "/cleveland/cities-we-serve/dog-training-bedford"
+      ],
+      "sample_stage_only_listed": [
+        "/cleveland/reviews"
+      ]
+    },
+    {
+      "slug": "columbia-sc",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 87,
+      "stage_json_pages": 88,
+      "shared_listed": 87,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/columbia-sc/reviews"
+      ]
+    },
+    {
+      "slug": "columbus",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 105,
+      "stage_json_pages": 106,
+      "shared_listed": 105,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/columbus/reviews"
+      ]
+    },
+    {
+      "slug": "connecticut",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 107,
+      "stage_json_pages": 108,
+      "shared_listed": 107,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/connecticut/reviews"
+      ]
+    },
+    {
+      "slug": "corpus-christi",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 90,
+      "stage_json_pages": 90,
+      "shared_listed": 88,
+      "prod_only_listed": 2,
+      "stage_only_listed": 2,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 2,
+      "listed_stage_but_live_on_prod": 2,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/corpus-christi/about/payment-options",
+        "/corpus-christi/cities-we-serve/port-o'connor"
+      ],
+      "sample_stage_only_listed": [
+        "/corpus-christi/cities-we-serve/port-o",
+        "/corpus-christi/reviews"
+      ]
+    },
+    {
+      "slug": "dallas",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 77,
+      "stage_json_pages": 77,
+      "shared_listed": 76,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/dallas/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/dallas/reviews"
+      ]
+    },
+    {
+      "slug": "davis-weber-county",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 91,
+      "stage_json_pages": 91,
+      "shared_listed": 90,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/davis-weber-county/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/davis-weber-county/reviews"
+      ]
+    },
+    {
+      "slug": "denver",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 104,
+      "stage_json_pages": 105,
+      "shared_listed": 104,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/denver/reviews"
+      ]
+    },
+    {
+      "slug": "des-moines",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 78,
+      "stage_json_pages": 79,
+      "shared_listed": 78,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/des-moines/reviews"
+      ]
+    },
+    {
+      "slug": "durham",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 70,
+      "stage_json_pages": 70,
+      "shared_listed": 69,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/durham/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/durham/reviews"
+      ]
+    },
+    {
+      "slug": "fort-lauderdale",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 82,
+      "stage_json_pages": 82,
+      "shared_listed": 81,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/fort-lauderdale/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/fort-lauderdale/reviews"
+      ]
+    },
+    {
+      "slug": "fort-wayne",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 73,
+      "stage_json_pages": 74,
+      "shared_listed": 73,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/fort-wayne/reviews"
+      ]
+    },
+    {
+      "slug": "fort-worth",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 88,
+      "stage_json_pages": 88,
+      "shared_listed": 87,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/fort-worth/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/fort-worth/reviews"
+      ]
+    },
+    {
+      "slug": "frisco",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 76,
+      "stage_json_pages": 76,
+      "shared_listed": 75,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/frisco/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/frisco/reviews"
+      ]
+    },
+    {
+      "slug": "gilbert",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 69,
+      "stage_json_pages": 69,
+      "shared_listed": 68,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/gilbert/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/gilbert/reviews"
+      ]
+    },
+    {
+      "slug": "grand-rapids",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 81,
+      "stage_json_pages": 82,
+      "shared_listed": 81,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/grand-rapids/reviews"
+      ]
+    },
+    {
+      "slug": "green-bay",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 70,
+      "stage_json_pages": 71,
+      "shared_listed": 70,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/green-bay/reviews"
+      ]
+    },
+    {
+      "slug": "greenville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 101,
+      "stage_json_pages": 102,
+      "shared_listed": 101,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/greenville/reviews"
+      ]
+    },
+    {
+      "slug": "henderson",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 61,
+      "stage_json_pages": 62,
+      "shared_listed": 61,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/henderson/reviews"
+      ]
+    },
+    {
+      "slug": "hendersonville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 65,
+      "stage_json_pages": 66,
+      "shared_listed": 65,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/hendersonville/reviews"
+      ]
+    },
+    {
+      "slug": "houston",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 119,
+      "stage_json_pages": 119,
+      "shared_listed": 118,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/houston/cities-we-serve/dog-trainer-highlands"
+      ],
+      "sample_stage_only_listed": [
+        "/houston/reviews"
+      ]
+    },
+    {
+      "slug": "howard-county",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 82,
+      "stage_json_pages": 82,
+      "shared_listed": 81,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/howard-county/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/howard-county/reviews"
+      ]
+    },
+    {
+      "slug": "huntsville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 71,
+      "stage_json_pages": 72,
+      "shared_listed": 71,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/huntsville/reviews"
+      ]
+    },
+    {
+      "slug": "indianapolis",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 70,
+      "stage_json_pages": 71,
+      "shared_listed": 70,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/indianapolis/reviews"
+      ]
+    },
+    {
+      "slug": "jacksonville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 79,
+      "stage_json_pages": 80,
+      "shared_listed": 79,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/jacksonville/reviews"
+      ]
+    },
+    {
+      "slug": "kansas-city",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 120,
+      "stage_json_pages": 121,
+      "shared_listed": 120,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/kansas-city/reviews"
+      ]
+    },
+    {
+      "slug": "katy",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 71,
+      "stage_json_pages": 71,
+      "shared_listed": 70,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/katy/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/katy/reviews"
+      ]
+    },
+    {
+      "slug": "kenosha",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 87,
+      "stage_json_pages": 88,
+      "shared_listed": 87,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/kenosha/reviews"
+      ]
+    },
+    {
+      "slug": "kentuckiana",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 163,
+      "stage_json_pages": 164,
+      "shared_listed": 163,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/kentuckiana/reviews"
+      ]
+    },
+    {
+      "slug": "knoxville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 89,
+      "stage_json_pages": 89,
+      "shared_listed": 88,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/knoxville/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/knoxville/reviews"
+      ]
+    },
+    {
+      "slug": "lancaster",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 66,
+      "stage_json_pages": 67,
+      "shared_listed": 66,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/lancaster/reviews"
+      ]
+    },
+    {
+      "slug": "las-vegas",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 64,
+      "stage_json_pages": 65,
+      "shared_listed": 64,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/las-vegas/reviews"
+      ]
+    },
+    {
+      "slug": "lexington",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 68,
+      "stage_json_pages": 68,
+      "shared_listed": 67,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/lexington/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/lexington/reviews"
+      ]
+    },
+    {
+      "slug": "little-rock",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 74,
+      "stage_json_pages": 75,
+      "shared_listed": 74,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/little-rock/reviews"
+      ]
+    },
+    {
+      "slug": "los-angeles",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 103,
+      "stage_json_pages": 104,
+      "shared_listed": 103,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/los-angeles/reviews"
+      ]
+    },
+    {
+      "slug": "louisville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 88,
+      "stage_json_pages": 88,
+      "shared_listed": 87,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/louisville/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/louisville/reviews"
+      ]
+    },
+    {
+      "slug": "madison",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 105,
+      "stage_json_pages": 106,
+      "shared_listed": 105,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/madison/reviews"
+      ]
+    },
+    {
+      "slug": "manchester",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 77,
+      "stage_json_pages": 77,
+      "shared_listed": 76,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/manchester/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/manchester/reviews"
+      ]
+    },
+    {
+      "slug": "mesa",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 65,
+      "stage_json_pages": 65,
+      "shared_listed": 64,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/mesa/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/mesa/reviews"
+      ]
+    },
+    {
+      "slug": "metro-detroit",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 81,
+      "stage_json_pages": 82,
+      "shared_listed": 81,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/metro-detroit/reviews"
+      ]
+    },
+    {
+      "slug": "mid-oregon",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 100,
+      "stage_json_pages": 101,
+      "shared_listed": 100,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/mid-oregon/reviews"
+      ]
+    },
+    {
+      "slug": "milwaukee",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 102,
+      "stage_json_pages": 103,
+      "shared_listed": 102,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/milwaukee/reviews"
+      ]
+    },
+    {
+      "slug": "minneapolis",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 107,
+      "stage_json_pages": 108,
+      "shared_listed": 107,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/minneapolis/reviews"
+      ]
+    },
+    {
+      "slug": "montgomery-county",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 75,
+      "stage_json_pages": 76,
+      "shared_listed": 75,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/montgomery-county/reviews"
+      ]
+    },
+    {
+      "slug": "murfreesboro",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 70,
+      "stage_json_pages": 71,
+      "shared_listed": 70,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/murfreesboro/reviews"
+      ]
+    },
+    {
+      "slug": "naperville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 87,
+      "stage_json_pages": 87,
+      "shared_listed": 86,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/naperville/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/naperville/reviews"
+      ]
+    },
+    {
+      "slug": "nashville",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 72,
+      "stage_json_pages": 72,
+      "shared_listed": 71,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/nashville/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/nashville/reviews"
+      ]
+    },
+    {
+      "slug": "oklahoma-city",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 79,
+      "stage_json_pages": 80,
+      "shared_listed": 79,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/oklahoma-city/reviews"
+      ]
+    },
+    {
+      "slug": "omaha",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 63,
+      "stage_json_pages": 63,
+      "shared_listed": 62,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/omaha/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/omaha/reviews"
+      ]
+    },
+    {
+      "slug": "orlando",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 99,
+      "stage_json_pages": 98,
+      "shared_listed": 97,
+      "prod_only_listed": 2,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 2,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/orlando/cities-we-serve/dog-training-winter-park",
+        "/orlando/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/orlando/reviews"
+      ]
+    },
+    {
+      "slug": "palm-beach-county",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 99,
+      "stage_json_pages": 100,
+      "shared_listed": 99,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/palm-beach-county/reviews"
+      ]
+    },
+    {
+      "slug": "panama-city",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 91,
+      "stage_json_pages": 92,
+      "shared_listed": 91,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/panama-city/reviews"
+      ]
+    },
+    {
+      "slug": "park-city",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 75,
+      "stage_json_pages": 76,
+      "shared_listed": 75,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/park-city/reviews"
+      ]
+    },
+    {
+      "slug": "philadelphia",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 76,
+      "stage_json_pages": 76,
+      "shared_listed": 75,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/philadelphia/cities-we-serve/dog-training-chester-county"
+      ],
+      "sample_stage_only_listed": [
+        "/philadelphia/reviews"
+      ]
+    },
+    {
+      "slug": "phoenix",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 83,
+      "stage_json_pages": 83,
+      "shared_listed": 82,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/phoenix/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/phoenix/reviews"
+      ]
+    },
+    {
+      "slug": "pittsburgh",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 66,
+      "stage_json_pages": 67,
+      "shared_listed": 66,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/pittsburgh/reviews"
+      ]
+    },
+    {
+      "slug": "port-st-lucie",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 81,
+      "stage_json_pages": 80,
+      "shared_listed": 79,
+      "prod_only_listed": 2,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 2,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/port-st-lucie/about/payment-options",
+        "/port-st-lucie/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/port-st-lucie/reviews"
+      ]
+    },
+    {
+      "slug": "providence",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 89,
+      "stage_json_pages": 90,
+      "shared_listed": 89,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/providence/reviews"
+      ]
+    },
+    {
+      "slug": "raleigh",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 70,
+      "stage_json_pages": 70,
+      "shared_listed": 69,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/raleigh/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/raleigh/reviews"
+      ]
+    },
+    {
+      "slug": "reno",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 62,
+      "stage_json_pages": 63,
+      "shared_listed": 62,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/reno/reviews"
+      ]
+    },
+    {
+      "slug": "richmond",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 79,
+      "stage_json_pages": 79,
+      "shared_listed": 78,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/richmond/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/richmond/reviews"
+      ]
+    },
+    {
+      "slug": "salt-lake-city",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 80,
+      "stage_json_pages": 81,
+      "shared_listed": 80,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/salt-lake-city/reviews"
+      ]
+    },
+    {
+      "slug": "san-antonio",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 83,
+      "stage_json_pages": 83,
+      "shared_listed": 82,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/san-antonio/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/san-antonio/reviews"
+      ]
+    },
+    {
+      "slug": "san-francisco",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 66,
+      "stage_json_pages": 66,
+      "shared_listed": 65,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/san-francisco/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/san-francisco/reviews"
+      ]
+    },
+    {
+      "slug": "sarasota",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 99,
+      "stage_json_pages": 99,
+      "shared_listed": 98,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/sarasota/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/sarasota/reviews"
+      ]
+    },
+    {
+      "slug": "savannah",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 95,
+      "stage_json_pages": 95,
+      "shared_listed": 94,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/savannah/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/savannah/reviews"
+      ]
+    },
+    {
+      "slug": "scottsdale",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 67,
+      "stage_json_pages": 67,
+      "shared_listed": 66,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/scottsdale/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/scottsdale/reviews"
+      ]
+    },
+    {
+      "slug": "south-bend",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 72,
+      "stage_json_pages": 72,
+      "shared_listed": 71,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/south-bend/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/south-bend/reviews"
+      ]
+    },
+    {
+      "slug": "springfield",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 71,
+      "stage_json_pages": 71,
+      "shared_listed": 70,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/springfield/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/springfield/reviews"
+      ]
+    },
+    {
+      "slug": "st-george",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 85,
+      "stage_json_pages": 85,
+      "shared_listed": 84,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/st-george/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/st-george/reviews"
+      ]
+    },
+    {
+      "slug": "st-louis",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 107,
+      "stage_json_pages": 108,
+      "shared_listed": 107,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/st-louis/reviews"
+      ]
+    },
+    {
+      "slug": "st-petersburg",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 68,
+      "stage_json_pages": 69,
+      "shared_listed": 68,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/st-petersburg/reviews"
+      ]
+    },
+    {
+      "slug": "tampa",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 112,
+      "stage_json_pages": 111,
+      "shared_listed": 110,
+      "prod_only_listed": 2,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 2,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": true,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/tampa/cities-we-serve/dog-training-pasco-county",
+        "/tampa/es/english"
+      ],
+      "sample_stage_only_listed": [
+        "/tampa/reviews"
+      ]
+    },
+    {
+      "slug": "the-woodlands",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 74,
+      "stage_json_pages": 74,
+      "shared_listed": 73,
+      "prod_only_listed": 1,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 1,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [
+        "/the-woodlands/about/payment-options"
+      ],
+      "sample_stage_only_listed": [
+        "/the-woodlands/reviews"
+      ]
+    },
+    {
+      "slug": "traverse-city",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 73,
+      "stage_json_pages": 74,
+      "shared_listed": 73,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/traverse-city/reviews"
+      ]
+    },
+    {
+      "slug": "tulsa",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 68,
+      "stage_json_pages": 69,
+      "shared_listed": 68,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/tulsa/reviews"
+      ]
+    },
+    {
+      "slug": "utah-county",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 81,
+      "stage_json_pages": 82,
+      "shared_listed": 81,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/utah-county/reviews"
+      ]
+    },
+    {
+      "slug": "westchester-county",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 79,
+      "stage_json_pages": 80,
+      "shared_listed": 79,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/westchester-county/reviews"
+      ]
+    },
+    {
+      "slug": "wilmington",
+      "same": "yes",
+      "reason": "same page set (HTTP)",
+      "prod_sitemap_pages": 67,
+      "stage_json_pages": 68,
+      "shared_listed": 67,
+      "prod_only_listed": 0,
+      "stage_only_listed": 1,
+      "prod_pages_missing_on_stage": 0,
+      "stage_pages_missing_on_prod": 0,
+      "listed_prod_but_live_on_stage": 0,
+      "listed_stage_but_live_on_prod": 1,
+      "has_spanish_sitemap": false,
+      "sample_missing_on_stage": [],
+      "sample_missing_on_prod": [],
+      "sample_prod_only_listed": [],
+      "sample_stage_only_listed": [
+        "/wilmington/reviews"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "austintx",
+      "hub": "austin",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "chicagoland",
+      "hub": "chicago",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "chitown",
+      "hub": "chicago",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "greater-cleveland",
+      "hub": "cleveland",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "greater-philadelphia",
+      "hub": "philadelphia",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "greater-tampa-south-hillsborough",
+      "hub": "tampa",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "hillcountry",
+      "hub": "austin",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "nm",
+      "hub": "albuquerque",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "north-boston",
+      "hub": "boston",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "north-east-houston",
+      "hub": "houston",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "north-orlando",
+      "hub": "orlando",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "northeast-ohio",
+      "hub": "cleveland",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "orlando-fl",
+      "hub": "orlando",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "south-houston",
+      "hub": "houston",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "southie",
+      "hub": "boston",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "suncoast",
+      "hub": "tampa",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "west-houston",
+      "hub": "houston",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    },
+    {
+      "alias": "west-philadelphia",
+      "hub": "philadelphia",
+      "hub_in_prod": true,
+      "hub_in_stage": true,
+      "alias_in_stage_json": false
+    }
+  ],
+  "prod_only_locations": [],
+  "stage_only_locations": []
+}

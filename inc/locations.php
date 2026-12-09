@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const DTE_LOCATIONS_DB = '5';
+const DTE_LOCATIONS_DB = '6';
 
 add_action( 'init', 'dte_locations_install' );
 add_action( 'admin_menu', 'dte_locations_admin_menu' );
@@ -38,6 +38,17 @@ function dte_locations_table() {
 function dte_locations_install() {
 	if ( get_option( 'dte_locations_db_version' ) === DTE_LOCATIONS_DB && get_option( 'dte_locations_seeded' ) ) {
 		dte_locations_ensure_widget_columns();
+		dte_locations_repair_cities();
+		dte_locations_repair_market_cities();
+		dte_locations_ensure_missing_markets();
+		dte_locations_seed_new_mexico_widgets();
+		return;
+	}
+
+	// Already-seeded production: only add missing columns. Do not rescan/backfill on a live request.
+	if ( get_option( 'dte_locations_seeded' ) ) {
+		dte_locations_ensure_widget_columns();
+		update_option( 'dte_locations_db_version', DTE_LOCATIONS_DB );
 		dte_locations_repair_cities();
 		dte_locations_repair_market_cities();
 		dte_locations_ensure_missing_markets();
@@ -74,6 +85,8 @@ function dte_locations_install() {
 		lead_form_enabled tinyint(1) NOT NULL DEFAULT 1,
 		tracking_enabled tinyint(1) NOT NULL DEFAULT 1,
 		tracking_scripts longtext NOT NULL,
+		publish_status varchar(20) NOT NULL DEFAULT 'published',
+		redirect_url varchar(500) NOT NULL DEFAULT '/',
 		menu_order int(11) NOT NULL DEFAULT 0,
 		PRIMARY KEY  (id),
 		UNIQUE KEY location_num (location_num)
@@ -288,6 +301,13 @@ function dte_locations_ensure_widget_columns() {
 	if ( ! in_array( 'tracking_scripts', $cols, true ) ) {
 		$wpdb->query( "ALTER TABLE {$table} ADD COLUMN tracking_scripts longtext NULL AFTER tracking_enabled" );
 	}
+	// Existing rows stay published; Draft only after an admin saves that status.
+	if ( ! in_array( 'publish_status', $cols, true ) ) {
+		$wpdb->query( "ALTER TABLE {$table} ADD COLUMN publish_status varchar(20) NOT NULL DEFAULT 'published' AFTER tracking_scripts" );
+	}
+	if ( ! in_array( 'redirect_url', $cols, true ) ) {
+		$wpdb->query( "ALTER TABLE {$table} ADD COLUMN redirect_url varchar(500) NOT NULL DEFAULT '/' AFTER publish_status" );
+	}
 }
 
 /**
@@ -416,6 +436,8 @@ function dte_locations_admin_page() {
 						<option value="form-off"><?php esc_html_e( 'Form off', 'dogtrainingelite' ); ?></option>
 						<option value="tracking-on"><?php esc_html_e( 'Tracking on', 'dogtrainingelite' ); ?></option>
 						<option value="tracking-off"><?php esc_html_e( 'Tracking off', 'dogtrainingelite' ); ?></option>
+						<option value="published"><?php esc_html_e( 'Published', 'dogtrainingelite' ); ?></option>
+						<option value="draft"><?php esc_html_e( 'Draft', 'dogtrainingelite' ); ?></option>
 					</select>
 				</label>
 				<div class="dte-bulk">
@@ -429,6 +451,8 @@ function dte_locations_admin_page() {
 							<option value="lead_form_enabled:1"><?php esc_html_e( 'Enable lead form', 'dogtrainingelite' ); ?></option>
 							<option value="tracking_enabled:0"><?php esc_html_e( 'Disable tracking', 'dogtrainingelite' ); ?></option>
 							<option value="tracking_enabled:1"><?php esc_html_e( 'Enable tracking', 'dogtrainingelite' ); ?></option>
+							<option value="publish_status:published"><?php esc_html_e( 'Set Published', 'dogtrainingelite' ); ?></option>
+							<option value="publish_status:draft"><?php esc_html_e( 'Set Draft', 'dogtrainingelite' ); ?></option>
 						</select>
 					</label>
 					<button type="button" class="dte-btn dte-btn-primary" id="dte-bulk-apply" disabled><?php esc_html_e( 'Apply', 'dogtrainingelite' ); ?></button>
@@ -520,6 +544,20 @@ function dte_locations_admin_page() {
 						<span><?php esc_html_e( 'URL', 'dogtrainingelite' ); ?></span>
 						<input type="url" id="dte-url" placeholder="https://dogtrainingelite.com/phoenix">
 					</label>
+					<div class="dte-split">
+						<label>
+							<span><?php esc_html_e( 'Status', 'dogtrainingelite' ); ?></span>
+							<select id="dte-publish-status">
+								<option value="published"><?php esc_html_e( 'Published', 'dogtrainingelite' ); ?></option>
+								<option value="draft"><?php esc_html_e( 'Draft', 'dogtrainingelite' ); ?></option>
+							</select>
+						</label>
+						<label id="dte-redirect-wrap">
+							<span><?php esc_html_e( 'Redirect URL', 'dogtrainingelite' ); ?></span>
+							<input type="text" id="dte-redirect-url" value="/" placeholder="/">
+							<small><?php esc_html_e( 'When Draft, every page under this location (home, about, reviews, and the rest) 301s here. Default is the homepage (/). Live pages stay unchanged until you switch a location to Draft.', 'dogtrainingelite' ); ?></small>
+						</label>
+					</div>
 					<label>
 						<span><?php esc_html_e( 'Surrounding areas', 'dogtrainingelite' ); ?></span>
 						<textarea id="dte-areas" placeholder="Scottsdale&#10;Tempe&#10;Chandler"></textarea>
@@ -656,7 +694,8 @@ function dte_locations_ajax() {
 		$ids = is_array( $ids ) ? array_values( array_filter( array_map( 'intval', $ids ) ) ) : array();
 		$field   = isset( $_POST['field'] ) ? sanitize_key( wp_unslash( $_POST['field'] ) ) : '';
 		$enabled = isset( $_POST['enabled'] ) && (string) wp_unslash( $_POST['enabled'] ) === '1' ? 1 : 0;
-		$result  = dte_locations_set_widget_flags( $ids, $field, $enabled );
+		$value   = isset( $_POST['value'] ) ? sanitize_key( wp_unslash( $_POST['value'] ) ) : '';
+		$result  = dte_locations_set_widget_flags( $ids, $field, $enabled, $value );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}
@@ -818,7 +857,14 @@ function dte_get_locations() {
 	if ( is_array( $cols ) && in_array( 'tracking_enabled', $cols, true ) ) {
 		$enabled_sql .= ', tracking_enabled';
 	}
-	$rows = $wpdb->get_results( "SELECT id, location_num, name, city, state, tagline, phone, address, areas, about, hero_image, photo, lat, lng, path, url, webchat_snippet, lead_form_snippet{$enabled_sql}{$tracking_sql} FROM {$table} ORDER BY menu_order ASC, name ASC", ARRAY_A );
+	$status_sql = '';
+	if ( is_array( $cols ) && in_array( 'publish_status', $cols, true ) ) {
+		$status_sql .= ', publish_status';
+	}
+	if ( is_array( $cols ) && in_array( 'redirect_url', $cols, true ) ) {
+		$status_sql .= ', redirect_url';
+	}
+	$rows = $wpdb->get_results( "SELECT id, location_num, name, city, state, tagline, phone, address, areas, about, hero_image, photo, lat, lng, path, url, webchat_snippet, lead_form_snippet{$enabled_sql}{$tracking_sql}{$status_sql} FROM {$table} ORDER BY menu_order ASC, name ASC", ARRAY_A );
 
 	if ( ! is_array( $rows ) ) {
 		return array();
@@ -826,6 +872,14 @@ function dte_get_locations() {
 
 	$locations = array();
 	foreach ( $rows as $row ) {
+		$status = isset( $row['publish_status'] ) ? strtolower( trim( (string) $row['publish_status'] ) ) : 'published';
+		if ( 'draft' !== $status ) {
+			$status = 'published';
+		}
+		$redirect = isset( $row['redirect_url'] ) ? trim( (string) $row['redirect_url'] ) : '/';
+		if ( '' === $redirect ) {
+			$redirect = '/';
+		}
 		$locations[] = array(
 			'id'                => (int) $row['id'],
 			'location_num'      => (int) $row['location_num'],
@@ -849,6 +903,8 @@ function dte_get_locations() {
 			'lead_form_enabled' => array_key_exists( 'lead_form_enabled', $row ) ? (int) $row['lead_form_enabled'] : 1,
 			'tracking_enabled'  => array_key_exists( 'tracking_enabled', $row ) ? (int) $row['tracking_enabled'] : 1,
 			'tracking_scripts'  => isset( $row['tracking_scripts'] ) ? (string) $row['tracking_scripts'] : '',
+			'publish_status'    => $status,
+			'redirect_url'      => $redirect,
 		);
 	}
 
@@ -1016,6 +1072,12 @@ function dte_locations_sanitize( $raw ) {
 	$tracking_enabled = array_key_exists( 'tracking_enabled', $raw )
 		? ( ! empty( $raw['tracking_enabled'] ) && (string) $raw['tracking_enabled'] !== '0' ? 1 : 0 )
 		: 1;
+	// Missing status stays published so CSV/legacy saves never draft a live studio.
+	$publish_status = isset( $raw['publish_status'] ) ? strtolower( sanitize_key( (string) $raw['publish_status'] ) ) : 'published';
+	if ( 'draft' !== $publish_status ) {
+		$publish_status = 'published';
+	}
+	$redirect_url = dte_locations_sanitize_redirect_url( isset( $raw['redirect_url'] ) ? $raw['redirect_url'] : '/' );
 
 	if ( is_wp_error( $webchat ) ) {
 		return $webchat;
@@ -1094,7 +1156,57 @@ function dte_locations_sanitize( $raw ) {
 		'lead_form_enabled' => $lead_form_enabled,
 		'tracking_enabled'  => $tracking_enabled,
 		'tracking_scripts'  => $tracking,
+		'publish_status'    => $publish_status,
+		'redirect_url'      => $redirect_url,
 	);
+}
+
+/**
+ * Normalize a draft redirect target to a site-relative path.
+ *
+ * @param mixed $raw Raw redirect value.
+ * @return string Path such as "/" or "/locations".
+ */
+function dte_locations_sanitize_redirect_url( $raw ) {
+	$value = trim( (string) $raw );
+	if ( '' === $value ) {
+		return '/';
+	}
+
+	$home = untrailingslashit( home_url( '/' ) );
+	if ( 0 === stripos( $value, $home ) ) {
+		$value = substr( $value, strlen( $home ) );
+		$value = ( false === $value || '' === $value ) ? '/' : $value;
+	}
+
+	if ( preg_match( '#^https?://#i', $value ) || 0 === strpos( $value, '//' ) ) {
+		return '/';
+	}
+
+	if ( '#' === $value[0] || '?' === $value[0] ) {
+		return '/';
+	}
+
+	if ( '/' !== $value[0] ) {
+		$value = '/' . $value;
+	}
+
+	$path = wp_parse_url( $value, PHP_URL_PATH );
+	if ( ! is_string( $path ) || '' === $path ) {
+		return '/';
+	}
+
+	$path = '/' . trim( $path, '/' );
+	if ( '/' !== $path ) {
+		$path = untrailingslashit( $path );
+	}
+
+	$query = wp_parse_url( $value, PHP_URL_QUERY );
+	if ( is_string( $query ) && '' !== $query ) {
+		$path .= '?' . $query;
+	}
+
+	return $path;
 }
 
 /**
@@ -1139,8 +1251,10 @@ function dte_locations_save( $raw ) {
 		'lead_form_enabled' => $data['lead_form_enabled'],
 		'tracking_enabled'  => $data['tracking_enabled'],
 		'tracking_scripts'  => $data['tracking_scripts'],
+		'publish_status'    => $data['publish_status'],
+		'redirect_url'      => $data['redirect_url'],
 	);
-	$formats = array( '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%d', '%s' );
+	$formats = array( '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%d', '%s', '%s', '%s' );
 
 	$path_owner = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE path = %s", $data['path'] ) );
 	if ( $path_owner && $path_owner !== $data['id'] ) {
@@ -1148,7 +1262,7 @@ function dte_locations_save( $raw ) {
 	}
 
 	if ( $data['id'] ) {
-		$previous = $wpdb->get_row( $wpdb->prepare( "SELECT address, city, state FROM {$table} WHERE id = %d", $data['id'] ), ARRAY_A );
+		$previous = $wpdb->get_row( $wpdb->prepare( "SELECT address, city, state, publish_status, path FROM {$table} WHERE id = %d", $data['id'] ), ARRAY_A );
 		$updated  = $wpdb->update( $table, $fields, array( 'id' => $data['id'] ), $formats, array( '%d' ) );
 		if ( false === $updated ) {
 			return new WP_Error( 'dte_location', __( 'The location could not be saved.', 'dogtrainingelite' ) );
@@ -1159,6 +1273,10 @@ function dte_locations_save( $raw ) {
 			|| $previous['state'] !== $data['state'];
 		if ( ! array_key_exists( 'geocode', $raw ) || $raw['geocode'] ) {
 			dte_location_refresh_coords( $data['id'], $moved );
+		}
+		$was_draft = is_array( $previous ) && isset( $previous['publish_status'] ) && 'draft' === strtolower( (string) $previous['publish_status'] );
+		if ( 'draft' === $data['publish_status'] && ! $was_draft ) {
+			dte_locations_purge_draft_urls( $data['path'] );
 		}
 		return $data['id'];
 	}
@@ -1193,15 +1311,16 @@ function dte_locations_save( $raw ) {
 }
 
 /**
- * Set one widget switch on the selected location rows. Snippets are not changed.
+ * Set one widget switch or publish status on the selected location rows.
  *
  * @param int[]  $ids     Location row ids.
- * @param string $field   webchat_enabled, lead_form_enabled, or tracking_enabled.
- * @param int    $enabled 1 or 0.
+ * @param string $field   webchat_enabled, lead_form_enabled, tracking_enabled, or publish_status.
+ * @param int    $enabled 1 or 0 for widget flags.
+ * @param string $value   Status value when field is publish_status.
  * @return int|WP_Error
  */
-function dte_locations_set_widget_flags( $ids, $field, $enabled ) {
-	$allowed = array( 'webchat_enabled', 'lead_form_enabled', 'tracking_enabled' );
+function dte_locations_set_widget_flags( $ids, $field, $enabled, $value = '' ) {
+	$allowed = array( 'webchat_enabled', 'lead_form_enabled', 'tracking_enabled', 'publish_status' );
 	if ( ! in_array( $field, $allowed, true ) ) {
 		return new WP_Error( 'dte_location', __( 'That bulk action is not available.', 'dogtrainingelite' ) );
 	}
@@ -1216,7 +1335,27 @@ function dte_locations_set_widget_flags( $ids, $field, $enabled ) {
 	dte_locations_ensure_widget_columns();
 	$table = dte_locations_table();
 	$in    = implode( ',', $ids );
-	$flag  = $enabled ? 1 : 0;
+
+	if ( 'publish_status' === $field ) {
+		$status = ( 'draft' === $value ) ? 'draft' : 'published';
+		if ( 'draft' === $status ) {
+			$paths = $wpdb->get_col( "SELECT path FROM {$table} WHERE id IN ({$in}) AND (publish_status IS NULL OR publish_status <> 'draft')" );
+			$wpdb->query(
+				"UPDATE {$table} SET publish_status = 'draft', redirect_url = CASE WHEN redirect_url = '' OR redirect_url IS NULL THEN '/' ELSE redirect_url END WHERE id IN ({$in})"
+			);
+			if ( is_array( $paths ) ) {
+				foreach ( $paths as $path ) {
+					dte_locations_purge_draft_urls( $path );
+				}
+			}
+		} else {
+			$wpdb->query( "UPDATE {$table} SET publish_status = 'published' WHERE id IN ({$in})" );
+		}
+
+		return count( $ids );
+	}
+
+	$flag = $enabled ? 1 : 0;
 	$wpdb->query( "UPDATE {$table} SET {$field} = {$flag} WHERE id IN ({$in})" );
 
 	return count( $ids );
@@ -1298,7 +1437,7 @@ function dte_locations_import_rows( $rows ) {
 		$table    = dte_locations_table();
 		$existing = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE location_num = %d", isset( $assoc['location_num'] ) ? (int) $assoc['location_num'] : 0 ) );
 		if ( $existing ) {
-			$current = $wpdb->get_row( $wpdb->prepare( "SELECT city, state, tagline, phone, areas, about, hero_image, photo, url, webchat_snippet, lead_form_snippet, webchat_enabled, lead_form_enabled, tracking_enabled, tracking_scripts FROM {$table} WHERE id = %d", $existing ), ARRAY_A );
+			$current = $wpdb->get_row( $wpdb->prepare( "SELECT city, state, tagline, phone, areas, about, hero_image, photo, url, webchat_snippet, lead_form_snippet, webchat_enabled, lead_form_enabled, tracking_enabled, tracking_scripts, publish_status, redirect_url FROM {$table} WHERE id = %d", $existing ), ARRAY_A );
 			if ( is_array( $current ) ) {
 				foreach ( $current as $key => $value ) {
 					if ( ! array_key_exists( $key, $assoc ) || '' === trim( (string) $assoc[ $key ] ) ) {
@@ -1396,7 +1535,7 @@ function dte_locations_import_file( $path ) {
 		$table    = dte_locations_table();
 		$existing = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE location_num = %d", isset( $assoc['location_num'] ) ? (int) $assoc['location_num'] : 0 ) );
 		if ( $existing ) {
-			$current = $wpdb->get_row( $wpdb->prepare( "SELECT city, state, tagline, phone, areas, about, hero_image, photo, url, webchat_snippet, lead_form_snippet, webchat_enabled, lead_form_enabled, tracking_enabled, tracking_scripts FROM {$table} WHERE id = %d", $existing ), ARRAY_A );
+			$current = $wpdb->get_row( $wpdb->prepare( "SELECT city, state, tagline, phone, areas, about, hero_image, photo, url, webchat_snippet, lead_form_snippet, webchat_enabled, lead_form_enabled, tracking_enabled, tracking_scripts, publish_status, redirect_url FROM {$table} WHERE id = %d", $existing ), ARRAY_A );
 			if ( is_array( $current ) ) {
 				foreach ( $current as $key => $value ) {
 					if ( ! array_key_exists( $key, $assoc ) || '' === trim( (string) $assoc[ $key ] ) ) {
@@ -3093,6 +3232,13 @@ function dte_apply_location_widgets( $html, $location ) {
 		}
 	}
 
+	// Leave-a-review Yes/No sits under the floating chat prompt; strip chat so thumbs stay clickable.
+	$path = function_exists( 'dte_request_path' ) ? (string) dte_request_path() : '';
+	if ( $path !== '' && function_exists( 'dte_path_is_leave_review' ) && dte_path_is_leave_review( $path ) ) {
+		$chat        = '';
+		$force_strip = true;
+	}
+
 	if ( $chat === '' && $form === '' && ! $force_strip ) {
 		return $html;
 	}
@@ -3694,12 +3840,100 @@ CSS;
 }
 
 /**
- * True when this studio's public URL redirects to the homepage.
+ * Purge Nitro/Varnish for one draft location tree only (admin save). Never site-wide.
+ *
+ * @param string $path Location path such as /fitchburg.
+ */
+function dte_locations_purge_draft_urls( $path ) {
+	$slug = dte_location_slug( $path );
+	if ( '' === $slug ) {
+		return;
+	}
+
+	$suffixes = array(
+		'',
+		'/',
+		'/about',
+		'/about/',
+		'/about/reviews',
+		'/about/reviews/',
+		'/training',
+		'/training/',
+		'/pricing',
+		'/pricing/',
+		'/contact',
+		'/contact/',
+		'/get-started',
+		'/get-started/',
+		'/blog',
+		'/blog/',
+		'/cities-we-serve',
+		'/cities-we-serve/',
+		'/facility-training',
+		'/facility-training/',
+	);
+
+	$hosts = array_unique(
+		array_filter(
+			array(
+				untrailingslashit( home_url( '/' ) ),
+				'https://www.dogtrainingelite.com',
+				'https://dogtrainingelite.com',
+			)
+		)
+	);
+
+	foreach ( $hosts as $host ) {
+		foreach ( $suffixes as $suffix ) {
+			$url = $host . '/' . $slug . $suffix;
+			if ( function_exists( 'nitropack_sdk_purge_url' ) ) {
+				nitropack_sdk_purge_url( $url );
+			}
+			if ( function_exists( 'nitropack_sdk_invalidate_url' ) ) {
+				nitropack_sdk_invalidate_url( $url );
+			}
+			do_action( 'nitropack_integration_purge_url', $url );
+			do_action( 'nitropack_cache_invalidate_url', $url );
+		}
+	}
+}
+
+/**
+ * True when Management marked this studio as Draft.
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return bool
+ */
+function dte_location_is_draft( $location ) {
+	$status = isset( $location['publish_status'] ) ? strtolower( trim( (string) $location['publish_status'] ) ) : 'published';
+
+	return 'draft' === $status;
+}
+
+/**
+ * Site-relative redirect target for a draft location (default homepage).
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return string
+ */
+function dte_location_redirect_target( $location ) {
+	$raw = isset( $location['redirect_url'] ) ? $location['redirect_url'] : '/';
+
+	return dte_locations_sanitize_redirect_url( $raw );
+}
+
+/**
+ * True when this studio should leave public directories (hub, forms, zip).
+ * Draft locations always leave. Hardcoded home redirects still count too.
  *
  * @param array<string, mixed> $location Location row.
  * @return bool
  */
 function dte_location_redirects_home( $location ) {
+	if ( dte_location_is_draft( $location ) ) {
+		return true;
+	}
+
 	$slug = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
 	if ( $slug === '' || ! function_exists( 'dte_resolve_redirect' ) ) {
 		return false;

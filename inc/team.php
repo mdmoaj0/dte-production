@@ -694,7 +694,9 @@ function dte_team_extract_members( $html ) {
  * @return string
  */
 function dte_apply_team_frontend( $html, $path ) {
-	if ( '/about/meet-trainers' !== $path || false === strpos( $html, 'wi-team-cards-1' ) ) {
+	$norm = '/' . trim( (string) $path, '/' );
+	$meet = substr( $norm, -20 ) === '/about/meet-trainers';
+	if ( ! $meet || false === strpos( $html, 'wi-team-cards-1' ) ) {
 		return $html;
 	}
 

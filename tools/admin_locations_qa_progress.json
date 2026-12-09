@@ -1,0 +1,6323 @@
+{
+  "generated_at": "2026-11-26T10:23:10.602361+00:00",
+  "base": "https://dogtrainings.wpenginepowered.com",
+  "source": "c:\\Users\\mdmoa\\.cursor\\projects\\d-Klizos-laragon-www-wp-content-themes-dogtrainingelite\\attachments\\c0363476-47c4-45c0-b40e-cb981d1875d4\\locations__2_.csv",
+  "total": 108,
+  "pass": 103,
+  "partial": 1,
+  "fail": 4,
+  "scope": "Admin staging locations only (export CSV). Shared-territory phone = N/A. Live CRM submits not fired.",
+  "method": "Playwright + admin CSV phones",
+  "results": [
+    {
+      "location_num": "71",
+      "name": "Dog &#65279;Training Elite Midlands &#65279;SC",
+      "city": "Midlands SC",
+      "state": "SC",
+      "slug": "columbia-sc",
+      "path": "/columbia-sc",
+      "admin_phone": "803-903-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/columbia-sc",
+      "found_tels": [
+        "8039033647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:07:58.548815+00:00"
+    },
+    {
+      "location_num": "77",
+      "name": "Dog Training Elite Annapolis",
+      "city": "Annapolis",
+      "state": "MD",
+      "slug": "annapolis",
+      "path": "/annapolis",
+      "admin_phone": "443-275-5383",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/annapolis",
+      "found_tels": [
+        "4432755383",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:08:06.662402+00:00"
+    },
+    {
+      "location_num": "60",
+      "name": "Dog Training Elite Asheville",
+      "city": "Asheville",
+      "state": "NC",
+      "slug": "asheville",
+      "path": "/asheville",
+      "admin_phone": "828-595-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/asheville",
+      "found_tels": [
+        "8285953647",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:08:14.577461+00:00"
+    },
+    {
+      "location_num": "103",
+      "name": "Dog Training Elite Augusta",
+      "city": "Augusta",
+      "state": "GA",
+      "slug": "augusta",
+      "path": "/augusta",
+      "admin_phone": "762-224-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/augusta",
+      "found_tels": [
+        "7622243647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:08:23.000797+00:00"
+    },
+    {
+      "location_num": "19",
+      "name": "Dog Training Elite Austin",
+      "city": "Austin",
+      "state": "TX",
+      "slug": "austintx",
+      "path": "/austintx",
+      "admin_phone": "512-762-5080",
+      "is_alias": true,
+      "hub_slug": "austin",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/austin",
+      "found_tels": [
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "8303803647"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /austin; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:08:32.340479+00:00"
+    },
+    {
+      "location_num": "104",
+      "name": "Dog Training Elite Baltimore",
+      "city": "Baltimore",
+      "state": "MD",
+      "slug": "baltimore",
+      "path": "/baltimore",
+      "admin_phone": "443-275-5383",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/baltimore",
+      "found_tels": [
+        "4432755383",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:08:40.275419+00:00"
+    },
+    {
+      "location_num": "95",
+      "name": "Dog Training Elite Boston",
+      "city": "North Boston",
+      "state": "MA",
+      "slug": "north-boston",
+      "path": "/north-boston",
+      "admin_phone": "617-371-8861",
+      "is_alias": true,
+      "hub_slug": "boston",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/",
+      "found_tels": [
+        "1607843137",
+        "3054073438",
+        "8013365222",
+        "1118740458"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "notes": "Alias \u2192 hub /boston; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:08:47.246041+00:00"
+    },
+    {
+      "location_num": "85",
+      "name": "Dog Training Elite Bristol - Plymouth",
+      "city": "South Boston",
+      "state": "MA",
+      "slug": "southie",
+      "path": "/southie",
+      "admin_phone": "774-516-3649",
+      "is_alias": true,
+      "hub_slug": "boston",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/boston",
+      "found_tels": [
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "7745163649"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /boston; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:08:55.844302+00:00"
+    },
+    {
+      "location_num": "81",
+      "name": "Dog Training Elite Broward",
+      "city": "Broward",
+      "state": "FL",
+      "slug": "fort-lauderdale",
+      "path": "/fort-lauderdale",
+      "admin_phone": "305-407-3438",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/fort-lauderdale",
+      "found_tels": [
+        "3054073438",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:09:05.393397+00:00"
+    },
+    {
+      "location_num": "79",
+      "name": "Dog Training Elite Carmel / Fishers",
+      "city": "Carmel / Fishers",
+      "state": "IN",
+      "slug": "carmel-fishers",
+      "path": "/carmel-fishers",
+      "admin_phone": "317-827-8717",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/carmel-fishers",
+      "found_tels": [
+        "3178278717",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:09:16.079165+00:00"
+    },
+    {
+      "location_num": "32",
+      "name": "Dog Training Elite Central Maryland",
+      "city": "Howard & Anne Arundel County",
+      "state": "MD",
+      "slug": "howard-county",
+      "path": "/howard-county",
+      "admin_phone": "443-775-3020",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/howard-county",
+      "found_tels": [
+        "4437753020",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:09:24.415696+00:00"
+    },
+    {
+      "location_num": "72",
+      "name": "Dog Training Elite Central Nashville",
+      "city": "Central Nashville",
+      "state": "TN",
+      "slug": "nashville",
+      "path": "/nashville",
+      "admin_phone": "615-314-8514",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/nashville",
+      "found_tels": [
+        "6153148514",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:09:32.408128+00:00"
+    },
+    {
+      "location_num": "15",
+      "name": "Dog Training Elite Charlotte",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "charlotte",
+      "path": "/charlotte",
+      "admin_phone": "980-680-2030",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/charlotte",
+      "found_tels": [
+        "9806802030",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:09:40.235941+00:00"
+    },
+    {
+      "location_num": "39",
+      "name": "Dog Training Elite Chattanooga",
+      "city": "Chattanooga",
+      "state": "TN",
+      "slug": "chattanooga",
+      "path": "/chattanooga",
+      "admin_phone": "423-497-0707",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/chattanooga",
+      "found_tels": [
+        "4234970707",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:09:48.019434+00:00"
+    },
+    {
+      "location_num": "117",
+      "name": "Dog Training Elite Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "slug": "chitown",
+      "path": "/chitown",
+      "admin_phone": "224-261-7006",
+      "is_alias": true,
+      "hub_slug": "chicago",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/chicago",
+      "found_tels": [
+        "2242617006"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /chicago; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:09:57.642742+00:00"
+    },
+    {
+      "location_num": "33",
+      "name": "Dog Training Elite Chicagoland North",
+      "city": "Chicagoland North",
+      "state": "IL",
+      "slug": "chicagoland",
+      "path": "/chicagoland",
+      "admin_phone": "262-244-6302",
+      "is_alias": true,
+      "hub_slug": "chicago",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/chicago",
+      "found_tels": [
+        "2242617006"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /chicago; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:10:06.958435+00:00"
+    },
+    {
+      "location_num": "114",
+      "name": "Dog Training Elite Clarksville",
+      "city": "Clarksville",
+      "state": "TN",
+      "slug": "clarksville",
+      "path": "/clarksville",
+      "admin_phone": "931-345-3513",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/clarksville",
+      "found_tels": [
+        "9313453513",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:10:14.987347+00:00"
+    },
+    {
+      "location_num": "122",
+      "name": "Dog Training Elite Coastal Bend",
+      "city": "Coastal Bend",
+      "state": "TX",
+      "slug": "corpus-christi",
+      "path": "/corpus-christi",
+      "admin_phone": "361-316-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/corpus-christi",
+      "found_tels": [
+        "3613163647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:10:23.225961+00:00"
+    },
+    {
+      "location_num": "133",
+      "name": "Dog Training Elite Colorado",
+      "city": "Denver",
+      "state": "CO",
+      "slug": "denver",
+      "path": "/denver",
+      "admin_phone": "720-689-0720",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/denver",
+      "found_tels": [
+        "7206890720",
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "1049896237"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:10:29.851814+00:00"
+    },
+    {
+      "location_num": "78",
+      "name": "Dog Training Elite Columbus",
+      "city": "Columbus",
+      "state": "OH",
+      "slug": "columbus",
+      "path": "/columbus",
+      "admin_phone": "614-800-5269",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/columbus",
+      "found_tels": [
+        "6148005269",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:10:37.589552+00:00"
+    },
+    {
+      "location_num": "28",
+      "name": "Dog Training Elite Dallas",
+      "city": "Dallas",
+      "state": "TX",
+      "slug": "dallas",
+      "path": "/dallas",
+      "admin_phone": "214-501-5807",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/dallas",
+      "found_tels": [
+        "2145015807",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:10:45.230511+00:00"
+    },
+    {
+      "location_num": "18",
+      "name": "Dog Training Elite Des Moines",
+      "city": "Des Moines",
+      "state": "IA",
+      "slug": "des-moines",
+      "path": "/des-moines",
+      "admin_phone": "515-771-0673",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/des-moines",
+      "found_tels": [
+        "5157710673",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:10:52.808475+00:00"
+    },
+    {
+      "location_num": "83",
+      "name": "Dog Training Elite Emerald Coast",
+      "city": "Panama City",
+      "state": "FL",
+      "slug": "panama-city",
+      "path": "/panama-city",
+      "admin_phone": "850-257-5765",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/panama-city",
+      "found_tels": [
+        "8502575765",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:11:00.582088+00:00"
+    },
+    {
+      "location_num": "62",
+      "name": "Dog Training Elite First Coast",
+      "city": "First Coast",
+      "state": "FL",
+      "slug": "jacksonville",
+      "path": "/jacksonville",
+      "admin_phone": "904-750-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/jacksonville",
+      "found_tels": [
+        "9047503647",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:11:08.831944+00:00"
+    },
+    {
+      "location_num": "70",
+      "name": "Dog Training Elite Fitchburg",
+      "city": "Fitchburg / Leominster",
+      "state": "MA",
+      "slug": "fitchburg",
+      "path": "/fitchburg",
+      "admin_phone": "978-480-6298",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/",
+      "found_tels": [
+        "3054073438",
+        "8013365222",
+        "1118740458"
+      ],
+      "overall": "Fail",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "notes": "Expected 978-480-6298; found 3054073438, 8013365222, 1118740458; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:11:15.848875+00:00"
+    },
+    {
+      "location_num": "25",
+      "name": "Dog Training Elite Fort Worth",
+      "city": "Fort Worth",
+      "state": "TX",
+      "slug": "fort-worth",
+      "path": "/fort-worth",
+      "admin_phone": "214-383-3391",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/fort-worth",
+      "found_tels": [
+        "2143833391",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:11:23.247091+00:00"
+    },
+    {
+      "location_num": "29",
+      "name": "Dog Training Elite Frisco",
+      "city": "Frisco",
+      "state": "TX",
+      "slug": "frisco",
+      "path": "/frisco",
+      "admin_phone": "214-383-3391",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/frisco",
+      "found_tels": [
+        "2143833391",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:11:31.105063+00:00"
+    },
+    {
+      "location_num": "5",
+      "name": "Dog Training Elite Gilbert",
+      "city": "Gilbert",
+      "state": "AZ",
+      "slug": "gilbert",
+      "path": "/gilbert",
+      "admin_phone": "480-277-6659",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/gilbert",
+      "found_tels": [
+        "4802776659",
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "1117069079"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:11:38.600443+00:00"
+    },
+    {
+      "location_num": "65",
+      "name": "Dog Training Elite Greater Cincinnati",
+      "city": "Greater Cincinnati",
+      "state": "OH",
+      "slug": "cincinnati",
+      "path": "/cincinnati",
+      "admin_phone": "513-822-3230",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/cincinnati",
+      "found_tels": [
+        "5138223230",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:11:46.303274+00:00"
+    },
+    {
+      "location_num": "91",
+      "name": "Dog Training Elite Greater Cleveland",
+      "city": "Greater Cleveland",
+      "state": "OH",
+      "slug": "greater-cleveland",
+      "path": "/greater-cleveland",
+      "admin_phone": "216-998-3647",
+      "is_alias": true,
+      "hub_slug": "cleveland",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/cleveland",
+      "found_tels": [
+        "1016873244",
+        "1795687673",
+        "2169983647"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /cleveland; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:11:56.850945+00:00"
+    },
+    {
+      "location_num": "73",
+      "name": "Dog Training Elite Greater Nashville",
+      "city": "Hendersonville",
+      "state": "TN",
+      "slug": "hendersonville",
+      "path": "/hendersonville",
+      "admin_phone": "615-880-9456",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/hendersonville",
+      "found_tels": [
+        "6158809456",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:12:05.031727+00:00"
+    },
+    {
+      "location_num": "107",
+      "name": "Dog Training Elite Greater Nashville",
+      "city": "Murfreesboro",
+      "state": "TN",
+      "slug": "murfreesboro",
+      "path": "/murfreesboro",
+      "admin_phone": "615-314-8514",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/murfreesboro",
+      "found_tels": [
+        "6153148514",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:12:12.124577+00:00"
+    },
+    {
+      "location_num": "88",
+      "name": "Dog Training Elite Greater New Hampshire",
+      "city": "Greater New Hampshire",
+      "state": "NH",
+      "slug": "manchester",
+      "path": "/manchester",
+      "admin_phone": "603-777-0081",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/manchester",
+      "found_tels": [
+        "6037770081",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:12:19.937433+00:00"
+    },
+    {
+      "location_num": "76",
+      "name": "Dog Training Elite Greater Philadelphia",
+      "city": "Greater Philadelphia",
+      "state": "PA",
+      "slug": "greater-philadelphia",
+      "path": "/greater-philadelphia",
+      "admin_phone": "484-383-7273",
+      "is_alias": true,
+      "hub_slug": "philadelphia",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/philadelphia",
+      "found_tels": [
+        "1016873244",
+        "1795687673",
+        "4843837273"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /philadelphia; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:12:32.942425+00:00"
+    },
+    {
+      "location_num": "59",
+      "name": "Dog Training Elite Greater Tampa",
+      "city": "Greater Tampa",
+      "state": "FL",
+      "slug": "tampa",
+      "path": "/tampa",
+      "admin_phone": "813-755-3332",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/tampa",
+      "found_tels": [
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "7272713733"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:12:43.159548+00:00"
+    },
+    {
+      "location_num": "84",
+      "name": "Dog Training Elite Henderson",
+      "city": "Henderson",
+      "state": "NV",
+      "slug": "henderson",
+      "path": "/henderson",
+      "admin_phone": "702-551-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/henderson",
+      "found_tels": [
+        "7025513647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:12:56.424814+00:00"
+    },
+    {
+      "location_num": "90",
+      "name": "Dog Training Elite Hill Country",
+      "city": "Hill Country",
+      "state": "TX",
+      "slug": "hillcountry",
+      "path": "/hillcountry",
+      "admin_phone": "830-380-3647",
+      "is_alias": true,
+      "hub_slug": "austin",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/austin",
+      "found_tels": [
+        "1016873244",
+        "1795687673",
+        "8303803647"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /austin; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:13:07.324082+00:00"
+    },
+    {
+      "location_num": "47",
+      "name": "Dog Training Elite Huntsville",
+      "city": "Huntsville",
+      "state": "AL",
+      "slug": "huntsville",
+      "path": "/huntsville",
+      "admin_phone": "256-541-3019",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/huntsville",
+      "found_tels": [
+        "2565413019",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:13:15.202979+00:00"
+    },
+    {
+      "location_num": "21",
+      "name": "Dog Training Elite Kansas City",
+      "city": "Kansas City",
+      "state": "MO",
+      "slug": "kansas-city",
+      "path": "/kansas-city",
+      "admin_phone": "816-308-6985",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/kansas-city",
+      "found_tels": [
+        "8163086985",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:13:23.108996+00:00"
+    },
+    {
+      "location_num": "130",
+      "name": "Dog Training Elite Katy",
+      "city": "Katy",
+      "state": "TX",
+      "slug": "katy",
+      "path": "/katy",
+      "admin_phone": "832-242-9771",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/katy",
+      "found_tels": [
+        "8322429771",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:13:31.300517+00:00"
+    },
+    {
+      "location_num": "26",
+      "name": "Dog Training Elite Kenosha &amp; Racine",
+      "city": "Kenosha & Racine",
+      "state": "WI",
+      "slug": "kenosha",
+      "path": "/kenosha",
+      "admin_phone": "262-244-6302",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/kenosha",
+      "found_tels": [
+        "2622446302",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:13:39.963079+00:00"
+    },
+    {
+      "location_num": "123",
+      "name": "Dog Training Elite Kentuckiana",
+      "city": "Kentuckiana",
+      "state": "KY",
+      "slug": "kentuckiana",
+      "path": "/kentuckiana",
+      "admin_phone": "502-383-5993",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/kentuckiana",
+      "found_tels": [
+        "5023835993",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:13:47.829774+00:00"
+    },
+    {
+      "location_num": "115",
+      "name": "Dog Training Elite Knoxville",
+      "city": "Knoxville",
+      "state": "TN",
+      "slug": "knoxville",
+      "path": "/knoxville",
+      "admin_phone": "865-500-6087",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/knoxville",
+      "found_tels": [
+        "8655006087"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:13:55.569008+00:00"
+    },
+    {
+      "location_num": "97",
+      "name": "Dog Training Elite Lancaster",
+      "city": "Lancaster",
+      "state": "PA",
+      "slug": "lancaster",
+      "path": "/lancaster",
+      "admin_phone": "717-844-9095",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/lancaster",
+      "found_tels": [
+        "7178449095",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:14:03.520826+00:00"
+    },
+    {
+      "location_num": "30",
+      "name": "Dog Training Elite Lexington",
+      "city": "Lexington",
+      "state": "KY",
+      "slug": "lexington",
+      "path": "/lexington",
+      "admin_phone": "859-533-6898",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/lexington",
+      "found_tels": [
+        "8595336898",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:14:11.595221+00:00"
+    },
+    {
+      "location_num": "127",
+      "name": "Dog Training Elite Little Rock",
+      "city": "Little Rock",
+      "state": "AR",
+      "slug": "little-rock",
+      "path": "/little-rock",
+      "admin_phone": "501-988-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/little-rock",
+      "found_tels": [
+        "5019883647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:14:19.154170+00:00"
+    },
+    {
+      "location_num": "118",
+      "name": "Dog Training Elite Los Angeles",
+      "city": "Los Angeles",
+      "state": "CA",
+      "slug": "los-angeles",
+      "path": "/los-angeles",
+      "admin_phone": "424-484-1915",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/los-angeles",
+      "found_tels": [
+        "4244841915",
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "1184213409"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:14:27.062200+00:00"
+    },
+    {
+      "location_num": "38",
+      "name": "Dog Training Elite Louisville",
+      "city": "Louisville",
+      "state": "KY",
+      "slug": "louisville",
+      "path": "/louisville",
+      "admin_phone": "502-558-6825",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/louisville",
+      "found_tels": [
+        "5025586825",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:14:34.925652+00:00"
+    },
+    {
+      "location_num": "50",
+      "name": "Dog Training Elite Lowcountry",
+      "city": "Lowcountry",
+      "state": "SC",
+      "slug": "charleston",
+      "path": "/charleston",
+      "admin_phone": "843-548-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/charleston",
+      "found_tels": [
+        "8435483647",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:14:42.942686+00:00"
+    },
+    {
+      "location_num": "87",
+      "name": "Dog Training Elite Lowell / Chelmsford",
+      "city": "Lowell / Chelmsford",
+      "state": "MA",
+      "slug": "lowell",
+      "path": "/lowell",
+      "admin_phone": "978-571-6550",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/",
+      "found_tels": [
+        "3054073438",
+        "8013365222",
+        "1118740458"
+      ],
+      "overall": "Fail",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Fail",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Fail"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 0,
+          "ok": false,
+          "has_form": false
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "notes": "Expected 978-571-6550; found 3054073438, 8013365222, 1118740458; get-started status=0; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:14:50.136707+00:00"
+    },
+    {
+      "location_num": "92",
+      "name": "Dog Training Elite Madison",
+      "city": "Madison",
+      "state": "WI",
+      "slug": "madison",
+      "path": "/madison",
+      "admin_phone": "608-292-4747",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/madison",
+      "found_tels": [
+        "6082924747",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:14:57.644223+00:00"
+    },
+    {
+      "location_num": "13",
+      "name": "Dog Training Elite Mesa",
+      "city": "Mesa",
+      "state": "AZ",
+      "slug": "mesa",
+      "path": "/mesa",
+      "admin_phone": "480-277-6659",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/mesa",
+      "found_tels": [
+        "4802776659",
+        "1118756659"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:15:05.296433+00:00"
+    },
+    {
+      "location_num": "102",
+      "name": "Dog Training Elite Michiana",
+      "city": "Michiana",
+      "state": "IN",
+      "slug": "south-bend",
+      "path": "/south-bend",
+      "admin_phone": "888-550-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/south-bend",
+      "found_tels": [
+        "8885503647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:15:13.405146+00:00"
+    },
+    {
+      "location_num": "126",
+      "name": "Dog Training Elite Mid Oregon",
+      "city": "Mid Oregon",
+      "state": "OR",
+      "slug": "mid-oregon",
+      "path": "/mid-oregon",
+      "admin_phone": "541-422-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/mid-oregon",
+      "found_tels": [
+        "5414223647",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:15:21.639092+00:00"
+    },
+    {
+      "location_num": "22",
+      "name": "Dog Training Elite Milwaukee",
+      "city": "Milwaukee",
+      "state": "WI",
+      "slug": "milwaukee",
+      "path": "/milwaukee",
+      "admin_phone": "262-975-2345",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/milwaukee",
+      "found_tels": [
+        "2629752345",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:15:32.541169+00:00"
+    },
+    {
+      "location_num": "134",
+      "name": "Dog Training Elite Montgomery County",
+      "city": "Montgomery County",
+      "state": "MD",
+      "slug": "montgomery-county",
+      "path": "/montgomery-county",
+      "admin_phone": "240-459-0004",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/montgomery-county",
+      "found_tels": [
+        "2404590004",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:15:40.611861+00:00"
+    },
+    {
+      "location_num": "64",
+      "name": "Dog Training Elite NC Triangle &ndash; Raleigh",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "raleigh",
+      "path": "/raleigh",
+      "admin_phone": "919-998-6772",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/raleigh",
+      "found_tels": [
+        "9199986772",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:15:48.099662+00:00"
+    },
+    {
+      "location_num": "42",
+      "name": "Dog Training Elite NC Triangle - Durham",
+      "city": "Durham",
+      "state": "NC",
+      "slug": "durham",
+      "path": "/durham",
+      "admin_phone": "919-998-6772",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/durham",
+      "found_tels": [
+        "9199986772",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:15:55.247153+00:00"
+    },
+    {
+      "location_num": "105",
+      "name": "Dog Training Elite New Mexico",
+      "city": "Albuquerque / Santa Fe",
+      "state": "NM",
+      "slug": "albuquerque",
+      "path": "/albuquerque",
+      "admin_phone": "505-207-0383",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/albuquerque",
+      "found_tels": [
+        "5052070383",
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "1066881969"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:16:02.717806+00:00"
+    },
+    {
+      "location_num": "34",
+      "name": "Dog Training Elite North East Houston",
+      "city": "North East Houston",
+      "state": "TX",
+      "slug": "north-east-houston",
+      "path": "/north-east-houston",
+      "admin_phone": "346-386-4504",
+      "is_alias": true,
+      "hub_slug": "houston",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/houston",
+      "found_tels": [
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "3463864504"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /houston; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:16:12.914940+00:00"
+    },
+    {
+      "location_num": "58",
+      "name": "Dog Training Elite North Orlando",
+      "city": "North Orlando",
+      "state": "FL",
+      "slug": "north-orlando",
+      "path": "/north-orlando",
+      "admin_phone": "407-974-6091",
+      "is_alias": true,
+      "hub_slug": "orlando",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/orlando",
+      "found_tels": [
+        "1016873244",
+        "1795687673",
+        "4073752079"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /orlando; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:16:22.984300+00:00"
+    },
+    {
+      "location_num": "131",
+      "name": "Dog Training Elite North Shore",
+      "city": "North Shore",
+      "state": "MA",
+      "slug": "north-shore",
+      "path": "/north-shore",
+      "admin_phone": "978-878-3901",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/",
+      "found_tels": [
+        "3054073438",
+        "8013365222",
+        "1118740458"
+      ],
+      "overall": "Fail",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "notes": "Expected 978-878-3901; found 3054073438, 8013365222, 1118740458; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:16:30.485571+00:00"
+    },
+    {
+      "location_num": "86",
+      "name": "Dog Training Elite Northeast Atlanta",
+      "city": "Northeast Atlanta",
+      "state": "GA",
+      "slug": "atlanta",
+      "path": "/atlanta",
+      "admin_phone": "470-660-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/atlanta",
+      "found_tels": [
+        "4706603647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:16:38.184121+00:00"
+    },
+    {
+      "location_num": "45",
+      "name": "Dog Training Elite Northeast Indiana",
+      "city": "Northeast Indiana",
+      "state": "IN",
+      "slug": "fort-wayne",
+      "path": "/fort-wayne",
+      "admin_phone": "260-544-6888",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/fort-wayne",
+      "found_tels": [
+        "2605446888",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:16:45.969514+00:00"
+    },
+    {
+      "location_num": "75",
+      "name": "Dog Training Elite Northeast Ohio",
+      "city": "Northeast Ohio",
+      "state": "OH",
+      "slug": "northeast-ohio",
+      "path": "/northeast-ohio",
+      "admin_phone": "440-290-1500",
+      "is_alias": true,
+      "hub_slug": "cleveland",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/cleveland",
+      "found_tels": [
+        "1016873244",
+        "1795687673",
+        "2169983647"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /cleveland; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:16:55.987202+00:00"
+    },
+    {
+      "location_num": "109",
+      "name": "Dog Training Elite Northeast Wisconsin",
+      "city": "Northeast Wisconsin",
+      "state": "WI",
+      "slug": "green-bay",
+      "path": "/green-bay",
+      "admin_phone": "920-677-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/green-bay",
+      "found_tels": [
+        "9206773647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:17:04.887875+00:00"
+    },
+    {
+      "location_num": "108",
+      "name": "Dog Training Elite Northern Central New Jersey",
+      "city": "Northern Central New Jersey",
+      "state": "NJ",
+      "slug": "bridgewater",
+      "path": "/bridgewater",
+      "admin_phone": "732-691-2414",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/bridgewater",
+      "found_tels": [
+        "7326912414",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:17:13.856076+00:00"
+    },
+    {
+      "location_num": "8",
+      "name": "Dog Training Elite Northern Utah",
+      "city": "Northern Utah",
+      "state": "UT",
+      "slug": "davis-weber-county",
+      "path": "/davis-weber-county",
+      "admin_phone": "435-640-0649",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/davis-weber-county",
+      "found_tels": [
+        "4356400649",
+        "1016873244",
+        "1795687673",
+        "1119037531"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:17:21.946209+00:00"
+    },
+    {
+      "location_num": "31",
+      "name": "Dog Training Elite of Indianapolis",
+      "city": "Indianapolis",
+      "state": "IN",
+      "slug": "indianapolis",
+      "path": "/indianapolis",
+      "admin_phone": "317-788-8000",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/indianapolis",
+      "found_tels": [
+        "3177888000",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:17:29.595545+00:00"
+    },
+    {
+      "location_num": "94",
+      "name": "Dog Training Elite of Main Line",
+      "city": "Main Line",
+      "state": "PA",
+      "slug": "west-philadelphia",
+      "path": "/west-philadelphia",
+      "admin_phone": "610-345-3647",
+      "is_alias": true,
+      "hub_slug": "philadelphia",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/philadelphia",
+      "found_tels": [
+        "1016873244",
+        "1795687673",
+        "4843837273"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /philadelphia; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:17:39.189287+00:00"
+    },
+    {
+      "location_num": "68",
+      "name": "Dog Training Elite of Northern Michigan",
+      "city": "Northern Michigan",
+      "state": "MI",
+      "slug": "traverse-city",
+      "path": "/traverse-city",
+      "admin_phone": "231-508-3029",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/traverse-city",
+      "found_tels": [
+        "2315083029",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:17:46.925083+00:00"
+    },
+    {
+      "location_num": "55",
+      "name": "Dog Training Elite of Southern CT",
+      "city": "Southern CT",
+      "state": "CT",
+      "slug": "connecticut",
+      "path": "/connecticut",
+      "admin_phone": "203-433-6287",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/connecticut",
+      "found_tels": [
+        "2034336287",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:17:54.586824+00:00"
+    },
+    {
+      "location_num": "100",
+      "name": "Dog Training Elite Oklahoma",
+      "city": "OKC",
+      "state": "OK",
+      "slug": "oklahoma-city",
+      "path": "/oklahoma-city",
+      "admin_phone": "405-833-6573",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/oklahoma-city",
+      "found_tels": [
+        "4058336573",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:18:02.516606+00:00"
+    },
+    {
+      "location_num": "41",
+      "name": "Dog Training Elite Oklahoma",
+      "city": "Tulsa",
+      "state": "OK",
+      "slug": "tulsa",
+      "path": "/tulsa",
+      "admin_phone": "918-443-0154",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/tulsa",
+      "found_tels": [
+        "9184430154",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:18:11.137629+00:00"
+    },
+    {
+      "location_num": "48",
+      "name": "Dog Training Elite Omaha",
+      "city": "Omaha",
+      "state": "NE",
+      "slug": "omaha",
+      "path": "/omaha",
+      "admin_phone": "531-999-6333",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/omaha",
+      "found_tels": [
+        "5319996333",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Partial",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Fail",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Fail"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 0,
+          "ok": false,
+          "has_form": false
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:18:19.299096+00:00"
+    },
+    {
+      "location_num": "37",
+      "name": "Dog Training Elite Orlando",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "orlando-fl",
+      "path": "/orlando-fl",
+      "admin_phone": "407-375-2079",
+      "is_alias": true,
+      "hub_slug": "orlando",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/orlando",
+      "found_tels": [
+        "1016873244",
+        "1795687673",
+        "4073752079"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /orlando; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:18:29.661435+00:00"
+    },
+    {
+      "location_num": "93",
+      "name": "Dog Training Elite Palm Beach County",
+      "city": "Palm Beach County",
+      "state": "FL",
+      "slug": "palm-beach-county",
+      "path": "/palm-beach-county",
+      "admin_phone": "561-858-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/palm-beach-county",
+      "found_tels": [
+        "5618583647",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:18:37.843707+00:00"
+    },
+    {
+      "location_num": "20",
+      "name": "Dog Training Elite Park City",
+      "city": "Park City",
+      "state": "UT",
+      "slug": "park-city",
+      "path": "/park-city",
+      "admin_phone": "435-640-6555",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/park-city",
+      "found_tels": [
+        "4356406555",
+        "1016873244",
+        "1795687673",
+        "1115512724"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:18:46.401538+00:00"
+    },
+    {
+      "location_num": "2",
+      "name": "Dog Training Elite Phoenix",
+      "city": "Phoenix",
+      "state": "AZ",
+      "slug": "phoenix",
+      "path": "/phoenix",
+      "admin_phone": "480-277-6659",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/phoenix",
+      "found_tels": [
+        "4802776659",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:18:54.157953+00:00"
+    },
+    {
+      "location_num": "53",
+      "name": "Dog Training Elite Pittsburgh",
+      "city": "Greater Pittsburgh",
+      "state": "PA",
+      "slug": "pittsburgh",
+      "path": "/pittsburgh",
+      "admin_phone": "724-299-1371",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/pittsburgh",
+      "found_tels": [
+        "7242991371",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:19:02.201474+00:00"
+    },
+    {
+      "location_num": "120",
+      "name": "Dog Training Elite Reno",
+      "city": "Reno",
+      "state": "NV",
+      "slug": "reno",
+      "path": "/reno",
+      "admin_phone": "775-204-9402",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/reno",
+      "found_tels": [
+        "7752049402",
+        "1016873244",
+        "1795687673",
+        "1197186522"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:19:10.283918+00:00"
+    },
+    {
+      "location_num": "61",
+      "name": "Dog Training Elite Rhode Island",
+      "city": "Providence",
+      "state": "RI",
+      "slug": "providence",
+      "path": "/providence",
+      "admin_phone": "401-399-4177",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/providence",
+      "found_tels": [
+        "4013994177",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:19:18.342488+00:00"
+    },
+    {
+      "location_num": "49",
+      "name": "Dog Training Elite Richmond",
+      "city": "Richmond",
+      "state": "VA",
+      "slug": "richmond",
+      "path": "/richmond",
+      "admin_phone": "804-944-8500",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/richmond",
+      "found_tels": [
+        "8049448500",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:19:26.686628+00:00"
+    },
+    {
+      "location_num": "9",
+      "name": "Dog Training Elite Salt Lake City",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "slug": "salt-lake-city",
+      "path": "/salt-lake-city",
+      "admin_phone": "385-743-9185",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/salt-lake-city",
+      "found_tels": [
+        "3857439185",
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "1118732509"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:19:35.833391+00:00"
+    },
+    {
+      "location_num": "3",
+      "name": "Dog Training Elite San Antonio",
+      "city": "San Antonio",
+      "state": "TX",
+      "slug": "san-antonio",
+      "path": "/san-antonio",
+      "admin_phone": "210-723-5288",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/san-antonio",
+      "found_tels": [
+        "2107235288",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:19:44.234832+00:00"
+    },
+    {
+      "location_num": "132",
+      "name": "Dog Training Elite San Francisco",
+      "city": "San Francisco",
+      "state": "CA",
+      "slug": "san-francisco",
+      "path": "/san-francisco",
+      "admin_phone": "415-853-8348",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/san-francisco",
+      "found_tels": [
+        "4158538348",
+        "1607843137",
+        "1016873244",
+        "1795687673",
+        "1224859214"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:19:51.502023+00:00"
+    },
+    {
+      "location_num": "80",
+      "name": "Dog Training Elite Savannah",
+      "city": "Savannah",
+      "state": "GA",
+      "slug": "savannah",
+      "path": "/savannah",
+      "admin_phone": "912-461-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/savannah",
+      "found_tels": [
+        "9124613647",
+        "1607843137",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:20:00.313407+00:00"
+    },
+    {
+      "location_num": "10",
+      "name": "Dog Training Elite Scottsdale",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "slug": "scottsdale",
+      "path": "/scottsdale",
+      "admin_phone": "480-277-6659",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/scottsdale",
+      "found_tels": [
+        "4802776659",
+        "1016873244",
+        "1795687673"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:20:07.959098+00:00"
+    },
+    {
+      "location_num": "40",
+      "name": "Dog Training Elite South Houston",
+      "city": "South Houston",
+      "state": "TX",
+      "slug": "south-houston",
+      "path": "/south-houston",
+      "admin_phone": "832-381-2111",
+      "is_alias": true,
+      "hub_slug": "houston",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/houston",
+      "found_tels": [
+        "1795688410",
+        "3463864504"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /houston; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:20:18.094620+00:00"
+    },
+    {
+      "location_num": "74",
+      "name": "Dog Training Elite Southeast Michigan",
+      "city": "Southeast Michigan",
+      "state": "MI",
+      "slug": "metro-detroit",
+      "path": "/metro-detroit",
+      "admin_phone": "810-510-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/metro-detroit",
+      "found_tels": [
+        "8105103647",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:20:25.807511+00:00"
+    },
+    {
+      "location_num": "69",
+      "name": "Dog Training Elite Southwest &#65279;Las Vegas",
+      "city": "Southwest Las Vegas",
+      "state": "NV",
+      "slug": "las-vegas",
+      "path": "/las-vegas",
+      "admin_phone": "702-879-4211",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/las-vegas",
+      "found_tels": [
+        "7028794211",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:20:34.018482+00:00"
+    },
+    {
+      "location_num": "56",
+      "name": "Dog Training Elite Southwest Florida",
+      "city": "Sarasota / Venice",
+      "state": "FL",
+      "slug": "sarasota",
+      "path": "/sarasota",
+      "admin_phone": "941-926-6751",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/sarasota",
+      "found_tels": [
+        "9419266751",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:20:41.958001+00:00"
+    },
+    {
+      "location_num": "43",
+      "name": "Dog Training Elite Springfield",
+      "city": "Springfield",
+      "state": "MO",
+      "slug": "springfield",
+      "path": "/springfield",
+      "admin_phone": "417-427-3797",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/springfield",
+      "found_tels": [
+        "4174273797",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:20:49.778988+00:00"
+    },
+    {
+      "location_num": "24",
+      "name": "Dog Training Elite St. George",
+      "city": "St. George",
+      "state": "UT",
+      "slug": "st-george",
+      "path": "/st-george",
+      "admin_phone": "801-234-0924",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/st-george",
+      "found_tels": [
+        "8012340924",
+        "1607843137",
+        "1795688410",
+        "1135843374"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:20:58.117754+00:00"
+    },
+    {
+      "location_num": "11",
+      "name": "Dog Training Elite St. Louis",
+      "city": "St. Louis",
+      "state": "MO",
+      "slug": "st-louis",
+      "path": "/st-louis",
+      "admin_phone": "314-800-7064",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/st-louis",
+      "found_tels": [
+        "3148007064",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:21:06.805470+00:00"
+    },
+    {
+      "location_num": "110",
+      "name": "Dog Training Elite St. Petersburg",
+      "city": "St. Petersburg",
+      "state": "FL",
+      "slug": "st-petersburg",
+      "path": "/st-petersburg",
+      "admin_phone": "727-271-3733",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/st-petersburg",
+      "found_tels": [
+        "7272713733",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:21:14.320484+00:00"
+    },
+    {
+      "location_num": "57",
+      "name": "Dog Training Elite Suncoast",
+      "city": "Suncoast",
+      "state": "FL",
+      "slug": "suncoast",
+      "path": "/suncoast",
+      "admin_phone": "727-271-3733",
+      "is_alias": true,
+      "hub_slug": "tampa",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/tampa",
+      "found_tels": [
+        "1795688410",
+        "7272713733"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /tampa; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:21:24.411439+00:00"
+    },
+    {
+      "location_num": "66",
+      "name": "Dog Training Elite The Woodlands",
+      "city": "The Woodlands",
+      "state": "TX",
+      "slug": "the-woodlands",
+      "path": "/the-woodlands",
+      "admin_phone": "832-242-9771",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/the-woodlands",
+      "found_tels": [
+        "8322429771",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:21:32.465775+00:00"
+    },
+    {
+      "location_num": "67",
+      "name": "Dog Training Elite Treasure Coast / North PB County",
+      "city": "Treasure Coast",
+      "state": "FL",
+      "slug": "port-st-lucie",
+      "path": "/port-st-lucie",
+      "admin_phone": "772-242-5060",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/port-st-lucie",
+      "found_tels": [
+        "7722425060",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:21:44.875433+00:00"
+    },
+    {
+      "location_num": "52",
+      "name": "Dog Training Elite Twin Cities",
+      "city": "Twin Cities",
+      "state": "MN",
+      "slug": "minneapolis",
+      "path": "/minneapolis",
+      "admin_phone": "763-342-9250",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/minneapolis",
+      "found_tels": [
+        "7633429250",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:21:54.241659+00:00"
+    },
+    {
+      "location_num": "35",
+      "name": "Dog Training Elite Upstate SC",
+      "city": "Upstate SC",
+      "state": "SC",
+      "slug": "greenville",
+      "path": "/greenville",
+      "admin_phone": "864-863-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/greenville",
+      "found_tels": [
+        "8648633647",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:22:02.265755+00:00"
+    },
+    {
+      "location_num": "1",
+      "name": "Dog Training Elite Utah County",
+      "city": "Utah County",
+      "state": "UT",
+      "slug": "utah-county",
+      "path": "/utah-county",
+      "admin_phone": "801-234-0924",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/utah-county",
+      "found_tels": [
+        "8012340924",
+        "1607843137",
+        "1795688410",
+        "1118573683"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:22:15.293120+00:00"
+    },
+    {
+      "location_num": "16",
+      "name": "Dog Training Elite West Houston",
+      "city": "West Houston",
+      "state": "TX",
+      "slug": "west-houston",
+      "path": "/west-houston",
+      "admin_phone": "713-301-5040",
+      "is_alias": true,
+      "hub_slug": "houston",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/houston",
+      "found_tels": [
+        "1795688410",
+        "3463864504"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Alias \u2192 hub /houston; Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:22:29.775787+00:00"
+    },
+    {
+      "location_num": "51",
+      "name": "Dog Training Elite West Michigan",
+      "city": "West Michigan",
+      "state": "MI",
+      "slug": "grand-rapids",
+      "path": "/grand-rapids",
+      "admin_phone": "616-600-1393",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/grand-rapids",
+      "found_tels": [
+        "6166001393",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:22:37.612822+00:00"
+    },
+    {
+      "location_num": "128",
+      "name": "Dog Training Elite Westchester",
+      "city": "Westchester",
+      "state": "NY",
+      "slug": "westchester-county",
+      "path": "/westchester-county",
+      "admin_phone": "914-860-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/westchester-county",
+      "found_tels": [
+        "9148603647",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:22:45.403728+00:00"
+    },
+    {
+      "location_num": "129",
+      "name": "Dog Training Elite Western Chicago",
+      "city": "Naperville",
+      "state": "IL",
+      "slug": "naperville",
+      "path": "/naperville",
+      "admin_phone": "630-445-4084",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/naperville",
+      "found_tels": [
+        "6304454084",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:22:53.913782+00:00"
+    },
+    {
+      "location_num": "113",
+      "name": "Dog Training Elite Wilmington",
+      "city": "Wilmington",
+      "state": "NC",
+      "slug": "wilmington",
+      "path": "/wilmington",
+      "admin_phone": "910-569-3647",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/wilmington",
+      "found_tels": [
+        "9105693647",
+        "1607843137",
+        "1795688410"
+      ],
+      "overall": "Pass",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "N/A",
+        "privacy_link": "Pass",
+        "sms_controls": "Pending",
+        "chat": "Pass",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Shared territory / alias hub \u2014 Call Us opens location picker (same as site design); package-details 404; Package Details uses /pricing; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:23:02.669438+00:00"
+    },
+    {
+      "location_num": "98",
+      "name": "Dog Training Elite Worcester",
+      "city": "Worcester",
+      "state": "MA",
+      "slug": "worcester",
+      "path": "/worcester",
+      "admin_phone": "508-290-0363",
+      "is_alias": false,
+      "hub_slug": "",
+      "final_home_url": "https://dogtrainings.wpenginepowered.com/",
+      "found_tels": [
+        "3054073438",
+        "8013365222",
+        "1118740458"
+      ],
+      "overall": "Fail",
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "privacy_link": "Pass",
+        "sms_controls": "Pass",
+        "chat": "Pending",
+        "pages_load": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "notes": "Expected 508-290-0363; found 3054073438, 8013365222, 1118740458; Live form/CRM submit not fired",
+      "tested_at": "2026-11-26T10:23:09.990593+00:00"
+    }
+  ]
+}

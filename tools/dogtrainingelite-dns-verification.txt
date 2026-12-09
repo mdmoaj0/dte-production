@@ -1,0 +1,14 @@
+dogtrainingelite.com — WP Engine Domain Ownership Verification
+==============================================================
+
+Please add this DNS record in GoDaddy:
+
+Type: TXT
+Host / Label: _wpe-verification
+Content: 50a7ff7cf08f84f4bcd33f4493a7c36a6d06d86f1e9de173541cd9d846f33e1d
+
+Notes:
+- Host should be "_wpe-verification" only (GoDaddy will append .dogtrainingelite.com)
+- Do NOT change A / CNAME / MX records yet — verification only
+- After this is saved, reply so we can verify ownership in WP Engine
+- Once verified, we will send the remaining DNS records for go-live

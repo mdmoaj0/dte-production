@@ -1,0 +1,676 @@
+{
+  "generated_at": "2026-11-26T09:54:18.158392+00:00",
+  "total": 13,
+  "pass": 1,
+  "partial": 12,
+  "fail": 0,
+  "results": [
+    {
+      "slug": "austintx",
+      "name": "Austin",
+      "url": "https://dogtrainings.wpenginepowered.com/austintx",
+      "overall": "Partial",
+      "approved_phone": "512-762-5080",
+      "found_tels": [
+        "1607843137",
+        "9999999999",
+        "1795686693",
+        "8303803647",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 512-762-5080, found 1607843137, 9999999999, 1795686693, 8303803647, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:51:44.166201+00:00"
+    },
+    {
+      "slug": "chicagoland",
+      "name": "Chicagoland North",
+      "url": "https://dogtrainings.wpenginepowered.com/chicagoland",
+      "overall": "Partial",
+      "approved_phone": "262-244-6302",
+      "found_tels": [
+        "9999999999",
+        "2242617006",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 262-244-6302, found 9999999999, 2242617006, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:51:58.919930+00:00"
+    },
+    {
+      "slug": "las-vegas",
+      "name": "Southwest Las Vegas",
+      "url": "https://dogtrainings.wpenginepowered.com/las-vegas",
+      "overall": "Pass",
+      "approved_phone": "702-879-4211",
+      "found_tels": [
+        "7028794211",
+        "1607843137",
+        "9999999999",
+        "1795686693",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Pass",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:52:10.920162+00:00"
+    },
+    {
+      "slug": "north-orlando",
+      "name": "North Orlando",
+      "url": "https://dogtrainings.wpenginepowered.com/north-orlando",
+      "overall": "Partial",
+      "approved_phone": "407-974-6091",
+      "found_tels": [
+        "9999999999",
+        "1795686693",
+        "4073752079",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 407-974-6091, found 9999999999, 1795686693, 4073752079, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:52:24.345014+00:00"
+    },
+    {
+      "slug": "northeast-ohio",
+      "name": "Northeast Ohio",
+      "url": "https://dogtrainings.wpenginepowered.com/northeast-ohio",
+      "overall": "Partial",
+      "approved_phone": "440-290-1500",
+      "found_tels": [
+        "1607843137",
+        "9999999999",
+        "1795686693",
+        "2169983647",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 440-290-1500, found 1607843137, 9999999999, 1795686693, 2169983647, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:52:38.074501+00:00"
+    },
+    {
+      "slug": "south-bend",
+      "name": "Michiana",
+      "url": "https://dogtrainings.wpenginepowered.com/south-bend",
+      "overall": "Partial",
+      "approved_phone": "574-500-3647",
+      "found_tels": [
+        "8885503647",
+        "1607843137",
+        "9999999999",
+        "1795686693",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 574-500-3647, found 8885503647, 1607843137, 9999999999, 1795686693, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:52:50.472060+00:00"
+    },
+    {
+      "slug": "south-houston",
+      "name": "South Houston",
+      "url": "https://dogtrainings.wpenginepowered.com/south-houston",
+      "overall": "Partial",
+      "approved_phone": "832-381-2111",
+      "found_tels": [
+        "9999999999",
+        "1795686693",
+        "3463864504",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 832-381-2111, found 9999999999, 1795686693, 3463864504, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:53:04.506774+00:00"
+    },
+    {
+      "slug": "suncoast",
+      "name": "Suncoast",
+      "url": "https://dogtrainings.wpenginepowered.com/suncoast",
+      "overall": "Partial",
+      "approved_phone": "656-217-0818",
+      "found_tels": [
+        "1607843137",
+        "9999999999",
+        "1795686693",
+        "7272713733",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 656-217-0818, found 1607843137, 9999999999, 1795686693, 7272713733, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:53:17.670781+00:00"
+    },
+    {
+      "slug": "tampa",
+      "name": "Greater Tampa",
+      "url": "https://dogtrainings.wpenginepowered.com/tampa",
+      "overall": "Partial",
+      "approved_phone": "813-755-3332",
+      "found_tels": [
+        "1795686693",
+        "9999999999",
+        "7272713733",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 813-755-3332, found 1795686693, 9999999999, 7272713733, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:53:28.287296+00:00"
+    },
+    {
+      "slug": "west-houston",
+      "name": "West Houston",
+      "url": "https://dogtrainings.wpenginepowered.com/west-houston",
+      "overall": "Partial",
+      "approved_phone": "713-301-5040",
+      "found_tels": [
+        "1795686693",
+        "9999999999",
+        "3463864504",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 713-301-5040, found 1795686693, 9999999999, 3463864504, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:53:40.910158+00:00"
+    },
+    {
+      "slug": "west-philadelphia",
+      "name": "Main Line",
+      "url": "https://dogtrainings.wpenginepowered.com/west-philadelphia",
+      "overall": "Partial",
+      "approved_phone": "610-345-3647",
+      "found_tels": [
+        "9999999999",
+        "1795686693",
+        "4843837273",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 610-345-3647, found 9999999999, 1795686693, 4843837273, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:53:54.032593+00:00"
+    },
+    {
+      "slug": "austin",
+      "name": "Austin (shared metro)",
+      "url": "https://dogtrainings.wpenginepowered.com/austin",
+      "overall": "Partial",
+      "approved_phone": "512-762-5080",
+      "found_tels": [
+        "9999999999",
+        "1795686693",
+        "8303803647",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 512-762-5080, found 9999999999, 1795686693, 8303803647, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:54:06.124171+00:00"
+    },
+    {
+      "slug": "houston",
+      "name": "Houston (shared metro)",
+      "url": "https://dogtrainings.wpenginepowered.com/houston",
+      "overall": "Partial",
+      "approved_phone": "713-301-5040",
+      "found_tels": [
+        "1795686693",
+        "9999999999",
+        "3463864504",
+        "2147483639"
+      ],
+      "checks": {
+        "home_form": "Pass",
+        "free_assessment": "Pass",
+        "contact_form": "Pass",
+        "pricing_footer_or_modal": "Pass",
+        "package_details_path": "Pass",
+        "phone_link": "Fail",
+        "pages_load": "Pass",
+        "privacy_link": "Pass"
+      },
+      "pages": {
+        "home": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "get_started": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "contact": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "pricing": {
+          "status": 200,
+          "ok": true,
+          "has_form": true
+        },
+        "package_details": {
+          "status": 404,
+          "ok": false
+        }
+      },
+      "notes": "Phone mismatch: expected 713-301-5040, found 1795686693, 9999999999, 3463864504, 2147483639; package-details 404; /pricing OK",
+      "tested_at": "2026-11-26T09:54:17.858754+00:00"
+    }
+  ]
+}

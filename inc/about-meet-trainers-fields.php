@@ -4870,11 +4870,11 @@ return array (
   array (
     'id' => 'dte_trainers_413',
     'part' => 'section-2',
-    'label' => 'Nick Smith - Owner/Trainer',
+    'label' => 'Nick Smith - Owner & Trainer',
     'type' => 'text',
-    'default' => 'Nick Smith - Owner/Trainer',
+    'default' => 'Nick Smith - Owner &amp; Trainer',
     'offset' => 252964,
-    'length' => 26,
+    'length' => 32,
   ),
   413 => 
   array (
@@ -4890,11 +4890,11 @@ return array (
   array (
     'id' => 'dte_trainers_415',
     'part' => 'section-2',
-    'label' => 'Owner/Trainer',
+    'label' => 'Owner & Trainer',
     'type' => 'text',
-    'default' => ' Owner/Trainer ',
+    'default' => ' Owner &amp; Trainer ',
     'offset' => 253690,
-    'length' => 15,
+    'length' => 21,
   ),
   415 => 
   array (
@@ -4933,11 +4933,11 @@ return array (
   array (
     'id' => 'dte_trainers_418',
     'part' => 'section-2',
-    'label' => 'Bryanna Smith - Owner/Administrative',
+    'label' => 'Bryanna Smith - Owner & Administration',
     'type' => 'text',
-    'default' => 'Bryanna Smith - Owner/Administrative',
+    'default' => 'Bryanna Smith - Owner &amp; Administration',
     'offset' => 254861,
-    'length' => 36,
+    'length' => 42,
   ),
   418 => 
   array (
@@ -4953,11 +4953,11 @@ return array (
   array (
     'id' => 'dte_trainers_420',
     'part' => 'section-2',
-    'label' => 'Owner/Administrative',
+    'label' => 'Owner & Administration',
     'type' => 'text',
-    'default' => ' Owner/Administrative ',
+    'default' => ' Owner &amp; Administration ',
     'offset' => 255601,
-    'length' => 22,
+    'length' => 28,
   ),
   420 => 
   array (
@@ -12333,11 +12333,11 @@ return array (
   array (
     'id' => 'dte_trainers_1041',
     'part' => 'section-2',
-    'label' => 'Nick Smith - Owner/Trainer',
+    'label' => 'Nick Smith - Owner & Trainer',
     'type' => 'text',
-    'default' => 'Nick Smith - Owner/Trainer',
+    'default' => 'Nick Smith - Owner &amp; Trainer',
     'offset' => 477047,
-    'length' => 26,
+    'length' => 32,
   ),
   1041 => 
   array (
@@ -12353,21 +12353,21 @@ return array (
   array (
     'id' => 'dte_trainers_1043',
     'part' => 'section-2',
-    'label' => 'Owner/Trainer',
+    'label' => 'Owner & Trainer',
     'type' => 'text',
-    'default' => ' Owner/Trainer ',
+    'default' => ' Owner &amp; Trainer ',
     'offset' => 477707,
-    'length' => 15,
+    'length' => 21,
   ),
   1043 => 
   array (
     'id' => 'dte_trainers_1044',
     'part' => 'section-2',
-    'label' => 'I was born and raised in Denver, Colorado and moved to Las Vegas, Nevada in 2...',
+    'label' => 'Originally from Denver, Colorado, I moved to Las Vegas in 2017 after earning ...',
     'type' => 'textarea',
-    'default' => 'I was born and raised in Denver, Colorado and moved to Las Vegas, Nevada in 2017. After being presented a job opportunity in 2017, I decided to take a leap of faith to pursue a new career just shortly after graduating with my degree in Business Marketing. After 5 long years in the corporate world, I have decided it is time to make a change for the better. Starting my journey with Dog Training Elite has already brought my family and me so much joy, I can only imagine what the future has in store for us. I find it fascinating how intelligent dogs can be and how even a little bit of training can go a long way. We love taking our dog, Kaden, everywhere we go and our dream is to give that gift to other families around us. ',
+    'default' => 'Originally from Denver, Colorado, I moved to Las Vegas in 2017 after earning my degree in Business Marketing. After five years in the corporate world, I found a more meaningful path with Dog Training Elite: helping dogs and their families enjoy a better life together.',
     'offset' => 477732,
-    'length' => 727,
+    'length' => 268,
   ),
   1044 => 
   array (
@@ -12406,11 +12406,11 @@ return array (
   array (
     'id' => 'dte_trainers_1047',
     'part' => 'section-2',
-    'label' => 'Bryanna Smith - Owner/Administrative',
+    'label' => 'Bryanna Smith - Owner & Administration',
     'type' => 'text',
-    'default' => 'Bryanna Smith - Owner/Administrative',
+    'default' => 'Bryanna Smith - Owner &amp; Administration',
     'offset' => 479619,
-    'length' => 36,
+    'length' => 42,
   ),
   1047 => 
   array (
@@ -12426,21 +12426,21 @@ return array (
   array (
     'id' => 'dte_trainers_1049',
     'part' => 'section-2',
-    'label' => 'Owner/Administrative',
+    'label' => 'Owner & Administration',
     'type' => 'text',
-    'default' => ' Owner/Administrative ',
+    'default' => ' Owner &amp; Administration ',
     'offset' => 480293,
-    'length' => 22,
+    'length' => 28,
   ),
   1049 => 
   array (
     'id' => 'dte_trainers_1050',
     'part' => 'section-2',
-    'label' => 'Born and raised in Las Vegas, Nevada. I grew up playing soccer and started wo...',
+    'label' => 'Las Vegas has always been home to me, and I love getting to build something h...',
     'type' => 'textarea',
-    'default' => 'Born and raised in Las Vegas, Nevada. I grew up playing soccer and started working in the food and beverage industry right out of high school. Over the past 5 years I have worked as Human Resources in a more corporate environment along side of my husband. I look forward to making this drastic career change with my husband to not only better our lives, but those around us and in our community. With our passion for animals, I believe it&rsquo;s going to be a true privilege getting to spend most of our days enhancing the lives of dogs all around us.',
+    'default' => 'Las Vegas has always been home to me, and I love getting to build something here with my husband, Nick. Being part of Dog Training Elite Southwest Las Vegas brings together two things I care about most: animals and the people who love them.',
     'offset' => 480325,
-    'length' => 552,
+    'length' => 240,
   ),
   1050 => 
   array (

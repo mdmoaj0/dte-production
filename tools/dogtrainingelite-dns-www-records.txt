@@ -1,0 +1,25 @@
+dogtrainingelite.com — WP Engine DNS records (www)
+==================================================
+
+Add these records at the DNS provider currently controlling the domain
+(Cloudflare if nameservers point to Cloudflare; otherwise GoDaddy).
+
+Recommended (preferred):
+Type: CNAME
+Host / Label: www
+Destination / Target: wp.wpenginepowered.com
+
+OR use A records (if CNAME is not supported for www):
+Type: A
+Host / Label: www
+Destination / Target: 141.193.213.10
+
+Type: A
+Host / Label: www
+Destination / Target: 141.193.213.11
+
+Notes:
+- Prefer the CNAME if the DNS provider supports it
+- Do not set both CNAME and A for www at the same time
+- Leave MX / email / CallRail records unchanged
+- Propagation can take up to 24 hours

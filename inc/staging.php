@@ -245,6 +245,9 @@ function dte_serve_robots_txt() {
 
 /**
  * Always use www on production so ajax, cookies, and zip lookup share one host.
+ *
+ * Paid ads land on the bare domain with utm_/gclid/fbclid. Keep the full
+ * query string on the 301, and do not let caches store a query-less Location.
  */
 function dte_force_www_host_redirect() {
 	if ( defined( 'WP_CLI' ) && WP_CLI ) {
@@ -265,8 +268,18 @@ function dte_force_www_host_redirect() {
 		$uri = '/' . ltrim( $uri, '/' );
 	}
 
+	// Some proxies leave the path in REQUEST_URI and the tracking params only
+	// in QUERY_STRING. Rebuild so UTMs survive apex → www.
+	$query = isset( $_SERVER['QUERY_STRING'] ) ? (string) $_SERVER['QUERY_STRING'] : '';
+	if ( $query !== '' && strpos( $uri, '?' ) === false ) {
+		$uri .= '?' . $query;
+	}
+
 	$target = 'https://www.dogtrainingelite.com' . $uri;
 	if ( ! headers_sent() ) {
+		header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0' );
+		header( 'Pragma: no-cache' );
+		header( 'Expires: 0' );
 		header( 'Location: ' . $target, true, 301 );
 		exit;
 	}
