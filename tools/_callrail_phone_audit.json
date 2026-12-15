@@ -1,0 +1,1510 @@
+{
+  "summary": {
+    "match": 100,
+    "match_secondary": 0,
+    "mismatch": 1,
+    "unmapped": 0,
+    "no_live_phone": 0,
+    "no_ctm": 1,
+    "fetch_fail": 0,
+    "live_only": 9,
+    "sheet_rows": 102,
+    "live_scraped": 116
+  },
+  "compared": [
+    {
+      "sheet_region": "Arizona",
+      "sheet_account": "Dog Training Elite Gilbert",
+      "sheet_phone": "(480) 470-3705",
+      "sheet_phone_digits": "4804703705",
+      "website_slug": "gilbert",
+      "website_url": "https://www.dogtrainingelite.com/gilbert",
+      "website_title": "Dog Training in Gilbert, AZ",
+      "website_phone_digits": "4804703705",
+      "website_header_phones": [
+        "4804703705"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Arizona",
+      "sheet_account": "Dog Training Elite Phoenix",
+      "sheet_phone": "(602) 641-3512",
+      "sheet_phone_digits": "6026413512",
+      "website_slug": "phoenix",
+      "website_url": "https://www.dogtrainingelite.com/phoenix",
+      "website_title": "Dog Training in Phoenix, AZ",
+      "website_phone_digits": "6026413512",
+      "website_header_phones": [
+        "6026413512"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Arizona",
+      "sheet_account": "Dog Training Elite Mesa",
+      "sheet_phone": "(480) 526-4399",
+      "sheet_phone_digits": "4805264399",
+      "website_slug": "mesa",
+      "website_url": "https://www.dogtrainingelite.com/mesa",
+      "website_title": "Dog Training in Mesa, AZ",
+      "website_phone_digits": "4805264399",
+      "website_header_phones": [
+        "4805264399"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Arizona",
+      "sheet_account": "Dog Training Elite Scottsdale",
+      "sheet_phone": "(480) 900-1856",
+      "sheet_phone_digits": "4809001856",
+      "website_slug": "scottsdale",
+      "website_url": "https://www.dogtrainingelite.com/scottsdale",
+      "website_title": "Dog Training in Scottsdale, AZ",
+      "website_phone_digits": "4809001856",
+      "website_header_phones": [
+        "4809001856"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Asheville",
+      "sheet_account": "Dog Training Elite Asheville",
+      "sheet_phone": "(828) 677-2746",
+      "sheet_phone_digits": "8286772746",
+      "website_slug": "asheville",
+      "website_url": "https://www.dogtrainingelite.com/asheville",
+      "website_title": "Dog Training in Asheville, NC",
+      "website_phone_digits": "8286772746",
+      "website_header_phones": [
+        "8286772746"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Austin",
+      "sheet_account": "Dog Training Elite Austin",
+      "sheet_phone": "(512) 866-4116",
+      "sheet_phone_digits": "5128664116",
+      "website_slug": "austintx",
+      "website_url": "https://www.dogtrainingelite.com/austintx",
+      "website_title": "Dog Training in Austin, TX",
+      "website_phone_digits": "5128664116",
+      "website_header_phones": [
+        "5128664116"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Broward",
+      "sheet_account": "Dog Training Elite Broward",
+      "sheet_phone": "(305) 697-7665",
+      "sheet_phone_digits": "3056977665",
+      "website_slug": "fort-lauderdale",
+      "website_url": "https://www.dogtrainingelite.com/fort-lauderdale",
+      "website_title": "Dog Training in Broward / Fort Lauderdale, FL",
+      "website_phone_digits": "3056977665",
+      "website_header_phones": [
+        "3056977665"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Central Kentucky",
+      "sheet_account": "Dog Training Elite Central Kentucky ( Louisville )",
+      "sheet_phone": "(502) 305-7447",
+      "sheet_phone_digits": "5023057447",
+      "website_slug": "louisville",
+      "website_url": "https://www.dogtrainingelite.com/louisville",
+      "website_title": "Dog Training in Louisville, KY",
+      "website_phone_digits": "5023057447",
+      "website_header_phones": [
+        "5023057447"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Central Kentucky",
+      "sheet_account": "Dog Training Elite Central Kentucky (Lexington)",
+      "sheet_phone": "(234) 742-4400",
+      "sheet_phone_digits": "2347424400",
+      "website_slug": "lexington",
+      "website_url": "https://www.dogtrainingelite.com/lexington",
+      "website_title": "Dog Training in Lexington, KY",
+      "website_phone_digits": "2347424400",
+      "website_header_phones": [
+        "2347424400"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Central Maryland",
+      "sheet_account": "Dog Training Elite Central Maryland ( Baltimore )",
+      "sheet_phone": "(443) 342-9442",
+      "sheet_phone_digits": "4433429442",
+      "website_slug": "baltimore",
+      "website_url": "https://www.dogtrainingelite.com/baltimore",
+      "website_title": "Dog Training in Baltimore / Towson , MD",
+      "website_phone_digits": "4433429442",
+      "website_header_phones": [
+        "4433429442"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Central Maryland",
+      "sheet_account": "Dog Training Elite Central Maryland ( Howard County)",
+      "sheet_phone": "(240) 636-6533",
+      "sheet_phone_digits": "2406366533",
+      "website_slug": "howard-county",
+      "website_url": "https://www.dogtrainingelite.com/howard-county",
+      "website_title": "Dog Training in Howard County, MD",
+      "website_phone_digits": "2406366533",
+      "website_header_phones": [
+        "2406366533"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Central Maryland",
+      "sheet_account": "Dog Training Elite Central Maryland (Annapolis )",
+      "sheet_phone": "(443) 383-4006",
+      "sheet_phone_digits": "4433834006",
+      "website_slug": "annapolis",
+      "website_url": "https://www.dogtrainingelite.com/annapolis",
+      "website_title": "Dog Training in Annapolis / Anne Arundel County, MD",
+      "website_phone_digits": "4433834006",
+      "website_header_phones": [
+        "4433834006"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Central Nashville",
+      "sheet_account": "Dog Training Elite Central Nashville",
+      "sheet_phone": "(615) 234-9244",
+      "sheet_phone_digits": "6152349244",
+      "website_slug": "nashville",
+      "website_url": "https://www.dogtrainingelite.com/nashville",
+      "website_title": "Dog Training in Nashville, TN",
+      "website_phone_digits": "6152349244",
+      "website_header_phones": [
+        "6152349244"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Central Nashville",
+      "sheet_account": "Dog Training Elite Central Nash ( Clarksville)",
+      "sheet_phone": "(931) 271-4888",
+      "sheet_phone_digits": "9312714888",
+      "website_slug": "clarksville",
+      "website_url": "https://www.dogtrainingelite.com/clarksville",
+      "website_title": "Dog Training in Clarksville, TN",
+      "website_phone_digits": "9312714888",
+      "website_header_phones": [
+        "9312714888"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Central Nashville",
+      "sheet_account": "Dog Training Elite Central Nash ( Knoxville)",
+      "sheet_phone": "(865) 622-5191",
+      "sheet_phone_digits": "8656225191",
+      "website_slug": "knoxville",
+      "website_url": "https://www.dogtrainingelite.com/knoxville",
+      "website_title": "Dog Training in Knoxville, TN",
+      "website_phone_digits": "8656225191",
+      "website_header_phones": [
+        "8656225191"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Charlotte",
+      "sheet_account": "Dog Training Elite Charlotte",
+      "sheet_phone": "(980) 399-5897",
+      "sheet_phone_digits": "9803995897",
+      "website_slug": "charlotte",
+      "website_url": "https://www.dogtrainingelite.com/charlotte",
+      "website_title": "Dog Training in Charlotte, NC",
+      "website_phone_digits": "9803995897",
+      "website_header_phones": [
+        "9803995897"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Chattanooga",
+      "sheet_account": "Dog Training Elite Chattanooga",
+      "sheet_phone": "(423) 556-3630",
+      "sheet_phone_digits": "4235563630",
+      "website_slug": "chattanooga",
+      "website_url": "https://www.dogtrainingelite.com/chattanooga",
+      "website_title": "Dog Training in Chattanooga, TN",
+      "website_phone_digits": "4235563630",
+      "website_header_phones": [
+        "4235563630"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Chicagoland",
+      "sheet_account": "Dog Training Elite Chicagoland (Kenosha)",
+      "sheet_phone": "(262) 800-0032",
+      "sheet_phone_digits": "2628000032",
+      "website_slug": "kenosha",
+      "website_url": "https://www.dogtrainingelite.com/kenosha",
+      "website_title": "Dog Training in Kenosha & Racine, WI",
+      "website_phone_digits": "2628000032",
+      "website_header_phones": [
+        "2628000032"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Chicagoland",
+      "sheet_account": "Dog Training Elite Chicagoland (Chicago)",
+      "sheet_phone": "(224) 496-6401",
+      "sheet_phone_digits": "2244966401",
+      "website_slug": "chicago",
+      "website_url": "https://www.dogtrainingelite.com/chicago",
+      "website_title": "Dog Training in Chicago, IL",
+      "website_phone_digits": "3122380432",
+      "website_header_phones": [
+        "3122380432"
+      ],
+      "status": "MISMATCH"
+    },
+    {
+      "sheet_region": "Coastal Bend",
+      "sheet_account": "Dog Training Elite Coastal Bend",
+      "sheet_phone": "(361) 273-2358",
+      "sheet_phone_digits": "3612732358",
+      "website_slug": "corpus-christi",
+      "website_url": "https://www.dogtrainingelite.com/corpus-christi",
+      "website_title": "Dog Training in Corpus Christi, TX",
+      "website_phone_digits": "3612732358",
+      "website_header_phones": [
+        "3612732358"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Colorado",
+      "sheet_account": "Dog Training Elite Colorado",
+      "sheet_phone": "(720) 640-3659",
+      "sheet_phone_digits": "7206403659",
+      "website_slug": "denver",
+      "website_url": "https://www.dogtrainingelite.com/denver",
+      "website_title": "Dog Training in Denver, CO",
+      "website_phone_digits": "7206403659",
+      "website_header_phones": [
+        "7206403659"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Columbus",
+      "sheet_account": "Dog Training Elite Columbus",
+      "sheet_phone": "(614) 324-1379",
+      "sheet_phone_digits": "6143241379",
+      "website_slug": "columbus",
+      "website_url": "https://www.dogtrainingelite.com/columbus",
+      "website_title": "Dog Training in Columbus, OH",
+      "website_phone_digits": "6143241379",
+      "website_header_phones": [
+        "6143241379"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Des Moines",
+      "sheet_account": "Dog Training Elite Des Moines",
+      "sheet_phone": "(515) 375-5962",
+      "sheet_phone_digits": "5153755962",
+      "website_slug": "des-moines",
+      "website_url": "https://www.dogtrainingelite.com/des-moines",
+      "website_title": "Dog Training in Des Moines, IA",
+      "website_phone_digits": "5153755962",
+      "website_header_phones": [
+        "5153755962"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "DFW",
+      "sheet_account": "Dog Training Elite DFW ( Dallas)",
+      "sheet_phone": "(214) 239-8643",
+      "sheet_phone_digits": "2142398643",
+      "website_slug": "dallas",
+      "website_url": "https://www.dogtrainingelite.com/dallas",
+      "website_title": "Dog Training in Dallas, TX",
+      "website_phone_digits": "2142398643",
+      "website_header_phones": [
+        "2142398643"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "DFW",
+      "sheet_account": "Dog Training Elite DFW (Frisco)",
+      "sheet_phone": "(214) 501-5807",
+      "sheet_phone_digits": "2145015807",
+      "website_slug": "frisco",
+      "website_url": "https://www.dogtrainingelite.com/frisco",
+      "website_title": "Dog Training in Frisco, TX",
+      "website_phone_digits": "2145015807",
+      "website_header_phones": [
+        "2145015807"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "DFW",
+      "sheet_account": "Dog Training Elite DFW (Forth Worth)",
+      "sheet_phone": "(214) 624-6249",
+      "sheet_phone_digits": "2146246249",
+      "website_slug": "fort-worth",
+      "website_url": "https://www.dogtrainingelite.com/fort-worth",
+      "website_title": "Dog Training in Fort Worth, TX",
+      "website_phone_digits": "2146246249",
+      "website_header_phones": [
+        "2146246249"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Emerald Coast",
+      "sheet_account": "Dog Training Elite Emerald Coast",
+      "sheet_phone": "(850) 605-3681",
+      "sheet_phone_digits": "8506053681",
+      "website_slug": "panama-city",
+      "website_url": "https://www.dogtrainingelite.com/panama-city",
+      "website_title": "Dog Training in Panama City, FL",
+      "website_phone_digits": "8506053681",
+      "website_header_phones": [
+        "8506053681"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "First Coast",
+      "sheet_account": "Dog Training Elite First Coast",
+      "sheet_phone": "(904) 656-3861",
+      "sheet_phone_digits": "9046563861",
+      "website_slug": "jacksonville",
+      "website_url": "https://www.dogtrainingelite.com/jacksonville",
+      "website_title": "Dog Training in Jacksonville / St. Johns, FL",
+      "website_phone_digits": "9046563861",
+      "website_header_phones": [
+        "9046563861"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater Cincinnati",
+      "sheet_account": "Dog Training Elite Greater Cincinnati",
+      "sheet_phone": "(513) 810-2824",
+      "sheet_phone_digits": "5138102824",
+      "website_slug": "cincinnati",
+      "website_url": "https://www.dogtrainingelite.com/cincinnati",
+      "website_title": "Dog Training in Cincinnati, OH",
+      "website_phone_digits": "5138102824",
+      "website_header_phones": [
+        "5138102824"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater Cleveland",
+      "sheet_account": "Dog Training Elite Greater Cleveland",
+      "sheet_phone": "(216) 677-5673",
+      "sheet_phone_digits": "2166775673",
+      "website_slug": "greater-cleveland",
+      "website_url": "https://www.dogtrainingelite.com/greater-cleveland",
+      "website_title": "Dog Training in Greater Cleveland, OH",
+      "website_phone_digits": "2166775673",
+      "website_header_phones": [
+        "2166775673"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater Nashville",
+      "sheet_account": "Dog Training Elite Greater Nashville ( Hendersonville )",
+      "sheet_phone": "(615) 437-5637",
+      "sheet_phone_digits": "6154375637",
+      "website_slug": "hendersonville",
+      "website_url": "https://www.dogtrainingelite.com/hendersonville",
+      "website_title": "Dog Training in Hendersonville / Mt. Juliet, TN",
+      "website_phone_digits": "6154375637",
+      "website_header_phones": [
+        "6154375637"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater Nashville",
+      "sheet_account": "Dog Training Elite Greater Nashville ( Murfreesboro)",
+      "sheet_phone": "(615) 908-5502",
+      "sheet_phone_digits": "6159085502",
+      "website_slug": "murfreesboro",
+      "website_url": "https://www.dogtrainingelite.com/murfreesboro",
+      "website_title": "Dog Training in Murfreesboro / Spring Hill, TN",
+      "website_phone_digits": "6159085502",
+      "website_header_phones": [
+        "6159085502"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater New Hampshire",
+      "sheet_account": "Dog Training Elite Greater New Hampshire",
+      "sheet_phone": "(603) 704-5832",
+      "sheet_phone_digits": "6037045832",
+      "website_slug": "manchester",
+      "website_url": "https://www.dogtrainingelite.com/manchester",
+      "website_title": "Dog Training in Manchester, NH",
+      "website_phone_digits": "6037045832",
+      "website_header_phones": [
+        "6037045832"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater Philadelphia",
+      "sheet_account": "Dog Training Elite Greater Philadelphia",
+      "sheet_phone": "(484) 705-2600",
+      "sheet_phone_digits": "4847052600",
+      "website_slug": "greater-philadelphia",
+      "website_url": "https://www.dogtrainingelite.com/greater-philadelphia",
+      "website_title": "Dog Training in Philadelphia, PA",
+      "website_phone_digits": "4847052600",
+      "website_header_phones": [
+        "4847052600"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater Philadelphia",
+      "sheet_account": "Dog Training Elite Greater Philadelphia (Lancaster)",
+      "sheet_phone": "(717) 280-5890",
+      "sheet_phone_digits": "7172805890",
+      "website_slug": "lancaster",
+      "website_url": "https://www.dogtrainingelite.com/lancaster",
+      "website_title": "Dog Training in Lancaster, PA",
+      "website_phone_digits": "7172805890",
+      "website_header_phones": [
+        "7172805890"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater Pittsburgh",
+      "sheet_account": "Dog Training Elite Pittsburgh",
+      "sheet_phone": "(724) 607-8300",
+      "sheet_phone_digits": "7246078300",
+      "website_slug": "pittsburgh",
+      "website_url": "https://www.dogtrainingelite.com/pittsburgh",
+      "website_title": "Dog Training in Pittsburgh, PA",
+      "website_phone_digits": "7246078300",
+      "website_header_phones": [
+        "7246078300"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Greater Tampa",
+      "sheet_account": "Dog Training Elite Greater Tampa",
+      "sheet_phone": "(813) 699-3173",
+      "sheet_phone_digits": "8136993173",
+      "website_slug": "tampa",
+      "website_url": "https://www.dogtrainingelite.com/tampa",
+      "website_title": "Dog Training in Tampa, FL",
+      "website_phone_digits": "8136993173",
+      "website_header_phones": [
+        "8136993173"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Henderson",
+      "sheet_account": "Dog Training Elite Henderson",
+      "sheet_phone": "(702) 710-3585",
+      "sheet_phone_digits": "7027103585",
+      "website_slug": "henderson",
+      "website_url": "https://www.dogtrainingelite.com/henderson",
+      "website_title": "Dog Training in Henderson, NV",
+      "website_phone_digits": "7027103585",
+      "website_header_phones": [
+        "7027103585"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Hill Country",
+      "sheet_account": "Dog Training Elite Hill Country",
+      "sheet_phone": "(512) 829-3651",
+      "sheet_phone_digits": "5128293651",
+      "website_slug": "hillcountry",
+      "website_url": "https://www.dogtrainingelite.com/hillcountry",
+      "website_title": "Dog Training in Austin, TX",
+      "website_phone_digits": "5128293651",
+      "website_header_phones": [
+        "5128293651"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Huntersville",
+      "sheet_account": "Dog Training Elite Huntsville",
+      "sheet_phone": "(256) 254-4157",
+      "sheet_phone_digits": "2562544157",
+      "website_slug": "huntsville",
+      "website_url": "https://www.dogtrainingelite.com/huntsville",
+      "website_title": "Dog Training in Huntsville, AL",
+      "website_phone_digits": "2562544157",
+      "website_header_phones": [
+        "2562544157"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Indianapolis",
+      "sheet_account": "Dog Training Elite Indianapolis",
+      "sheet_phone": "(317) 576-2818",
+      "sheet_phone_digits": "3175762818",
+      "website_slug": "indianapolis",
+      "website_url": "https://www.dogtrainingelite.com/indianapolis",
+      "website_title": "Dog Training in Indianapolis, IN",
+      "website_phone_digits": "3175762818",
+      "website_header_phones": [
+        "3175762818"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Indianapolis",
+      "sheet_account": "Dog Training Elite Indianapolis (Carmel / Fishers)",
+      "sheet_phone": "(317) 576-3146",
+      "sheet_phone_digits": "3175763146",
+      "website_slug": "carmel-fishers",
+      "website_url": "https://www.dogtrainingelite.com/carmel-fishers",
+      "website_title": "Dog Training in Carmel / Fishers, IN",
+      "website_phone_digits": "3175763146",
+      "website_header_phones": [
+        "3175763146"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Kansas CIty",
+      "sheet_account": "Dog Training Elite Kansas City",
+      "sheet_phone": "(816) 239-2766",
+      "sheet_phone_digits": "8162392766",
+      "website_slug": "kansas-city",
+      "website_url": "https://www.dogtrainingelite.com/kansas-city",
+      "website_title": "Dog Training in Kansas City, MO/KS",
+      "website_phone_digits": "8162392766",
+      "website_header_phones": [
+        "8162392766"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Kentuckiana",
+      "sheet_account": "Dog Training Elite Kentuckiana",
+      "sheet_phone": "(502) 215-3311",
+      "sheet_phone_digits": "5022153311",
+      "website_slug": "kentuckiana",
+      "website_url": "https://www.dogtrainingelite.com/kentuckiana",
+      "website_title": "Dog Training in Elizabethtown, KY",
+      "website_phone_digits": "5022153311",
+      "website_header_phones": [
+        "5022153311"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Little Rock",
+      "sheet_account": "Dog Training Elite Little Rock",
+      "sheet_phone": "(501) 531-2149",
+      "sheet_phone_digits": "5015312149",
+      "website_slug": "little-rock",
+      "website_url": "https://www.dogtrainingelite.com/little-rock",
+      "website_title": "Dog Training in Little Rock / Chenal Valley, AR",
+      "website_phone_digits": "5015312149",
+      "website_header_phones": [
+        "5015312149"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Los Angeles",
+      "sheet_account": "Dog Training Elite Los Angeles",
+      "sheet_phone": "(424) 622-0871",
+      "sheet_phone_digits": "4246220871",
+      "website_slug": "los-angeles",
+      "website_url": "https://www.dogtrainingelite.com/los-angeles",
+      "website_title": "Dog Training in Los Angeles, CA",
+      "website_phone_digits": "4246220871",
+      "website_header_phones": [
+        "4246220871"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Lowcountry",
+      "sheet_account": "Dog Training Elite Lowcountry (Charleston)",
+      "sheet_phone": "(843) 351-1696",
+      "sheet_phone_digits": "8433511696",
+      "website_slug": "charleston",
+      "website_url": "https://www.dogtrainingelite.com/charleston",
+      "website_title": "Dog Training in Charleston, SC",
+      "website_phone_digits": "8433511696",
+      "website_header_phones": [
+        "8433511696"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Lowcountry",
+      "sheet_account": "Dog Training Elite Lowcountry (Savannah)",
+      "sheet_phone": "(912) 712-0236",
+      "sheet_phone_digits": "9127120236",
+      "website_slug": "savannah",
+      "website_url": "https://www.dogtrainingelite.com/savannah",
+      "website_title": "Dog Training in Savannah, GA",
+      "website_phone_digits": "9127120236",
+      "website_header_phones": [
+        "9127120236"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Lowcountry",
+      "sheet_account": "Dog Training Elite Lowcountry (Augusta)",
+      "sheet_phone": "(762) 223-2550",
+      "sheet_phone_digits": "7622232550",
+      "website_slug": "augusta",
+      "website_url": "https://www.dogtrainingelite.com/augusta",
+      "website_title": "Dog Training in Augusta, GA",
+      "website_phone_digits": "7622232550",
+      "website_header_phones": [
+        "7622232550"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Main Line",
+      "sheet_account": "Dog Training Elite Main Line",
+      "sheet_phone": "(610) 708-1622",
+      "sheet_phone_digits": "6107081622",
+      "website_slug": "west-philadelphia",
+      "website_url": "https://www.dogtrainingelite.com/west-philadelphia",
+      "website_title": "Dog Training in Philadelphia, PA",
+      "website_phone_digits": "6107081622",
+      "website_header_phones": [
+        "6107081622"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Michiana",
+      "sheet_account": "Dog Training Elite Michiana (South Bend / Elkhart)",
+      "sheet_phone": "(574) 406-8522",
+      "sheet_phone_digits": "5744068522",
+      "website_slug": "south-bend",
+      "website_url": "https://www.dogtrainingelite.com/south-bend",
+      "website_title": "Dog Training in South Bend / Elkhart, IN",
+      "website_phone_digits": "5744068522",
+      "website_header_phones": [
+        "5744068522"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Michiana",
+      "sheet_account": "Dog Training Elite Michiana (Chicago - ChiTown)",
+      "sheet_phone": "(312) 238-0432",
+      "sheet_phone_digits": "3122380432",
+      "website_slug": "chitown",
+      "website_url": "https://www.dogtrainingelite.com/chitown",
+      "website_title": "Dog Training in Chicago, IL",
+      "website_phone_digits": "3122380432",
+      "website_header_phones": [
+        "3122380432"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Mid Oregon",
+      "sheet_account": "Dog Training Elite Mid Oregon",
+      "sheet_phone": "(541) 402-5209",
+      "sheet_phone_digits": "5414025209",
+      "website_slug": "mid-oregon",
+      "website_url": "https://www.dogtrainingelite.com/mid-oregon",
+      "website_title": "Dog Training in Bend, OR",
+      "website_phone_digits": "5414025209",
+      "website_header_phones": [
+        "5414025209"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "MIdlands",
+      "sheet_account": "Dog Training Elite Midlands",
+      "sheet_phone": "(803) 610-2478",
+      "sheet_phone_digits": "8036102478",
+      "website_slug": "columbia-sc",
+      "website_url": "https://www.dogtrainingelite.com/columbia-sc",
+      "website_title": "Dog Training in Columbia, SC",
+      "website_phone_digits": "8036102478",
+      "website_header_phones": [
+        "8036102478"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Milwaukee & Madison",
+      "sheet_account": "Dog Training Elite Madison",
+      "sheet_phone": "(608) 292-4637",
+      "sheet_phone_digits": "6082924637",
+      "website_slug": "madison",
+      "website_url": "https://www.dogtrainingelite.com/madison",
+      "website_title": "Dog Training in Madison, WI",
+      "website_phone_digits": "6082924637",
+      "website_header_phones": [
+        "6082924637"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Milwaukee & Madison",
+      "sheet_account": "Dog Training Elite Milwaukee",
+      "sheet_phone": "(262) 747-0217",
+      "sheet_phone_digits": "2627470217",
+      "website_slug": "milwaukee",
+      "website_url": "https://www.dogtrainingelite.com/milwaukee",
+      "website_title": "Dog Training in Milwaukee, WI",
+      "website_phone_digits": "2627470217",
+      "website_header_phones": [
+        "2627470217"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "NC Triangle",
+      "sheet_account": "Dog Training Elite NC Triangle (Raleigh)",
+      "sheet_phone": "(919) 341-1667",
+      "sheet_phone_digits": "9193411667",
+      "website_slug": "raleigh",
+      "website_url": "https://www.dogtrainingelite.com/raleigh",
+      "website_title": "Dog Training in Raleigh / Cary, NC",
+      "website_phone_digits": "9193411667",
+      "website_header_phones": [
+        "9193411667"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "NC Triangle",
+      "sheet_account": "Dog Training Elite NC Triangle (Durham)",
+      "sheet_phone": "(919) 341-2116",
+      "sheet_phone_digits": "9193412116",
+      "website_slug": "durham",
+      "website_url": "https://www.dogtrainingelite.com/durham",
+      "website_title": "Dog Training in Durham and Chapel Hill, NC",
+      "website_phone_digits": "9193412116",
+      "website_header_phones": [
+        "9193412116"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "New Mexico",
+      "sheet_account": "Dog Training Elite New Mexico",
+      "sheet_phone": "(505) 657-9343",
+      "sheet_phone_digits": "5056579343",
+      "website_slug": "albuquerque",
+      "website_url": "https://www.dogtrainingelite.com/albuquerque",
+      "website_title": "Dog Training in Albuquerque / Santa Fe, NM",
+      "website_phone_digits": "5056579343",
+      "website_header_phones": [
+        "5056579343"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "North Central New Jersey",
+      "sheet_account": "Dog Training Elite North Central New Jersey",
+      "sheet_phone": "(732) 554-0109",
+      "sheet_phone_digits": "7325540109",
+      "website_slug": "bridgewater",
+      "website_url": "https://www.dogtrainingelite.com/bridgewater",
+      "website_title": "Dog Training in Bridgewater / Westfield, NJ",
+      "website_phone_digits": "7325540109",
+      "website_header_phones": [
+        "7325540109"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "North East Houston",
+      "sheet_account": "Dog Training Elite North East Houston",
+      "sheet_phone": "(346) 248-8006",
+      "sheet_phone_digits": "3462488006",
+      "website_slug": "north-east-houston",
+      "website_url": "https://www.dogtrainingelite.com/north-east-houston",
+      "website_title": "Dog Training in Houston, TX",
+      "website_phone_digits": "3462488006",
+      "website_header_phones": [
+        "3462488006"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "North Orlando",
+      "sheet_account": "Dog Training Elite North Orlando",
+      "sheet_phone": "(321) 710-1614",
+      "sheet_phone_digits": "3217101614",
+      "website_slug": "north-orlando",
+      "website_url": "https://www.dogtrainingelite.com/north-orlando",
+      "website_title": "Dog Training in Orlando, FL",
+      "website_phone_digits": "3217101614",
+      "website_header_phones": [
+        "3217101614"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Northeast Atlanta",
+      "sheet_account": "Dog Training Elite Northeast Atlanta",
+      "sheet_phone": "(470) 837-7717",
+      "sheet_phone_digits": "4708377717",
+      "website_slug": "atlanta",
+      "website_url": "https://www.dogtrainingelite.com/atlanta",
+      "website_title": "Dog Training in Atlanta, GA",
+      "website_phone_digits": "4708377717",
+      "website_header_phones": [
+        "4708377717"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Northeast Indiana",
+      "sheet_account": "Dog Training Elite Fort Wayne",
+      "sheet_phone": "(260) 264-8192",
+      "sheet_phone_digits": "2602648192",
+      "website_slug": "fort-wayne",
+      "website_url": "https://www.dogtrainingelite.com/fort-wayne",
+      "website_title": "Dog Training in Fort Wayne, IN",
+      "website_phone_digits": "2602648192",
+      "website_header_phones": [
+        "2602648192"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Northeast Ohio",
+      "sheet_account": "Dog Training Elite Northeast Ohio",
+      "sheet_phone": "(440) 528-0721",
+      "sheet_phone_digits": "4405280721",
+      "website_slug": "northeast-ohio",
+      "website_url": "https://www.dogtrainingelite.com/northeast-ohio",
+      "website_title": "Dog Training in Cleveland, OH",
+      "website_phone_digits": "4405280721",
+      "website_header_phones": [
+        "4405280721"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Northeast Wisconsin",
+      "sheet_account": "Dog Training Elite Northeast Wisconsin (Green Bay)",
+      "sheet_phone": "(920) 280-3142",
+      "sheet_phone_digits": "9202803142",
+      "website_slug": "green-bay",
+      "website_url": "https://www.dogtrainingelite.com/green-bay",
+      "website_title": "Dog Training in Green Bay / Appleton, WI",
+      "website_phone_digits": "9202803142",
+      "website_header_phones": [
+        "9202803142"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Northern Michigan",
+      "sheet_account": "Dog Training Elite Northern Michigan",
+      "sheet_phone": "(231) 508-9778",
+      "sheet_phone_digits": "2315089778",
+      "website_slug": "traverse-city",
+      "website_url": "https://www.dogtrainingelite.com/traverse-city",
+      "website_title": "Dog Training in Traverse City, MI",
+      "website_phone_digits": "2315089778",
+      "website_header_phones": [
+        "2315089778"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Northern Utah",
+      "sheet_account": "Dog Training Elite Northern Utah (Park City)",
+      "sheet_phone": "(435) 670-2602",
+      "sheet_phone_digits": "4356702602",
+      "website_slug": "park-city",
+      "website_url": "https://www.dogtrainingelite.com/park-city",
+      "website_title": "Dog Training in Park City, UT",
+      "website_phone_digits": "4356702602",
+      "website_header_phones": [
+        "4356702602"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Northern Utah",
+      "sheet_account": "Dog Training Elite Northern Utah",
+      "sheet_phone": "(801) 876-1412",
+      "sheet_phone_digits": "8018761412",
+      "website_slug": "davis-weber-county",
+      "website_url": "https://www.dogtrainingelite.com/davis-weber-county",
+      "website_title": "Dog Training in Davis / Weber County, UT",
+      "website_phone_digits": "8018761412",
+      "website_header_phones": [
+        "8018761412"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Oklahoma City",
+      "sheet_account": "Dog Training Elite Oklahoma City",
+      "sheet_phone": "(405) 931-0686",
+      "sheet_phone_digits": "4059310686",
+      "website_slug": "oklahoma-city",
+      "website_url": "https://www.dogtrainingelite.com/oklahoma-city",
+      "website_title": "Dog Training in Oklahoma City, OK",
+      "website_phone_digits": "4059310686",
+      "website_header_phones": [
+        "4059310686"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Oklahoma City",
+      "sheet_account": "Dog Training Elite Oklahoma City ( Tulsa)",
+      "sheet_phone": "(918) 948-7828",
+      "sheet_phone_digits": "9189487828",
+      "website_slug": "tulsa",
+      "website_url": "https://www.dogtrainingelite.com/tulsa",
+      "website_title": "Dog Training in Tulsa, OK",
+      "website_phone_digits": "9189487828",
+      "website_header_phones": [
+        "9189487828"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Omaha",
+      "sheet_account": "Dog Training Elite Omaha",
+      "sheet_phone": "(531) 231-2268",
+      "sheet_phone_digits": "5312312268",
+      "website_slug": "omaha",
+      "website_url": "https://www.dogtrainingelite.com/omaha",
+      "website_title": "Dog Training in Omaha, NE",
+      "website_phone_digits": "5312312268",
+      "website_header_phones": [
+        "5312312268"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Orlando",
+      "sheet_account": "Dog Training Elite Orlando",
+      "sheet_phone": "(407) 315-2554",
+      "sheet_phone_digits": "4073152554",
+      "website_slug": "orlando-fl",
+      "website_url": "https://www.dogtrainingelite.com/orlando-fl",
+      "website_title": "Dog Training in Orlando, FL",
+      "website_phone_digits": "4073152554",
+      "website_header_phones": [
+        "4073152554"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Reno",
+      "sheet_account": "Dog Training Elite Reno",
+      "sheet_phone": "(775) 349-3303",
+      "sheet_phone_digits": "7753493303",
+      "website_slug": "reno",
+      "website_url": "https://www.dogtrainingelite.com/reno",
+      "website_title": "Dog Training in Reno, NV",
+      "website_phone_digits": "7753493303",
+      "website_header_phones": [
+        "7753493303"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Rhode Island",
+      "sheet_account": "Dog Training Elite Rhode Island",
+      "sheet_phone": "(401) 216-4078",
+      "sheet_phone_digits": "4012164078",
+      "website_slug": "providence",
+      "website_url": "https://www.dogtrainingelite.com/providence",
+      "website_title": "Dog Training in Providence / New Bedford, RI",
+      "website_phone_digits": "4012164078",
+      "website_header_phones": [
+        "4012164078"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Richmond",
+      "sheet_account": "Dog Training Elite Richmond",
+      "sheet_phone": "(804) 944-8452",
+      "sheet_phone_digits": "8049448452",
+      "website_slug": "richmond",
+      "website_url": "https://www.dogtrainingelite.com/richmond",
+      "website_title": "Dog Training in Richmond, VA",
+      "website_phone_digits": "8049448452",
+      "website_header_phones": [
+        "8049448452"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Salt Lake City",
+      "sheet_account": "Dog Training Elite Salt Lake City",
+      "sheet_phone": "(385) 236-0505",
+      "sheet_phone_digits": "3852360505",
+      "website_slug": "salt-lake-city",
+      "website_url": "https://www.dogtrainingelite.com/salt-lake-city",
+      "website_title": "Dog Training in Salt Lake City, UT",
+      "website_phone_digits": "3852360505",
+      "website_header_phones": [
+        "3852360505"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "San Fransisco",
+      "sheet_account": "Dog Training Elite San Francisco",
+      "sheet_phone": "(415) 738-0943",
+      "sheet_phone_digits": "4157380943",
+      "website_slug": "san-francisco",
+      "website_url": "https://www.dogtrainingelite.com/san-francisco",
+      "website_title": "Dog Training in San Francisco, CA",
+      "website_phone_digits": "4157380943",
+      "website_header_phones": [
+        "4157380943"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "South Boston",
+      "sheet_account": "Dog Training Elite South Boston ( Bristol-Plymouth)",
+      "sheet_phone": "(774) 493-0531",
+      "sheet_phone_digits": "7744930531",
+      "website_slug": "southie",
+      "website_url": "https://www.dogtrainingelite.com/southie",
+      "website_title": "Dog Training in Boston, MA",
+      "website_phone_digits": "7744930531",
+      "website_header_phones": [
+        "7744930531"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "South Houston",
+      "sheet_account": "Dog Training Elite South Houston",
+      "sheet_phone": "(832) 905-1280",
+      "sheet_phone_digits": "8329051280",
+      "website_slug": "south-houston",
+      "website_url": "https://www.dogtrainingelite.com/south-houston",
+      "website_title": "Dog Training in Houston, TX",
+      "website_phone_digits": "8329051280",
+      "website_header_phones": [
+        "8329051280"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Southeast Michigan",
+      "sheet_account": "Dog Training Elite Southeast Michigan",
+      "sheet_phone": "(810) 264-7417",
+      "sheet_phone_digits": "8102647417",
+      "website_slug": "metro-detroit",
+      "website_url": "https://www.dogtrainingelite.com/metro-detroit",
+      "website_title": "Dog Training in Metro Detroit, MI",
+      "website_phone_digits": "8102647417",
+      "website_header_phones": [
+        "8102647417"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Southern CT",
+      "sheet_account": "Dog Training Elite New Haven",
+      "sheet_phone": "(203) 712-5587",
+      "sheet_phone_digits": "2037125587",
+      "website_slug": "connecticut",
+      "website_url": "https://www.dogtrainingelite.com/connecticut",
+      "website_title": "Dog Training in Connecticut",
+      "website_phone_digits": "2037125587",
+      "website_header_phones": [
+        "2037125587"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Southwest Florida",
+      "sheet_account": "Dog Training Elite Southwest Florida (Sarasota)",
+      "sheet_phone": "(941) 655-9278",
+      "sheet_phone_digits": "9416559278",
+      "website_slug": "sarasota",
+      "website_url": "https://www.dogtrainingelite.com/sarasota",
+      "website_title": "Dog Training in Sarasota, FL",
+      "website_phone_digits": "9416559278",
+      "website_header_phones": [
+        "9416559278"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Southwest Las Vegas",
+      "sheet_account": "Dog Training Elite Southwest Las Vegas",
+      "sheet_phone": "(941) 655-9278",
+      "sheet_phone_digits": "9416559278",
+      "website_slug": "las-vegas",
+      "website_url": "https://www.dogtrainingelite.com/las-vegas",
+      "website_title": "Dog Training in Las Vegas, NV",
+      "website_phone_digits": "9416559278",
+      "website_header_phones": [
+        "9416559278"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Springfield",
+      "sheet_account": "On 9th Divvy Dog Training Elite Springfield",
+      "sheet_phone": "(417) 428-5861",
+      "sheet_phone_digits": "4174285861",
+      "website_slug": "springfield",
+      "website_url": "https://www.dogtrainingelite.com/springfield",
+      "website_title": "Dog Training in Springfield, MO",
+      "website_phone_digits": "4174285861",
+      "website_header_phones": [
+        "4174285861"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "St. George",
+      "sheet_account": "Dog Training Elite St. George",
+      "sheet_phone": "(435) 710-2894",
+      "sheet_phone_digits": "4357102894",
+      "website_slug": "st-george",
+      "website_url": "https://www.dogtrainingelite.com/st-george",
+      "website_title": "Dog Training in St. George, UT",
+      "website_phone_digits": "4357102894",
+      "website_header_phones": [
+        "4357102894"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "St. Louis",
+      "sheet_account": "Dog Training Elite St. Louis",
+      "sheet_phone": "No Active CTM Numbers",
+      "sheet_phone_digits": "",
+      "website_slug": "st-louis",
+      "website_url": "https://www.dogtrainingelite.com/st-louis",
+      "website_title": "Dog Training in St. Louis, MO",
+      "website_phone_digits": "3148007064",
+      "website_header_phones": [
+        "3148007064"
+      ],
+      "status": "NO_CTM_IN_SHEET"
+    },
+    {
+      "sheet_region": "Suncoast",
+      "sheet_account": "Dog Training Elite Suncoast (Tampa)",
+      "sheet_phone": "(727) 353-1108",
+      "sheet_phone_digits": "7273531108",
+      "website_slug": "suncoast",
+      "website_url": "https://www.dogtrainingelite.com/suncoast",
+      "website_title": "Dog Training in Suncoast, FL",
+      "website_phone_digits": "7273531108",
+      "website_header_phones": [
+        "7273531108"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Suncoast",
+      "sheet_account": "Dog Training Elite Suncoast (St. Petersburg / Clearwater)",
+      "sheet_phone": "(727) 496-4870",
+      "sheet_phone_digits": "7274964870",
+      "website_slug": "st-petersburg",
+      "website_url": "https://www.dogtrainingelite.com/st-petersburg",
+      "website_title": "Dog Training in St. Petersburg / Clearwater, FL",
+      "website_phone_digits": "7274964870",
+      "website_header_phones": [
+        "7274964870"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Texas",
+      "sheet_account": "Dog Training Elite San Antonio",
+      "sheet_phone": "(210) 942-5373",
+      "sheet_phone_digits": "2109425373",
+      "website_slug": "san-antonio",
+      "website_url": "https://www.dogtrainingelite.com/san-antonio",
+      "website_title": "Dog Training in San Antonio, TX",
+      "website_phone_digits": "2109425373",
+      "website_header_phones": [
+        "2109425373"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Treasure Coast",
+      "sheet_account": "Dog Training Elite Treasure Coast",
+      "sheet_phone": "(772) 244-1007",
+      "sheet_phone_digits": "7722441007",
+      "website_slug": "port-st-lucie",
+      "website_url": "https://www.dogtrainingelite.com/port-st-lucie",
+      "website_title": "Dog Training in Treasure Coast / Port St. Lucie, FL",
+      "website_phone_digits": "7722441007",
+      "website_header_phones": [
+        "7722441007"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Twin Cities",
+      "sheet_account": "Dog Training Elite Twin Cities",
+      "sheet_phone": "(763) 373-6904",
+      "sheet_phone_digits": "7633736904",
+      "website_slug": "minneapolis",
+      "website_url": "https://www.dogtrainingelite.com/minneapolis",
+      "website_title": "Dog Training in Minneapolis / St. Paul, MN",
+      "website_phone_digits": "7633736904",
+      "website_header_phones": [
+        "7633736904"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Upstate SC",
+      "sheet_account": "Dog Training Elite Upstate SC (Greenville)",
+      "sheet_phone": "(864) 674-1454",
+      "sheet_phone_digits": "8646741454",
+      "website_slug": "greenville",
+      "website_url": "https://www.dogtrainingelite.com/greenville",
+      "website_title": "Dog Training in Greenville, SC",
+      "website_phone_digits": "8646741454",
+      "website_header_phones": [
+        "8646741454"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Utah County",
+      "sheet_account": "Dog Training Elite Utah County",
+      "sheet_phone": "(801) 758-5106",
+      "sheet_phone_digits": "8017585106",
+      "website_slug": "utah-county",
+      "website_url": "https://www.dogtrainingelite.com/utah-county",
+      "website_title": "Dog Training in Utah County, UT",
+      "website_phone_digits": "8017585106",
+      "website_header_phones": [
+        "8017585106"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "West Houston",
+      "sheet_account": "Dog Training Elite West Houston (Houston)",
+      "sheet_phone": "(281) 519-6135",
+      "sheet_phone_digits": "2815196135",
+      "website_slug": "houston",
+      "website_url": "https://www.dogtrainingelite.com/houston",
+      "website_title": "Dog Training in Houston, TX",
+      "website_phone_digits": "2815196135",
+      "website_header_phones": [
+        "2815196135"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "West Houston",
+      "sheet_account": "Dog Training Elite West Houston ( Katy)",
+      "sheet_phone": "(713) 287-1216",
+      "sheet_phone_digits": "7132871216",
+      "website_slug": "katy",
+      "website_url": "https://www.dogtrainingelite.com/katy",
+      "website_title": "Dog Training in Katy, TX",
+      "website_phone_digits": "7132871216",
+      "website_header_phones": [
+        "7132871216"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "West Houston",
+      "sheet_account": "Dog Training Elite West Houston ( The Woodlands)",
+      "sheet_phone": "(832) 476-1785",
+      "sheet_phone_digits": "8324761785",
+      "website_slug": "the-woodlands",
+      "website_url": "https://www.dogtrainingelite.com/the-woodlands",
+      "website_title": "Dog Training in The Woodlands, TX",
+      "website_phone_digits": "8324761785",
+      "website_header_phones": [
+        "8324761785"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "West Michigan",
+      "sheet_account": "Dog Training Elite West Michigan",
+      "sheet_phone": "(616) 504-6690",
+      "sheet_phone_digits": "6165046690",
+      "website_slug": "grand-rapids",
+      "website_url": "https://www.dogtrainingelite.com/grand-rapids",
+      "website_title": "Dog Training in Grand Rapids, MI",
+      "website_phone_digits": "6165046690",
+      "website_header_phones": [
+        "6165046690"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "West Palm Beach",
+      "sheet_account": "Dog Training Elite West Palm Beach",
+      "sheet_phone": "(561) 816-5063",
+      "sheet_phone_digits": "5618165063",
+      "website_slug": "palm-beach-county",
+      "website_url": "https://www.dogtrainingelite.com/palm-beach-county",
+      "website_title": "Dog Training in West Palm Beach / Boca Raton, FL",
+      "website_phone_digits": "5618165063",
+      "website_header_phones": [
+        "5618165063"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Westchester",
+      "sheet_account": "Dog Training Elite Westchester",
+      "sheet_phone": "(914) 758-0965",
+      "sheet_phone_digits": "9147580965",
+      "website_slug": "westchester-county",
+      "website_url": "https://www.dogtrainingelite.com/westchester-county",
+      "website_title": "Dog Training in Westchester County, NY",
+      "website_phone_digits": "9147580965",
+      "website_header_phones": [
+        "9147580965"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Western Chicago",
+      "sheet_account": "Dog Training Elite Western Chicago ( Naperville )",
+      "sheet_phone": "(630) 426-3932",
+      "sheet_phone_digits": "6304263932",
+      "website_slug": "naperville",
+      "website_url": "https://www.dogtrainingelite.com/naperville",
+      "website_title": "Dog Training in Naperville, IL",
+      "website_phone_digits": "6304263932",
+      "website_header_phones": [
+        "6304263932"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "sheet_region": "Wilmington",
+      "sheet_account": "Dog Training Elite Wilmington",
+      "sheet_phone": "(910) 565-9019",
+      "sheet_phone_digits": "9105659019",
+      "website_slug": "wilmington",
+      "website_url": "https://www.dogtrainingelite.com/wilmington",
+      "website_title": "Dog Training in Wilmington, NC",
+      "website_phone_digits": "9105659019",
+      "website_header_phones": [
+        "9105659019"
+      ],
+      "status": "MATCH"
+    }
+  ],
+  "live_only": [
+    {
+      "website_slug": "austin",
+      "website_url": "https://www.dogtrainingelite.com/austin",
+      "website_title": "Dog Training in Austin, TX",
+      "website_phone_digits": "5128664116",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    },
+    {
+      "website_slug": "boston",
+      "website_url": "https://www.dogtrainingelite.com/boston",
+      "website_title": "Dog Training in Boston, MA",
+      "website_phone_digits": "7744930531",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    },
+    {
+      "website_slug": "chicagoland",
+      "website_url": "https://www.dogtrainingelite.com/chicagoland",
+      "website_title": "Dog Training in Chicago, IL",
+      "website_phone_digits": "2628000032",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    },
+    {
+      "website_slug": "cleveland",
+      "website_url": "https://www.dogtrainingelite.com/cleveland",
+      "website_title": "Dog Training in Cleveland, OH",
+      "website_phone_digits": "4405280721",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    },
+    {
+      "website_slug": "facility-training",
+      "website_url": "https://www.dogtrainingelite.com/facility-training",
+      "website_title": "Elite Dog Training Facilities. DTE",
+      "website_phone_digits": "2562544157",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    },
+    {
+      "website_slug": "montgomery-county",
+      "website_url": "https://www.dogtrainingelite.com/montgomery-county",
+      "website_title": "Dog Training in Montgomery County, MD",
+      "website_phone_digits": "2404590004",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    },
+    {
+      "website_slug": "myrtle-beach",
+      "website_url": "https://www.dogtrainingelite.com/myrtle-beach",
+      "website_title": "Dog Training in",
+      "website_phone_digits": "8546004755",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    },
+    {
+      "website_slug": "orlando",
+      "website_url": "https://www.dogtrainingelite.com/orlando",
+      "website_title": "Dog Training in Orlando, FL",
+      "website_phone_digits": "4073152554",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    },
+    {
+      "website_slug": "west-houston",
+      "website_url": "https://www.dogtrainingelite.com/west-houston",
+      "website_title": "Dog Training in Houston, TX",
+      "website_phone_digits": "2815196135",
+      "status": "LIVE_ONLY_NO_SHEET_ROW"
+    }
+  ],
+  "scraped_at": "2026-12-10 17:08:59"
+}

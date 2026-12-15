@@ -408,7 +408,8 @@ function dte_strip_review_text( $html, $marker ) {
 		}
 		$start = false === $type_at ? false : strrpos( substr( $slice, 0, $type_at ), '{' );
 		if ( false !== $start ) {
-			$end = dte_json_object_end( $html, $start );
+			$script_end = function_exists( 'dte_script_close_at' ) ? dte_script_close_at( $html, $start ) : false;
+			$end        = dte_json_object_end( $html, $start, false === $script_end ? null : $script_end );
 			if ( false !== $end && $end > $at && ( $end - $start ) < 4000 ) {
 				$from = $start;
 				$to   = $end;
@@ -451,10 +452,13 @@ function dte_strip_policy_spam_review( $html ) {
  * @param int    $start Opening brace offset.
  * @return int|false
  */
-function dte_json_object_end( $html, $start ) {
+function dte_json_object_end( $html, $start, $limit = null ) {
 	$length = strlen( $html );
-	$depth  = 0;
-	$quote  = '';
+	if ( null !== $limit && $limit < $length ) {
+		$length = max( (int) $start, (int) $limit );
+	}
+	$depth = 0;
+	$quote = '';
 	for ( $i = $start; $i < $length; $i++ ) {
 		$char = $html[ $i ];
 		if ( '' !== $quote ) {
@@ -467,7 +471,9 @@ function dte_json_object_end( $html, $start ) {
 			}
 			continue;
 		}
-		if ( '"' === $char || "'" === $char ) {
+		// JSON-LD uses double quotes only. Do not treat HTML/JS apostrophes
+		// after </script> as string delimiters (that walked into Bootstrap).
+		if ( '"' === $char ) {
 			$quote = $char;
 			continue;
 		}
@@ -482,6 +488,18 @@ function dte_json_object_end( $html, $start ) {
 	}
 
 	return false;
+}
+
+/**
+ * End offset of the current <script>…</script> block that contains $at.
+ *
+ * @param string $html Document.
+ * @param int    $at   Offset inside the script.
+ * @return int|false Offset of '</script>' or false.
+ */
+function dte_script_close_at( $html, $at ) {
+	$close = stripos( $html, '</script>', max( 0, (int) $at ) );
+	return false === $close ? false : $close;
 }
 
 function dte_html_is_national_review_dump( $html ) {
@@ -514,9 +532,301 @@ function dte_hide_review_slider_sections( $html ) {
 	return $html;
 }
 
+/**
+ * Drop every JSON-LD "@type":"Review" object (bounded). Mirrored pages keep a
+ * national dump with 4★ / wrong-studio reviews even after HTML cards are fixed.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_reviews_strip_jsonld_reviews( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	if ( false === strpos( $html, '"Review"' ) && false === strpos( $html, '"review"' ) && false === strpos( $html, 'X-Review' ) ) {
+		return $html;
+	}
+
+	$markers = array(
+		'"@type": "Review"',
+		'"@type":"Review"',
+		'"@type": "X-Review"',
+		'"@type":"X-Review"',
+	);
+
+	$guard = 0;
+	while ( $guard < 200 ) {
+		++$guard;
+		$type_at = false;
+		$marker  = '';
+		foreach ( $markers as $try ) {
+			$at = strpos( $html, $try );
+			if ( false !== $at && ( false === $type_at || $at < $type_at ) ) {
+				$type_at = $at;
+				$marker  = $try;
+			}
+		}
+		if ( false === $type_at || $marker === '' ) {
+			break;
+		}
+
+		$start = strrpos( substr( $html, 0, $type_at ), '{' );
+		if ( false === $start ) {
+			break;
+		}
+
+		// Never walk past the closing </script> of this JSON-LD block into Bootstrap/JS.
+		$script_end = function_exists( 'dte_script_close_at' ) ? dte_script_close_at( $html, $type_at ) : false;
+		$end        = dte_json_object_end( $html, $start, false === $script_end ? null : $script_end );
+		if ( false === $end || $end <= $type_at || ( $end - $start ) > 8000 ) {
+			// Cannot safely remove — drop the whole JSON-LD script content later via repair.
+			$html = substr( $html, 0, $type_at ) . '"@type":"X-Review-Drop"' . substr( $html, $type_at + strlen( $marker ) );
+			continue;
+		}
+
+		$from = $start;
+		$to   = $end;
+		$tail = substr( $html, $to );
+		if ( preg_match( '/^\s*,/', $tail, $comma ) ) {
+			$to += strlen( $comma[0] );
+		} else {
+			$head = rtrim( substr( $html, 0, $from ) );
+			if ( '' !== $head && ',' === substr( $head, -1 ) ) {
+				$from = strlen( $head ) - 1;
+			}
+		}
+		$html = substr( $html, 0, $from ) . substr( $html, $to );
+	}
+
+	return $html;
+}
+
+/**
+ * Re-encode a decoded JSON-LD graph without empty junk / dropped reviews.
+ *
+ * @param mixed $data Decoded JSON.
+ * @return string
+ */
+function dte_ld_json_cleanup_and_encode( $data ) {
+	$data = dte_ld_json_cleanup_node( $data );
+	$json = wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT );
+	return is_string( $json ) ? ( "\n    " . $json . "\n    " ) : '[]';
+}
+
+/**
+ * @param mixed $node Decoded node.
+ * @return mixed
+ */
+function dte_ld_json_cleanup_node( $node ) {
+	if ( ! is_array( $node ) ) {
+		return $node;
+	}
+
+	$is_list = array_keys( $node ) === range( 0, count( $node ) - 1 );
+	if ( $is_list ) {
+		$out = array();
+		foreach ( $node as $item ) {
+			$item = dte_ld_json_cleanup_node( $item );
+			if ( ! is_array( $item ) ) {
+				$out[] = $item;
+				continue;
+			}
+			// Drop hollow objects left by Nitro/oak (only @context).
+			$keys = array_keys( $item );
+			if ( $keys === array( '@context' ) || $keys === array() ) {
+				continue;
+			}
+			$type = isset( $item['@type'] ) ? (string) $item['@type'] : '';
+			if ( $type === 'X-Review' || $type === 'X-Review-Drop' || $type === 'Review' ) {
+				continue;
+			}
+			$out[] = $item;
+		}
+		return $out;
+	}
+
+	if ( isset( $node['review'] ) ) {
+		unset( $node['review'] );
+	}
+	if ( isset( $node['@type'] ) ) {
+		$type = (string) $node['@type'];
+		if ( $type === 'X-Review' || $type === 'X-Review-Drop' || $type === 'Review' ) {
+			return null;
+		}
+	}
+	foreach ( $node as $key => $value ) {
+		if ( is_array( $value ) ) {
+			$node[ $key ] = dte_ld_json_cleanup_node( $value );
+		}
+	}
+	return $node;
+}
+
+/**
+ * Close open { [ so truncated LocalBusiness JSON can parse after cutting reviews.
+ *
+ * @param string $json Prefix of a JSON document.
+ * @return string
+ */
+function dte_ld_json_close_open( $json ) {
+	$json  = rtrim( (string) $json );
+	$json  = rtrim( $json, ", \t\n\r" );
+	$stack = array();
+	$quote = '';
+	$len   = strlen( $json );
+	for ( $i = 0; $i < $len; $i++ ) {
+		$char = $json[ $i ];
+		if ( '' !== $quote ) {
+			if ( '\\' === $char ) {
+				++$i;
+				continue;
+			}
+			if ( $char === $quote ) {
+				$quote = '';
+			}
+			continue;
+		}
+		if ( '"' === $char ) {
+			$quote = '"';
+			continue;
+		}
+		if ( '{' === $char || '[' === $char ) {
+			$stack[] = $char;
+		} elseif ( '}' === $char || ']' === $char ) {
+			array_pop( $stack );
+		}
+	}
+	while ( ! empty( $stack ) ) {
+		$open = array_pop( $stack );
+		$json .= ( '{' === $open ) ? '}' : ']';
+	}
+	return $json;
+}
+
+/**
+ * Fix unparsable application/ld+json blocks (GSC: Missing '}' or object member name).
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_repair_ld_json_scripts( $html ) {
+	if ( ! is_string( $html ) || false === stripos( $html, 'application/ld+json' ) ) {
+		return $html;
+	}
+
+	$offset = 0;
+	$guard  = 0;
+	while ( $guard < 20 && false !== ( $type_at = stripos( $html, 'application/ld+json', $offset ) ) ) {
+		++$guard;
+		$search_from = max( 0, $type_at - 80 );
+		$open_rel    = stripos( substr( $html, $search_from, $type_at - $search_from + 1 ), '<script' );
+		if ( false === $open_rel ) {
+			$offset = $type_at + 10;
+			continue;
+		}
+		$script_open = $search_from + $open_rel;
+		$gt          = strpos( $html, '>', $type_at );
+		$close       = false === $gt ? false : stripos( $html, '</script>', $gt );
+		if ( false === $gt || false === $close || ( $close - $gt ) > 500000 ) {
+			break;
+		}
+
+		$inner = substr( $html, $gt + 1, $close - $gt - 1 );
+		$fixed = dte_repair_ld_json_inner( $inner );
+		$html  = substr( $html, 0, $gt + 1 ) . $fixed . substr( $html, $close );
+		$offset = $gt + 1 + strlen( $fixed ) + 9;
+	}
+
+	return $html;
+}
+
+/**
+ * @param string $inner JSON-LD script inner HTML.
+ * @return string
+ */
+function dte_repair_ld_json_inner( $inner ) {
+	$trim = trim( (string) $inner );
+	if ( $trim === '' ) {
+		return '[]';
+	}
+
+	$data = json_decode( $trim, true );
+	if ( JSON_ERROR_NONE === json_last_error() && null !== $data ) {
+		return dte_ld_json_cleanup_and_encode( $data );
+	}
+
+	// Truncated review dump: cut at "review" and close open braces/brackets.
+	if ( preg_match( '/,\s*"review"\s*:/i', $inner, $match, PREG_OFFSET_CAPTURE ) ) {
+		$before = substr( $inner, 0, $match[0][1] );
+		$closed = dte_ld_json_close_open( $before );
+		$data   = json_decode( $closed, true );
+		if ( JSON_ERROR_NONE === json_last_error() && null !== $data ) {
+			return dte_ld_json_cleanup_and_encode( $data );
+		}
+	}
+
+	// Drop hollow leading object + salvage from first BreadcrumbList / LocalBusiness.
+	if ( preg_match( '/"@type"\s*:\s*"(BreadcrumbList|LocalBusiness)"/i', $inner, $m, PREG_OFFSET_CAPTURE ) ) {
+		$start = strrpos( substr( $inner, 0, $m[0][1] ), '{' );
+		if ( false !== $start ) {
+			$slice  = substr( $inner, $start );
+			$closed = dte_ld_json_close_open( $slice );
+			// Prefer wrapping as array when the original started with [.
+			$try = ( false !== strpos( ltrim( $inner ), '[' ) ) ? ( '[' . rtrim( $closed, ", \t\n\r" ) . ']' ) : $closed;
+			if ( preg_match( '/,\s*"review"\s*:/i', $try, $rm, PREG_OFFSET_CAPTURE ) ) {
+				$try = dte_ld_json_close_open( substr( $try, 0, $rm[0][1] ) );
+			}
+			$data = json_decode( $try, true );
+			if ( JSON_ERROR_NONE === json_last_error() && null !== $data ) {
+				return dte_ld_json_cleanup_and_encode( $data );
+			}
+		}
+	}
+
+	// Last resort: empty graph clears GSC unparsable error.
+	return '[]';
+}
+
+/**
+ * True when review copy clearly names another DTE studio.
+ *
+ * @param string $body Review text.
+ * @param string $path Request / lookup path.
+ * @return bool
+ */
+function dte_review_body_is_foreign_studio( $body, $path ) {
+	$body = (string) $body;
+	if ( $body === '' ) {
+		return false;
+	}
+
+	$path = strtolower( trim( (string) $path, '/' ) );
+	$rules = array(
+		'west houston'     => array( 'west-houston', 'katy', 'the-woodlands' ),
+		'dte west houston' => array( 'west-houston', 'katy', 'the-woodlands' ),
+		'western chicago'  => array( 'naperville', 'western-chicago' ),
+		'dte western chicago' => array( 'naperville', 'western-chicago' ),
+	);
+
+	foreach ( $rules as $needle => $allowed ) {
+		if ( false === stripos( $body, $needle ) ) {
+			continue;
+		}
+		foreach ( $allowed as $slug ) {
+			if ( $path === $slug || strpos( $path, $slug . '/' ) === 0 || substr( $path, -strlen( $slug ) ) === $slug ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	return false;
+}
+
 function dte_apply_page_reviews( $html, $path ) {
 	$html = dte_strip_policy_spam_review( $html );
 	$html = dte_strip_review_text( $html, 'K9 Lifeline' );
+	$html = dte_strip_review_text( $html, 'Walker K9' );
 	if ( function_exists( 'dte_apply_leave_review_gate' ) ) {
 		$html = dte_apply_leave_review_gate( $html, $path );
 	}
@@ -526,7 +836,7 @@ function dte_apply_page_reviews( $html, $path ) {
 	if ( function_exists( 'dte_path_is_leave_review' ) && dte_path_is_leave_review( $path ) ) {
 		return $html;
 	}
-	if ( false === strpos( $html, 'cl-reviews-slider-2 px-0' ) && false === strpos( $html, '<div class="reviews-list">' ) ) {
+	if ( false === strpos( $html, 'cl-reviews-slider-2' ) && false === strpos( $html, '<div class="reviews-list">' ) ) {
 		return $html;
 	}
 
@@ -535,7 +845,12 @@ function dte_apply_page_reviews( $html, $path ) {
 	$is_loc  = function_exists( 'dte_match_location_prefix' ) && dte_match_location_prefix( $path );
 
 	if ( $is_loc && array() === $reviews ) {
-		return dte_hide_review_slider_sections( $html );
+		$html = dte_hide_review_slider_sections( $html );
+		$html = dte_reviews_strip_jsonld_reviews( $html );
+		if ( function_exists( 'dte_repair_ld_json_scripts' ) ) {
+			$html = dte_repair_ld_json_scripts( $html );
+		}
+		return $html;
 	}
 
 
@@ -550,12 +865,16 @@ function dte_apply_page_reviews( $html, $path ) {
 		if ( false !== stripos( $body, 'K9 Lifeline' ) ) {
 			continue;
 		}
+		if ( false !== stripos( $body, 'Walker K9' ) || false !== stripos( $author, 'Alesha Rodriguez' ) ) {
+			continue;
+		}
 		$slider .= dte_review_slider_card( $review );
 		$full   .= dte_review_full_card( $review );
 	}
 
+	// Prefer the HTML widget open tag so CSS rules named the same are skipped.
 	$offset = 0;
-	while ( false !== ( $at = strpos( $html, 'cl-reviews-slider-2 px-0', $offset ) ) ) {
+	while ( false !== ( $at = strpos( $html, '<div class="col-12 cl-reviews-slider-2', $offset ) ) ) {
 		$ul = stripos( $html, '<ul', $at );
 		if ( false === $ul ) {
 			break;
@@ -592,6 +911,15 @@ function dte_apply_page_reviews( $html, $path ) {
 
 	// Real Google totals from imported CSV meta — rewrite existing AggregateRating only.
 	$html = dte_reviews_apply_aggregate_rating( $html, $lookup );
+
+	// Location pages: never leave the mirrored national Review dump in schema.
+	if ( $is_loc ) {
+		$html = dte_reviews_strip_jsonld_reviews( $html );
+	}
+
+	if ( function_exists( 'dte_repair_ld_json_scripts' ) ) {
+		$html = dte_repair_ld_json_scripts( $html );
+	}
 
 	return $html;
 }
@@ -710,11 +1038,13 @@ function dte_reviews_apply_aggregate_rating( $html, $path ) {
 	if ( false === $start ) {
 		return $html;
 	}
-	$end = function_exists( 'dte_json_object_end' ) ? dte_json_object_end( $html, $start ) : false;
+	$script_end = function_exists( 'dte_script_close_at' ) ? dte_script_close_at( $html, $start ) : false;
+	$end        = function_exists( 'dte_json_object_end' )
+		? dte_json_object_end( $html, $start, false === $script_end ? null : $script_end )
+		: false;
 	if ( false === $end || $end <= $start || ( $end - $start ) > 800 ) {
-		// Fallback: small slice after the type marker.
-		$end = min( strlen( $html ), $at + 400 );
-		$start = $at;
+		// Do not rewrite from mid-marker — that previously corrupted JSON-LD.
+		return $html;
 	}
 
 	$block = substr( $html, $start, $end - $start );

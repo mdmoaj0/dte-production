@@ -479,6 +479,48 @@ function dte_location_published_city_slugs( $location ) {
 }
 
 /**
+ * Bare city slug without dog-training- / dog-trainer- prefix.
+ *
+ * @param string $slug City slug.
+ * @return string
+ */
+function dte_location_normalize_city_slug( $slug ) {
+	$slug = sanitize_title( (string) $slug );
+	$bare = preg_replace( '/^(dog-training-|dog-trainer-)/', '', $slug );
+
+	return is_string( $bare ) && $bare !== '' ? $bare : $slug;
+}
+
+/**
+ * Whether a cities-we-serve slug is published for this studio.
+ * Matches both short forms (columbia) and Oak forms (dog-trainer-columbia).
+ *
+ * @param array<string, mixed> $location  Location row.
+ * @param string               $city_slug Request city slug.
+ * @return bool
+ */
+function dte_location_is_published_city( $location, $city_slug ) {
+	$published = dte_location_published_city_slugs( $location );
+	if ( ! $published ) {
+		return false;
+	}
+
+	$raw  = sanitize_title( (string) $city_slug );
+	$bare = dte_location_normalize_city_slug( $raw );
+	if ( $raw === '' && $bare === '' ) {
+		return false;
+	}
+
+	foreach ( $published as $slug ) {
+		if ( $slug === $raw || dte_location_normalize_city_slug( $slug ) === $bare ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
  * City folders already saved for this studio.
  *
  * @param array<string, mixed> $location Location row.
@@ -562,7 +604,36 @@ function dte_location_linked_cities( $location ) {
 }
 
 /**
- * Cities for this studio: the admin list, plus every city page already on disk or already linked.
+ * Split Surrounding Areas into city names (newlines, commas, or pipes).
+ *
+ * @param string $areas Raw areas field.
+ * @return array<int, string>
+ */
+function dte_location_areas_lines( $areas ) {
+	$areas = str_replace( array( "\r\n", "\r" ), "\n", (string) $areas );
+	$areas = preg_replace( '/\s*[|,]\s*/', "\n", $areas );
+	$lines = preg_split( '/\n+/', is_string( $areas ) ? $areas : '' );
+	if ( ! is_array( $lines ) ) {
+		return array();
+	}
+
+	$out = array();
+	foreach ( $lines as $line ) {
+		$name = trim( (string) $line );
+		if ( '' !== $name ) {
+			$out[] = $name;
+		}
+	}
+
+	return $out;
+}
+
+/**
+ * Cities for this studio.
+ *
+ * When Surrounding Areas has values, that list is the source of truth (so admin
+ * can add/remove cities). If the field is empty, fall back to city pages on
+ * disk, home links, and published city pages.
  *
  * @param array<string, mixed> $location Location row.
  * @return array<int, array{name:string,slug:string}>
@@ -572,7 +643,7 @@ function dte_location_service_cities( $location ) {
 
 	$id = isset( $location['id'] ) ? (int) $location['id'] : 0;
 	$public = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : '';
-	$cache_key = $id . ':' . $public;
+	$cache_key = $id . ':' . $public . ':' . md5( isset( $location['areas'] ) ? (string) $location['areas'] : '' );
 	if ( isset( $cache[ $cache_key ] ) ) {
 		return $cache[ $cache_key ];
 	}
@@ -583,18 +654,11 @@ function dte_location_service_cities( $location ) {
 			$known[ $linked_slug ] = $label;
 		}
 	}
-	$used  = array();
+	$used   = array();
 	$cities = array();
-	$lines = preg_split( '/\r\n|\r|\n/', isset( $location['areas'] ) ? (string) $location['areas'] : '' );
-	if ( ! is_array( $lines ) ) {
-		$lines = array();
-	}
+	$lines  = dte_location_areas_lines( isset( $location['areas'] ) ? (string) $location['areas'] : '' );
 
-	foreach ( $lines as $line ) {
-		$name = trim( (string) $line );
-		if ( $name === '' ) {
-			continue;
-		}
+	foreach ( $lines as $name ) {
 		$slug = sanitize_title( $name );
 		if ( $slug === '' ) {
 			continue;
@@ -611,10 +675,24 @@ function dte_location_service_cities( $location ) {
 			continue;
 		}
 		$used[ $slug ] = true;
-		$cities[] = array(
+		$cities[]      = array(
 			'name' => $name,
 			'slug' => $slug,
 		);
+	}
+
+	// Admin list wins when set; otherwise keep legacy disk/link discovery.
+	if ( $cities ) {
+		usort(
+			$cities,
+			static function ( $a, $b ) {
+				return strcasecmp( $a['name'], $b['name'] );
+			}
+		);
+		$cities = dte_location_filter_sarasota_hidden_cities( $location, $cities );
+		$cache[ $cache_key ] = $cities;
+
+		return $cities;
 	}
 
 	foreach ( $known as $known_slug => $label ) {
@@ -622,7 +700,7 @@ function dte_location_service_cities( $location ) {
 			continue;
 		}
 		$used[ $known_slug ] = true;
-		$cities[] = array(
+		$cities[]            = array(
 			'name' => $label,
 			'slug' => $known_slug,
 		);
@@ -633,7 +711,7 @@ function dte_location_service_cities( $location ) {
 			continue;
 		}
 		$used[ $published_slug ] = true;
-		$cities[] = array(
+		$cities[]                = array(
 			'name' => dte_location_published_city_label( $published_slug, $location ),
 			'slug' => $published_slug,
 		);
@@ -646,9 +724,45 @@ function dte_location_service_cities( $location ) {
 		}
 	);
 
+	$cities = dte_location_filter_sarasota_hidden_cities( $location, $cities );
 	$cache[ $cache_key ] = $cities;
 
 	return $cities;
+}
+
+/**
+ * Drop Ticket 7469 hidden cities from a Sarasota service-city list.
+ *
+ * @param array<string, mixed>                    $location Location row.
+ * @param array<int, array{name:string,slug:string}> $cities Cities.
+ * @return array<int, array{name:string,slug:string}>
+ */
+function dte_location_filter_sarasota_hidden_cities( $location, $cities ) {
+	if ( ! $cities || ! function_exists( 'dte_location_is_sarasota_market' ) || ! dte_location_is_sarasota_market( $location ) ) {
+		return $cities;
+	}
+	if ( ! function_exists( 'dte_location_sarasota_hidden_cities' ) ) {
+		return $cities;
+	}
+
+	$deny = array();
+	foreach ( dte_location_sarasota_hidden_cities() as $hidden ) {
+		$deny[ dte_location_city_key( $hidden ) ] = true;
+		$deny[ sanitize_title( $hidden ) ]         = true;
+	}
+
+	return array_values(
+		array_filter(
+			$cities,
+			static function ( $city ) use ( $deny ) {
+				$key  = dte_location_city_key( $city['name'] );
+				$slug = sanitize_title( $city['slug'] );
+				$bare = dte_location_normalize_city_slug( $city['slug'] );
+
+				return empty( $deny[ $key ] ) && empty( $deny[ $slug ] ) && empty( $deny[ $bare ] );
+			}
+		)
+	);
 }
 
 /**
@@ -815,6 +929,7 @@ function dte_location_profile_urls( $location ) {
 	if ( is_array( $directory ) ) {
 		$urls['facebook']  = (string) $directory['facebook'];
 		$urls['instagram'] = (string) $directory['instagram'];
+		$urls['google']    = isset( $directory['google'] ) ? (string) $directory['google'] : '';
 	}
 
 	$html = $public === '' ? '' : dte_location_page_html( '/' . $public );
@@ -828,7 +943,7 @@ function dte_location_profile_urls( $location ) {
 				break;
 			}
 		}
-		if ( preg_match( '#https://g\.page/[A-Za-z0-9.\-_/]+(?:\?[A-Za-z0-9=&%._-]*)?#', $html, $match ) ) {
+		if ( $urls['google'] === '' && preg_match( '#https://(?:g\.page/[A-Za-z0-9.\-_/]+|maps\.app\.goo\.gl/[A-Za-z0-9]+|share\.google/[A-Za-z0-9]+)(?:\?[A-Za-z0-9=&%._-]*)?#', $html, $match ) ) {
 			$urls['google'] = $match[0];
 		}
 		if ( $urls['instagram'] === '' && ! is_array( $directory ) && preg_match( '#https://(?:www\.)?instagram\.com/[A-Za-z0-9.\-_]+/?#', $html, $match ) ) {
@@ -887,6 +1002,905 @@ function dte_location_replace_phoenix_copy( $html, $location ) {
 }
 
 /**
+ * Suncoast-only content corrections (Place Cot, Phoenix Command residue, Greater Tampa labels).
+ *
+ * Does not invent a cities-served list — that still needs the franchisee's area list.
+ *
+ * @param string               $html     Page HTML.
+ * @param array<string, mixed> $location Location row.
+ * @param string               $rest     Path after the location slug.
+ * @return string
+ */
+function dte_location_apply_suncoast_fixes( $html, $location, $rest = '' ) {
+	$slug   = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : '';
+	$stored = function_exists( 'dte_location_slug' ) ? dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' ) : '';
+	$req    = function_exists( 'dte_request_path' ) ? '/' . trim( (string) dte_request_path(), '/' ) : '';
+	$on_suncoast = ( 'suncoast' === $slug || 'suncoast' === $stored || 0 === strpos( $req, '/suncoast' ) );
+	if ( ! $on_suncoast ) {
+		return $html;
+	}
+	if ( ! is_string( $html ) || '' === $html ) {
+		return $html;
+	}
+
+	// #4 — Suncoast does not include place cots in packages.
+	$html = dte_location_remove_place_cot_items( $html );
+
+	// #3 — Phoenix shell leftover heading / meta on staying-and-coming.
+	if ( false !== stripos( $html, 'Phoenix Command Dog Training' ) ) {
+		$replacement = ( 'behavior-solutions/staying-and-coming' === $rest )
+			? 'Staying and Coming Dog Training'
+			: 'Suncoast Dog Training';
+		$html = str_ireplace( 'Phoenix Command Dog Training', $replacement, $html );
+		$html = str_ireplace( 'Phoenix command dog training', strtolower( $replacement ), $html );
+	}
+
+	// #2 (partial) — remove Greater Tampa branding until their city list is provided.
+	$html = str_ireplace(
+		array(
+			'Serving the Greater Tampa, FL Metro Area',
+			'Dog Training Elite Greater Tampa',
+			'How Dog Training Elite Greater Tampa strengthens the community',
+			'Areas We Service Near Tampa, FL',
+			'Dog Training in Tampa, FL',
+			'Dog Training Elite in Tampa',
+			'our dog training in Tampa, FL',
+			'puppy training in Tampa, FL',
+			'group dog training classes in Tampa, FL',
+			'obedience training for dogs in Tampa, FL',
+			'Tampa service dog training',
+			'Tampa aggressive dog training',
+			'Tampa therapy dog training',
+			'Professional Tampa Dog Trainers',
+			'to the Tampa, FL area',
+			'trainers in Tampa today',
+			'Local Dog Training Services in Tampa',
+		),
+		array(
+			'Serving Clearwater and the Suncoast, FL area',
+			'Dog Training Elite Suncoast',
+			'How Dog Training Elite Suncoast strengthens the community',
+			'Areas We Service Near Clearwater, FL',
+			'Dog Training in Clearwater / Suncoast, FL',
+			'Dog Training Elite Suncoast',
+			'our dog training in Clearwater / Suncoast, FL',
+			'puppy training in Clearwater / Suncoast, FL',
+			'group dog training classes in Clearwater / Suncoast, FL',
+			'obedience training for dogs in Clearwater / Suncoast, FL',
+			'Suncoast service dog training',
+			'Suncoast aggressive dog training',
+			'Suncoast therapy dog training',
+			'Professional Suncoast Dog Trainers',
+			'to the Clearwater / Suncoast, FL area',
+			'trainers in Clearwater / Suncoast today',
+			'Local Dog Training Services in Clearwater / Suncoast',
+		),
+		$html
+	);
+
+	return $html;
+}
+
+/**
+ * Remove package "Place Cot" line items from HTML.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_remove_place_cot_items( $html ) {
+	if ( ! is_string( $html ) || false === stripos( $html, 'Place Cot' ) ) {
+		return $html;
+	}
+
+	// Exact spacing seen on live Suncoast package cards.
+	$html = str_ireplace(
+		array(
+			'<div class="col-6"> <div class="line-item"> <i class="fa-solid fa-sharp fa-check"></i> Place Cot </div> </div>',
+			'<div class="col-6"><div class="line-item"><i class="fa-solid fa-sharp fa-check"></i> Place Cot </div></div>',
+			'<div class="col-6"><div class="line-item"><i class="fa-solid fa-sharp fa-check"></i>Place Cot</div></div>',
+		),
+		'',
+		$html
+	);
+
+	$updated = preg_replace(
+		'#<div class="col-6">\s*<div class="line-item">\s*<i\b[^>]*>\s*</i>\s*Place Cot\s*</div>\s*</div>#i',
+		'',
+		$html
+	);
+	if ( is_string( $updated ) ) {
+		$html = $updated;
+	}
+
+	// Absolute fallback — never leave the words on Suncoast pages.
+	$html = str_ireplace( 'Place Cot', '', $html );
+
+	return $html;
+}
+
+/**
+ * Remove package "ID card(s)" line items from HTML.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_remove_id_card_items( $html ) {
+	if ( ! is_string( $html ) || ! preg_match( '/ID\s*cards?/i', $html ) ) {
+		return $html;
+	}
+
+	$updated = preg_replace(
+		'#<div class="col-6">\s*<div class="line-item">\s*<i\b[^>]*>\s*</i>\s*ID\s*cards?\s*</div>\s*</div>#i',
+		'',
+		$html
+	);
+	if ( is_string( $updated ) ) {
+		$html = $updated;
+	}
+
+	$html = preg_replace( '/\bID\s*cards?\b/i', '', $html );
+	return is_string( $html ) ? $html : '';
+}
+
+/**
+ * West Houston franchise paths (three public sites + hub member).
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return bool
+ */
+function dte_location_is_west_houston_market( $location ) {
+	$family = array( 'west-houston', 'katy', 'katy-tx', 'the-woodlands', 'the-woodlands-tx', 'woodlands' );
+	$hits   = array();
+	if ( function_exists( 'dte_location_slug' ) ) {
+		$hits[] = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
+	}
+	if ( function_exists( 'dte_location_public_slug' ) ) {
+		$hits[] = dte_location_public_slug( $location );
+	}
+	$path = isset( $location['path'] ) ? strtolower( trim( (string) $location['path'], '/' ) ) : '';
+	if ( $path !== '' ) {
+		$hits[] = $path;
+		$parts  = preg_split( '#[/?]#', $path );
+		if ( is_array( $parts ) && $parts ) {
+			$hits[] = (string) end( $parts );
+		}
+	}
+	// Hub picker: /houston?location=west-houston (do not treat bare /houston as West Houston).
+	if ( isset( $_GET['location'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$hits[] = sanitize_title( wp_unslash( (string) $_GET['location'] ) );
+	}
+	if ( ! empty( $location['name'] ) && false !== stripos( (string) $location['name'], 'west houston' ) ) {
+		return true;
+	}
+	if ( ! empty( $location['city'] ) && false !== stripos( (string) $location['city'], 'west houston' ) ) {
+		return true;
+	}
+	foreach ( $hits as $hit ) {
+		$hit = strtolower( trim( (string) $hit, '/' ) );
+		if ( in_array( $hit, $family, true ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Package Includes lines from West Houston franchise ticket (Dec 2026).
+ *
+ * @param string $name        Package card title.
+ * @param bool   $is_facility True for boot camp / in-facility cards.
+ * @return array<int, string>|null
+ */
+function dte_location_west_houston_package_includes( $name, $is_facility ) {
+	$name = trim( preg_replace( '/\s+/', ' ', $name ) );
+	$key  = strtolower( $name );
+
+	$map = array(
+		'platinum|0'                       => array( '8+ one-on-one sessions', 'Additional Support', 'Specialty task preparation', '1 year plus 1 monthly after of group classes', 'Elite Testing' ),
+		'platinum|1'                       => array( '10 day camp training days', '3 one-on-one sessions', 'Additional Support', '1 year plus 1 monthly after of group classes' ),
+		'gold|0'                           => array( '5 one-on-one sessions', '3 months group classes' ),
+		'gold|1'                           => array( '5 day camp training days', '2 one-on-one sessions', '3 months group classes' ),
+		'silver|0'                         => array( '3 one-on-one sessions' ),
+		'psychiatric service dog|0'        => array( '15+ one-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification', 'Additional Support' ),
+		'psychiatric service dog|1'        => array( '15-day camp training days', 'One-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification', 'Additional Support' ),
+		'therapy dog|0'                    => array( '9 one-on-one sessions', '1 year plus 1 monthly after of group classes', 'Certification', 'Elite Therapy Dog Testing', 'Additional Support' ),
+		'therapy dog|1'                    => array( '10-day camp training days', 'One-on-one sessions', '1 year plus 1 monthly after of group classes', 'Certification', 'Elite Therapy Testing', 'Additional Support' ),
+		'emotional support animal|0'       => array( '8+ one-on-one sessions', 'Additional Support', '1 year plus 1 monthly after of group classes' ),
+		'emotional support animal|1'       => array( '10 day camp training days', '3 one-on-one sessions', 'Additional Support', '1 year plus 1 monthly after of group classes' ),
+		'personalized autism canine|0'     => array( '18+ one-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification', 'Additional Support' ),
+		'personalized autism canine|1'     => array( '15-day camp training days', 'One-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification' ),
+		'medical alert dog|0'              => array( '20+ one-on-one sessions', 'Public Access Training', 'Puppy Selection', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification', 'Additional Support' ),
+		'medical alert dog|1'              => array( '15-day camp training days', 'One-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification' ),
+		'mobility support service dog|0'   => array( '20+ one-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification', 'Additional Support' ),
+		'mobility support service dog|1'   => array( '15-day camp training days', 'One-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification' ),
+		'mobility support|0'               => array( '20+ one-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification', 'Additional Support' ),
+		'mobility support|1'               => array( '15-day camp training days', 'One-on-one sessions', 'Public Access Training', 'Registration', '1 year plus 1 monthly after of group classes', 'Certification' ),
+		'puppy plus platinum|0'            => array( 'One-on-one sessions', '1 year plus 1 monthly after of group classes', 'Additional Support' ),
+		'puppy plus gold|0'                => array( 'One-on-one sessions', '3 months group classes' ),
+		'elite puppy prep|0'               => array( '3 one-on-one sessions', 'Puppy Webinar' ),
+		'elite puppy|0'                    => array( '3 one-on-one sessions', 'Puppy Webinar' ),
+		'puppy plus|0'                     => array( 'One-on-one sessions', '1 year plus 1 monthly after of group classes', 'Additional Support' ),
+	);
+
+	$flag = $is_facility ? '1' : '0';
+	foreach ( $map as $pattern => $lines ) {
+		list( $label, $mode ) = explode( '|', $pattern );
+		if ( $mode !== $flag ) {
+			continue;
+		}
+		if ( $key === $label || 0 === strpos( $key, $label ) ) {
+			return $lines;
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Replace the Package Includes row inside one package card.
+ *
+ * @param string             $card  Card HTML.
+ * @param array<int, string> $lines Include lines.
+ * @return string
+ */
+function dte_location_replace_package_includes_block( $card, $lines ) {
+	$items = '';
+	foreach ( $lines as $line ) {
+		$items .= '<div class="col-6"> <div class="line-item"> <i class="fa-solid fa-sharp fa-check"></i> ' . esc_html( $line ) . ' </div> </div> ';
+	}
+
+	// Replace the full Package Includes row (up to the next line-item-group), not just the first cell.
+	$updated = preg_replace(
+		'#(<div class="line-item-heading">\s*Package Includes\b.*?</div>\s*<div class="line-items row">).*?(</div>\s*</div>\s*<div class="line-item-group)#is',
+		'$1' . $items . '$2',
+		$card,
+		1
+	);
+	return is_string( $updated ) ? $updated : $card;
+}
+
+/**
+ * Align West Houston / Katy / The Woodlands packages to franchisee ticket.
+ *
+ * @param string               $html     Page HTML.
+ * @param array<string, mixed> $location Location row.
+ * @return string
+ */
+function dte_location_apply_west_houston_packages( $html, $location ) {
+	if ( ! is_string( $html ) || '' === $html ) {
+		return $html;
+	}
+
+	// Hub /houston?location=west-houston can resolve as a generic Houston row;
+	// still apply when page copy clearly identifies West Houston.
+	$west_copy = ( false !== stripos( $html, 'Dog Training Elite West Houston' )
+		|| false !== stripos( $html, 'West Houston, TX' ) );
+	if ( ! $west_copy && ! dte_location_is_west_houston_market( $location ) ) {
+		return $html;
+	}
+
+	$html = dte_location_remove_place_cot_items( $html );
+	$html = dte_location_remove_id_card_items( $html );
+
+	$updated = preg_replace_callback(
+		'#<div id="(package-card-(in-home|facility)-\d+(?:-2)?)" class="wi-package-card-alt">.*?(?=<div id="package-card-(?:in-home|facility)-|\z)#is',
+		static function ( $m ) {
+			$card        = $m[0];
+			$is_facility = ( false !== strpos( $m[1], 'facility-' ) )
+				|| (bool) preg_match( '/\d+\s*-?\s*day camp/i', $card );
+
+			if ( ! preg_match( '#class="[^"]*package-name[^"]*"[^>]*>\s*([^<]+)#i', $card, $tm )
+				&& ! preg_match( '#<h[23][^>]*>\s*([^<]+?)\s*</h[23]>#i', $card, $tm )
+			) {
+				return $card;
+			}
+			$name  = trim( html_entity_decode( $tm[1], ENT_QUOTES, 'UTF-8' ) );
+			$lines = dte_location_west_houston_package_includes( $name, $is_facility );
+			if ( ! $lines ) {
+				return $card;
+			}
+			return dte_location_replace_package_includes_block( $card, $lines );
+		},
+		$html
+	);
+
+	if ( is_string( $updated ) ) {
+		$html = $updated;
+	}
+
+	// Shell leftover counts if cards were not matched.
+	$html = str_ireplace(
+		array(
+			'12 group classes',
+			'16 group classes',
+			'8 group classes',
+		),
+		array(
+			'1 year plus 1 monthly after of group classes',
+			'1 year plus 1 monthly after of group classes',
+			'3 months group classes',
+		),
+		$html
+	);
+
+	$html = dte_location_remove_place_cot_items( $html );
+	$html = dte_location_remove_id_card_items( $html );
+
+	if ( false === strpos( $html, 'id="dte-west-houston-packages"' ) ) {
+		$replaced = 0;
+		$html     = str_replace( '</head>', '<meta id="dte-west-houston-packages" name="dte-west-houston-packages" content="1" /></head>', $html, $replaced );
+		if ( ! $replaced ) {
+			$html = '<meta id="dte-west-houston-packages" name="dte-west-houston-packages" content="1" />' . $html;
+		}
+	}
+
+	return $html;
+}
+
+/**
+ * True when this row is Denise / Southwest Florida (Sarasota) market.
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return bool
+ */
+function dte_location_is_sarasota_market( $location ) {
+	$family = array( 'sarasota', 'southwest-florida', 'swfl', 'venice', 'sarasota-venice' );
+	$hits   = array();
+	if ( function_exists( 'dte_location_slug' ) ) {
+		$hits[] = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
+	}
+	if ( function_exists( 'dte_location_public_slug' ) ) {
+		$hits[] = dte_location_public_slug( $location );
+	}
+	foreach ( $hits as $hit ) {
+		$hit = strtolower( trim( (string) $hit, '/' ) );
+		if ( in_array( $hit, $family, true ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Cities Megan pinned for removal on Ticket 7469 (Pastel cities-we-serve).
+ *
+ * @return array<int, string>
+ */
+function dte_location_sarasota_hidden_cities() {
+	return array(
+		'Acline',
+		'Arcadia',
+		'Babcock Ranch',
+		'Boca Grande',
+		'Cape Coral',
+		'Charlotte County',
+		'Charlottte Park',
+		'Charlotte Park',
+		'Cleveland',
+		'Duette',
+		'Fort Ogden',
+		'Foxleigh',
+		'Lake Suzy',
+		'Manatee County',
+		'Memphis',
+		'North Fort Myers',
+		'Palmetto',
+		'Samoset',
+		'Solana',
+	);
+}
+
+/**
+ * Facility-training page fixes for Ticket 7469 (hours + duplicate package panes).
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_sarasota_facility_training_fixes( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	// Hours of operation in the Visit Us / location details box (Pastel #13120921).
+	if ( false === stripos( $html, 'dte-sarasota-facility-hours' ) && false !== strpos( $html, 'wi-location-landing' ) ) {
+		$hours = '<div class="mb-5 text-tertiary dte-sarasota-facility-hours" id="dte-sarasota-facility-hours">'
+			. '<strong>Hours of Operation</strong><br />'
+			. 'Monday to Friday: 9am to 5pm<br />'
+			. 'Saturday and Sunday: Closed'
+			. '</div>';
+		// Insert before the phone CTA in the Visit Us column (address block has nested divs).
+		$updated = preg_replace(
+			'#(Venice,\s*FL\s*34293\s*</div>\s*)(<div class="flex-grow-1[^"]*"[^>]*>)#i',
+			'$1' . $hours . '$2',
+			$html,
+			1
+		);
+		if ( ! is_string( $updated ) || $updated === $html ) {
+			$updated = preg_replace(
+				'#(<div class="details-header">\s*We offer in Home[^<]*</div>)#i',
+				'$1 ' . $hours,
+				$html,
+				1
+			);
+		}
+		if ( is_string( $updated ) && $updated !== '' ) {
+			$html = $updated;
+		}
+	}
+
+	// Directions button: use street address (Pastel #13120937 map/btn "something went wrong").
+	// One-shot via marker so multi-pass hooks cannot mangle attributes.
+	$addr = '1562 S Tamiami Trail, Unit 4, Venice, FL 34293';
+	$dir  = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $addr );
+	$href = esc_url( $dir );
+	$daddr = esc_attr( $addr );
+	if ( false === stripos( $html, 'data-dte-sarasota-directions="1"' ) ) {
+		$fixed_btn = '<a href="' . $href . '" data-google-directions-link="' . $daddr . '" data-dte-sarasota-directions="1" target="_blank" rel="nofollow" class="btn btn-primary directions-btn">';
+		// Prefer replacing a normal opening tag; fall back to cutting from <a …directions-btn to the next >.
+		$updated = preg_replace(
+			'#<a\b(?=[^>]*\bdirections-btn\b)[^>]*>#i',
+			$fixed_btn,
+			$html,
+			1
+		);
+		if ( ! is_string( $updated ) || $updated === $html ) {
+			$pos = stripos( $html, 'directions-btn' );
+			if ( false !== $pos ) {
+				$start = strrpos( substr( $html, 0, $pos ), '<a' );
+				$end   = ( false === $start ) ? false : strpos( $html, '>', $pos );
+				if ( false !== $start && false !== $end && ( $end - $start ) < 2500 ) {
+					$html = substr( $html, 0, $start ) . $fixed_btn . substr( $html, $end + 1 );
+				}
+			}
+		} else {
+			$html = $updated;
+		}
+	}
+	// Un-lazy the Visit Us facility map iframe so Nitro blank/error shells cannot stick.
+	if ( preg_match( '#<div class="map">\s*<iframe\b[^>]*>#i', $html, $im, PREG_OFFSET_CAPTURE ) ) {
+		$tag = $im[0][0];
+		$at  = (int) $im[0][1];
+		if ( preg_match( '#\bnitro-lazy-src=(["\'])(https://www\.google\.com/maps/embed\?[^"\']+)\1#i', $tag, $src ) ) {
+			// Do not treat nitro-lazy-src as a real src= attribute.
+			if ( ! preg_match( '#(?:^|\s)src=#i', $tag ) ) {
+				$tag = preg_replace( '#<iframe\b#i', '<iframe src="' . $src[2] . '" loading="lazy"', $tag, 1 );
+				$html = substr( $html, 0, $at ) . $tag . substr( $html, $at + strlen( $im[0][0] ) );
+			}
+		}
+	}
+
+	// Package toggles: hide inactive panes (Pastel #13120976 — In-Home + Facility both visible).
+	// Also prefer Facility tab active on this page.
+	if ( false === stripos( $html, 'id="dte-sarasota-facility-tabs"' ) ) {
+		$css = '<style id="dte-sarasota-facility-tabs">'
+			. '.package-type-tabs-panes > .tab-pane:not(.active):not(.show){display:none!important}'
+			. '.tab-content.package-type-tabs-panes > .tab-pane:not(.active){display:none!important}'
+			. '</style>';
+		if ( stripos( $html, '</head>' ) !== false ) {
+			$html = preg_replace( '#</head>#i', $css . '</head>', is_string( $html ) ? $html : '', 1 );
+		} else {
+			$html = $css . ( is_string( $html ) ? $html : '' );
+		}
+	}
+	// Flip default active tab from In-Home → In-Facility on facility-training.
+	$html = preg_replace(
+		'#class="nav-link active"(\s+id="package-toggle-\d+-home-tab")#i',
+		'class="nav-link"$1',
+		is_string( $html ) ? $html : ''
+	);
+	$html = preg_replace(
+		'#class="nav-link"(\s+id="package-toggle-\d+-facility-tab")#i',
+		'class="nav-link active"$1',
+		is_string( $html ) ? $html : ''
+	);
+	$html = preg_replace(
+		'#class="tab-pane active"(\s+id="package-toggle-\d+-home-pane")#i',
+		'class="tab-pane"$1',
+		is_string( $html ) ? $html : ''
+	);
+	$html = preg_replace(
+		'#class="tab-pane"(\s+id="package-toggle-\d+-facility-pane")#i',
+		'class="tab-pane active"$1',
+		is_string( $html ) ? $html : ''
+	);
+
+	return is_string( $html ) ? $html : '';
+}
+
+/**
+ * Remove city labels from Sarasota Cities We Serve markup and JSON-LD (Ticket 7469).
+ *
+ * @param string             $html   Page HTML.
+ * @param array<int, string> $cities Display names to drop.
+ * @return string
+ */
+function dte_location_sarasota_strip_cities( $html, $cities ) {
+	if ( ! is_string( $html ) || $html === '' || ! $cities ) {
+		return $html;
+	}
+
+	foreach ( $cities as $city ) {
+		$city = trim( (string) $city );
+		if ( $city === '' ) {
+			continue;
+		}
+		$slug = sanitize_title( $city );
+		$quot = preg_quote( $city, '#' );
+		$slug_q = preg_quote( $slug, '#' );
+
+		// Full cities-we-serve grid cell: <div class="col-..."><a class="city" href=".../slug">Name</a></div>
+		$updated = preg_replace(
+			'#<div\b[^>]*\bclass=(["\'])[^"\']*\bcol-[^"\']*\1[^>]*>\s*<a\b[^>]*\bclass=(["\'])[^"\']*\bcity\b[^"\']*\2[^>]*href=(["\'])[^"\']*cities-we-serve/(?:dog-training-)?' . $slug_q . '/?\3[^>]*>\s*' . $quot . '\s*</a>\s*</div>#i',
+			'',
+			$html
+		);
+		if ( is_string( $updated ) ) {
+			$html = $updated;
+		}
+		// Visible grid cell / link fallbacks.
+		$updated = preg_replace(
+			'#<div\b[^>]*\bclass=(["\'])[^"\']*\bcity\b[^"\']*\1[^>]*>\s*' . $quot . '\s*</div>#i',
+			'',
+			$html
+		);
+		if ( is_string( $updated ) ) {
+			$html = $updated;
+		}
+		$updated = preg_replace(
+			'#<a\b[^>]*href=(["\'])[^"\']*cities-we-serve/(?:dog-training-)?' . $slug_q . '/?\1[^>]*>\s*' . $quot . '\s*</a>#i',
+			'',
+			$html
+		);
+		if ( is_string( $updated ) ) {
+			$html = $updated;
+		}
+
+		// Leftover schema City object (with optional trailing comma cleanup).
+		$updated = preg_replace(
+			'#\{\s*"@type"\s*:\s*"City"\s*,\s*"name"\s*:\s*"' . $quot . '"\s*\}\s*,?#i',
+			'',
+			$html
+		);
+		if ( is_string( $updated ) ) {
+			$html = $updated;
+		}
+	}
+
+	// Tidy ", ," / trailing commas before ] in areaServed arrays.
+	$tidy = preg_replace( '#,\s*,#', ',', $html );
+	if ( is_string( $tidy ) ) {
+		$html = $tidy;
+	}
+	$tidy = preg_replace( '#,\s*\]#', ']', $html );
+	if ( is_string( $tidy ) ) {
+		$html = $tidy;
+	}
+
+	return $html;
+}
+
+/**
+ * Replace broken Nitro platinum/gold/silver star images with Font Awesome.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_repair_package_stars( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	if ( false === stripos( $html, 'platinum-star' ) && false === stripos( $html, 'gold-star' ) && false === stripos( $html, 'silver-star' ) ) {
+		return $html;
+	}
+	$updated = preg_replace(
+		'#<img\b[^>]*\bsrc=["\'][^"\']*(?:platinum|gold|silver)-star\.svg[^"\']*["\'][^>]*>#i',
+		'<i class="fa-solid fa-star dte-package-star" aria-hidden="true"></i>',
+		$html
+	);
+	return is_string( $updated ) ? $updated : $html;
+}
+
+/**
+ * Facility tab panes must not reuse In-Home "comfort of your own space" goals.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_fix_facility_package_goals( $html ) {
+	if ( ! is_string( $html ) || false === stripos( $html, 'comfort of your own space' ) ) {
+		return $html;
+	}
+	// Only touch facility / -2 duplicate cards (bounded card walks, not full-doc /s).
+	$updated = preg_replace_callback(
+		'#<div id="(package-card-(?:facility-\d+|in-home-\d+-2))" class="wi-package-card-alt">#i',
+		static function ( $m ) {
+			return $m[0];
+		},
+		$html
+	);
+	if ( ! is_string( $updated ) ) {
+		$updated = $html;
+	}
+	$parts = preg_split( '/(?=<div id="package-card-(?:in-home|facility)-\d+(?:-2)?" class="wi-package-card-alt">)/i', $updated );
+	if ( ! is_array( $parts ) || count( $parts ) < 2 ) {
+		return $html;
+	}
+	$out = array_shift( $parts );
+	foreach ( $parts as $part ) {
+		if ( preg_match( '#^<div id="package-card-(?:facility-\d+|in-home-\d+-2)"#i', $part ) ) {
+			$part = str_ireplace(
+				'Training in the comfort of your own space',
+				'Training in our professional facility',
+				$part
+			);
+		}
+		$out .= $part;
+	}
+	return $out;
+}
+
+/**
+ * Remove a team card / bio block that contains a trainer name (leave-a-review shells).
+ *
+ * @param string $html Page HTML.
+ * @param string $name Trainer display name.
+ * @return string
+ */
+function dte_location_strip_named_team_blocks( $html, $name ) {
+	$name = trim( (string) $name );
+	if ( $name === '' || ! is_string( $html ) || false === stripos( $html, $name ) || ! function_exists( 'dte_html_div_span' ) ) {
+		return $html;
+	}
+
+	$guard  = 0;
+	$offset = 0;
+	while ( $guard < 8 && false !== ( $at = stripos( $html, $name, $offset ) ) ) {
+		++$guard;
+		$lookback = 2500;
+		$from     = max( 0, $at - $lookback );
+		$window   = substr( $html, $from, $at - $from );
+		// Prefer column / slider card wrappers over tiny name divs.
+		$open = false;
+		foreach ( array( 'scroll-cols', 'wi-team-cards', 'col-lg-3', 'col-lg-4' ) as $hint ) {
+			$hint_at = strripos( $window, $hint );
+			if ( false === $hint_at ) {
+				continue;
+			}
+			$chunk = substr( $window, 0, $hint_at + strlen( $hint ) );
+			$open  = strrpos( $chunk, '<div' );
+			if ( false !== $open ) {
+				break;
+			}
+		}
+		if ( false === $open ) {
+			$open = strrpos( $window, '<div' );
+		}
+		if ( false === $open ) {
+			$offset = $at + strlen( $name );
+			continue;
+		}
+		$start = $from + $open;
+		$span  = dte_html_div_span( $html, $start );
+		// Only drop compact card/bio blocks — never a page-sized wrapper.
+		if ( ! $span || ( $span[1] - $start ) > 12000 || ( $span[1] - $start ) < 80 ) {
+			$offset = $at + strlen( $name );
+			continue;
+		}
+		$html   = substr( $html, 0, $start ) . substr( $html, $span[1] + 6 );
+		$offset = $start;
+	}
+
+	return $html;
+}
+
+/**
+ * Drop leave-a-review team slider shells that still show Phoenix/AZ trainers.
+ *
+ * Nitro-minified shells often have unbalanced divs, so prefer CSS hide plus
+ * bounded button/column cuts instead of full-document div balancing.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_strip_az_leave_review_team( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	if (
+		false === stripos( $html, 'Neal Mestas' )
+		&& false === stripos( $html, 'DTE Arizona' )
+		&& false === stripos( $html, 'locations/arizona/' )
+	) {
+		return $html;
+	}
+
+	if ( false === stripos( $html, 'id="dte-sarasota-leave-az"' ) ) {
+		$css = '<style id="dte-sarasota-leave-az">.wi-team-cards-slider-1,.wi-team-cards-slider-bio{display:none!important}</style>';
+		$with = preg_replace( '#</head>#i', $css . '</head>', $html, 1 );
+		$html = is_string( $with ) ? $with : ( $css . $html );
+	}
+
+	$heading = preg_replace( '#<h3\b[^>]*>\s*Need to talk to a member of our team\?\s*</h3>#i', '', $html );
+	if ( is_string( $heading ) ) {
+		$html = $heading;
+	}
+
+	// Bounded cuts: remove arizona trainer <button.item> cards (max 4KB window).
+	$guard  = 0;
+	$offset = 0;
+	while ( $guard < 8 && false !== ( $at = stripos( $html, 'locations/arizona/', $offset ) ) ) {
+		++$guard;
+		$from  = max( 0, $at - 800 );
+		$chunk = substr( $html, $from, 4000 );
+		$btn   = strripos( substr( $chunk, 0, $at - $from ), '<button' );
+		if ( false === $btn ) {
+			$offset = $at + 16;
+			continue;
+		}
+		$btn_abs = $from + $btn;
+		$close   = stripos( $html, '</button>', $btn_abs );
+		if ( false === $close || ( $close - $btn_abs ) > 5000 ) {
+			$offset = $at + 16;
+			continue;
+		}
+		$end = $close + 9;
+		// Prefer dropping the column wrapper when it is compact.
+		$col_window = substr( $html, max( 0, $btn_abs - 200 ), min( 200, $btn_abs ) );
+		$col_open   = strripos( $col_window, '<div class="col-' );
+		if ( false !== $col_open ) {
+			$col_abs = max( 0, $btn_abs - 200 ) + $col_open;
+			$col_end = stripos( $html, '</div>', $end );
+			if ( false !== $col_end && ( $col_end - $col_abs ) < 6000 ) {
+				$html   = substr( $html, 0, $col_abs ) . substr( $html, $col_end + 6 );
+				$offset = $col_abs;
+				continue;
+			}
+		}
+		$html   = substr( $html, 0, $btn_abs ) . substr( $html, $end );
+		$offset = $btn_abs;
+	}
+
+	return $html;
+}
+
+/**
+ * Denise Yenchochic / Sarasota ticket fixes (leave-a-review AZ team, PP, payment, a11y).
+ *
+ * @param string               $html     Page HTML.
+ * @param array<string, mixed> $location Location row.
+ * @param string               $rest     Path rest under the studio.
+ * @return string
+ */
+function dte_location_apply_sarasota_fixes( $html, $location, $rest = '' ) {
+	if ( ! is_string( $html ) || $html === '' || ! dte_location_is_sarasota_market( $location ) ) {
+		return $html;
+	}
+
+	$slug = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : 'sarasota';
+	if ( $slug === '' ) {
+		$slug = 'sarasota';
+	}
+	$phone = trim( (string) ( isset( $location['phone'] ) ? $location['phone'] : '' ) );
+	if ( $phone === '' ) {
+		$phone = '941-655-9278';
+	}
+
+	// #5 Facility address Unit 4 (header / home / chrome).
+	if ( false === stripos( $html, 'Unit 4, Venice' ) ) {
+		$html = str_replace(
+			'1562 S Tamiami Trail, Venice, FL 34293',
+			'1562 S Tamiami Trail, Unit 4, Venice, FL 34293',
+			$html
+		);
+	}
+
+	// #3 Personal Protection — not offered (nav helper only; avoid /s over full HTML).
+	if ( function_exists( 'dte_location_remove_nav_items_labeled' ) ) {
+		$html = dte_location_remove_nav_items_labeled( $html, 'Personal Protection' );
+	}
+
+	// #8 Payment Options footer/card with empty href.
+	$pay_fix = preg_replace(
+		'#(<a\b[^>]*\bhref=(["\']))\2([^>]*>\s*Payment Options\s*</a>)#i',
+		'$1/' . rawurlencode( $slug ) . '/contact$2$3',
+		$html
+	);
+	if ( is_string( $pay_fix ) ) {
+		$html = $pay_fix;
+	}
+
+	// FreshDesk 7469 — remove named trainers from Meet the Trainers (mirrored Oak cards).
+	if ( $rest === 'about/meet-trainers' && function_exists( 'dte_team_remove_named_cards' ) ) {
+		$html = dte_team_remove_named_cards(
+			$html,
+			array(
+				'Blaize Kellington',           // Pastel #13121147
+				'Danielle Kellington-Welsh',   // Pastel #13121145
+				'Sherri Stango',               // Pastel #13121146
+			)
+		);
+	}
+
+	// FreshDesk 7469 — drop retired cities from list markup + leftover JSON-LD.
+	if ( $rest === 'cities-we-serve' || strpos( (string) $rest, 'cities-we-serve/' ) === 0 ) {
+		$html = dte_location_sarasota_strip_cities( $html, dte_location_sarasota_hidden_cities() );
+	}
+
+	// FreshDesk 7469 — facility-training: hours + hide inactive package tab panes (duplicate cards).
+	if ( $rest === 'facility-training' ) {
+		$html = dte_location_sarasota_facility_training_fixes( $html );
+	}
+
+	// #1 Leave-a-review: strip Phoenix/AZ team leftover + point Book Online at assessment.
+	if ( $rest === 'about/reviews/leave-a-review' || ( function_exists( 'dte_path_is_leave_review' ) && dte_path_is_leave_review( '/' . $slug . '/' . $rest ) ) ) {
+		if ( function_exists( 'dte_team_remove_named_cards' ) ) {
+			$html = dte_team_remove_named_cards( $html, array( 'Neal Mestas', 'Karen', 'Azure', 'Alexa' ) );
+		}
+		if ( function_exists( 'dte_location_strip_az_leave_review_team' ) ) {
+			$html = dte_location_strip_az_leave_review_team( $html );
+		}
+		// Prefer full names only — short names like "Karen" match too broadly.
+		foreach ( array( 'Neal Mestas', 'Azure', 'Alexa' ) as $az_name ) {
+			$html = dte_location_strip_named_team_blocks( $html, $az_name );
+		}
+		// Karen: only when paired with nearby Arizona trainer context.
+		if ( false !== stripos( $html, 'Neal Mestas' ) || false !== stripos( $html, 'DTE Arizona' ) || false !== stripos( $html, 'Arizona DTE' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Karen' );
+		}
+		$az_label = preg_replace( '#Owner\s*&\s*Trainer\s*-\s*DTE Arizona#i', '', $html );
+		if ( is_string( $az_label ) ) {
+			$html = $az_label;
+		}
+		$contact = '/' . rawurlencode( $slug ) . '/contact';
+		// Live shell: Book Online is nested inside <a href="#" data-bs-target="#scheduler">.
+		// Use ~ delimiters — #scheduler would break a #-delimited pattern.
+		$book = preg_replace(
+			'~<a\b[^>]*\bhref=(["\'])#\1[^>]*\bdata-bs-target=(["\'])#scheduler\2[^>]*>~i',
+			'<a class="option" href="' . esc_attr( $contact ) . '">',
+			$html
+		);
+		if ( is_string( $book ) ) {
+			$html = $book;
+		}
+		$book_plain = preg_replace(
+			'#(<a\b[^>]*\bhref=(["\']))(?:#|[^"\']*phoenix[^"\']*)\2([^>]*>\s*Book Online\s*</a>)#i',
+			'$1' . $contact . '$2$3',
+			$html
+		);
+		if ( is_string( $book_plain ) ) {
+			$html = $book_plain;
+		}
+		$book_btn = preg_replace(
+			'#<button\b[^>]*>\s*Book Online\s*</button>#i',
+			'<a class="btn btn-primary" href="' . esc_attr( $contact ) . '">Book Online</a>',
+			$html
+		);
+		if ( is_string( $book_btn ) ) {
+			$html = $book_btn;
+		}
+	}
+
+	// #10 Accessibility copy: wrong phone + blank email.
+	if ( $rest === 'accessibility' ) {
+		$html = str_ireplace( '941-926-6751', $phone, $html );
+		$html = preg_replace(
+			'#email our team at(\s+)with the words#i',
+			'contact us through our <a href="/' . esc_attr( $slug ) . '/contact">Contact page</a>$1with the words',
+			$html
+		);
+		$html = is_string( $html ) ? $html : '';
+		$html = preg_replace( '#\bat\s+_{2,}\b#', 'via our Contact page', $html );
+		$html = is_string( $html ) ? $html : '';
+	}
+
+	// Package chrome used across Sarasota pages.
+	$html = dte_location_repair_package_stars( $html );
+	$html = dte_location_fix_facility_package_goals( $html );
+
+	return $html;
+}
+
+/**
  * Drop services this studio does not offer (facility, camps, academy).
  *
  * @param string               $html     Page HTML.
@@ -911,6 +1925,65 @@ function dte_location_strip_unoffered_services( $html, $location ) {
 		$html,
 		array( 'In-Facility Training', 'In Facility Training', 'Camps', 'Academy', 'Elite Training Camp', 'Bootcamp' )
 	);
+
+	return $html;
+}
+
+/**
+ * Remove always-visible duplicate package panes (Ticket 7955).
+ *
+ * Oak often leaves a `.no-toggle-package-type-tabs-panes` block with `-2` cards
+ * after the real In-Home / In-Facility tab panes, so Platinum/Gold/etc. show twice.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_strip_duplicate_package_panes( $html ) {
+	if ( ! is_string( $html ) || $html === '' || false === stripos( $html, 'no-toggle-package-type-tabs-panes' ) ) {
+		return $html;
+	}
+	if ( ! function_exists( 'dte_html_div_span' ) ) {
+		return $html;
+	}
+
+	// Keep no-toggle blocks when they are the only package source.
+	$has_primary = (bool) preg_match( '#id=(["\'])package-card-in-home-\d+\1#i', $html );
+	if ( ! $has_primary ) {
+		return $html;
+	}
+
+	$removed = 0;
+	$guard   = 0;
+	$pos     = 0;
+	while ( $guard < 12 ) {
+		++$guard;
+		if ( ! preg_match( '#<div\b[^>]*\bclass=(["\'])[^"\']*\bno-toggle-package-type-tabs-panes\b[^"\']*\1[^>]*>#i', $html, $match, PREG_OFFSET_CAPTURE, $pos ) ) {
+			break;
+		}
+		$start = (int) $match[0][1];
+		$span  = dte_html_div_span( $html, $start );
+		if ( ! is_array( $span ) ) {
+			$pos = $start + 4;
+			continue;
+		}
+		$end   = $span[1] + 6;
+		$block = substr( $html, $start, $end - $start );
+		if ( false === stripos( $block, 'wi-package-card' ) ) {
+			$pos = $end;
+			continue;
+		}
+		$html = substr( $html, 0, $start ) . substr( $html, $end );
+		++$removed;
+		$pos = $start;
+	}
+
+	if ( $removed > 0 && false === stripos( $html, 'id="dte-dup-pkgs-stripped"' ) ) {
+		$html = str_replace(
+			'</head>',
+			'<meta id="dte-dup-pkgs-stripped" name="dte-dup-pkgs-stripped" content="' . (int) $removed . '" /></head>',
+			$html
+		);
+	}
 
 	return $html;
 }
@@ -1052,6 +2125,610 @@ function dte_location_remove_nav_items_labeled( $html, $label ) {
 }
 
 /**
+ * True for Huntsville / Madison County (AL) studio.
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return bool
+ */
+function dte_location_is_huntsville_market( $location ) {
+	if ( ! is_array( $location ) ) {
+		return false;
+	}
+	$slug = function_exists( 'dte_location_public_slug' ) ? (string) dte_location_public_slug( $location ) : '';
+	$stored = function_exists( 'dte_location_slug' ) ? (string) dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' ) : '';
+	$family = array( 'huntsville', 'madison', 'madison-county', 'huntsville-al' );
+	return in_array( $slug, $family, true ) || in_array( $stored, $family, true );
+}
+
+/**
+ * JB Pitsinger — Huntsville group class names + times.
+ *
+ * @param string               $html     Page HTML.
+ * @param array<string, mixed> $location Location row.
+ * @param string               $rest     Path rest under the studio.
+ * @return string
+ */
+function dte_location_apply_huntsville_fixes( $html, $location, $rest = '' ) {
+	if ( ! is_string( $html ) || $html === '' || ! dte_location_is_huntsville_market( $location ) ) {
+		return $html;
+	}
+
+	// Rename class titles (group-classes cards + any chrome copies).
+	$html = str_ireplace( 'Huntsville Group Class', 'Beginner Group Class', $html );
+	$html = str_ireplace( 'Madison Group Class', 'Intermediate Group Class', $html );
+
+	// Correct times (also covers older mirror HTML that still has the wrong hour).
+	$time_map = array(
+		'Saturdays @ 9:00am'  => 'Saturdays @ 10:00am',
+		'Saturdays @ 9:00 am' => 'Saturdays @ 10:00am',
+		'Saturdays @ 9am'     => 'Saturdays @ 10:00am',
+		'Saturdays @ 9 am'    => 'Saturdays @ 10:00am',
+		'Saturdays @ 11:00am' => 'Saturdays @ 12:00pm',
+		'Saturdays @ 11:00 am'=> 'Saturdays @ 12:00pm',
+		'Saturdays @ 11am'    => 'Saturdays @ 12:00pm',
+		'Saturdays @ 11 am'   => 'Saturdays @ 12:00pm',
+		'Saturdays @ 1:00pm'  => 'Saturdays @ 1:30pm',
+		'Saturdays @ 1:00 pm' => 'Saturdays @ 1:30pm',
+		'Saturdays @ 1pm'     => 'Saturdays @ 1:30pm',
+		'Saturdays @ 1 pm'    => 'Saturdays @ 1:30pm',
+	);
+	foreach ( $time_map as $from => $to ) {
+		$html = str_ireplace( $from, $to, $html );
+	}
+
+	return $html;
+}
+
+/**
+ * True for Austin (TX) studio — not Hill Country.
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return bool
+ */
+function dte_location_is_austin_market( $location ) {
+	if ( ! is_array( $location ) ) {
+		return false;
+	}
+	// Shared hub /austin?location=… — Austin (Jenny) only; never Hill Country.
+	$family  = array( 'austin', 'austintx' );
+	$exclude = array( 'hillcountry', 'hill-country' );
+	$hits    = array();
+	if ( function_exists( 'dte_location_slug' ) ) {
+		$hits[] = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
+	}
+	if ( function_exists( 'dte_location_public_slug' ) ) {
+		$hits[] = dte_location_public_slug( $location );
+	}
+	$path = isset( $location['path'] ) ? strtolower( trim( (string) $location['path'], '/' ) ) : '';
+	if ( $path !== '' ) {
+		$hits[] = $path;
+	}
+	if ( isset( $_GET['location'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$hits[] = sanitize_title( wp_unslash( (string) $_GET['location'] ) );
+	}
+	if ( ! empty( $location['name'] ) && false !== stripos( (string) $location['name'], 'hill country' ) ) {
+		return false;
+	}
+	foreach ( $hits as $hit ) {
+		$hit = strtolower( trim( (string) $hit, '/' ) );
+		if ( in_array( $hit, $exclude, true ) ) {
+			return false;
+		}
+	}
+	foreach ( $hits as $hit ) {
+		$hit = strtolower( trim( (string) $hit, '/' ) );
+		if ( in_array( $hit, $family, true ) ) {
+			return true;
+		}
+	}
+	if ( ! empty( $location['name'] ) && preg_match( '/\bAustin\b/i', (string) $location['name'] )
+		&& false === stripos( (string) $location['name'], 'hill country' ) ) {
+		return true;
+	}
+	return false;
+}
+
+/**
+ * Jenny / Austin — Setmore group-class signup (clients).
+ *
+ * @return string
+ */
+function dte_location_austin_group_signup_url() {
+	return 'https://dogtrainingeliteld9y.setmore.com/dogtrainingelite';
+}
+
+/**
+ * Inject Austin group-class Sign Up CTA on the group-classes page.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_austin_inject_group_signup( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	if ( false !== stripos( $html, 'dogtrainingeliteld9y.setmore.com' )
+		|| false !== stripos( $html, 'dte-austin-group-signup' ) ) {
+		return $html;
+	}
+
+	$url = dte_location_austin_group_signup_url();
+	$cta = '<div class="text-center my-6 dte-austin-group-signup">'
+		. '<a class="sign-up btn btn-primary" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">Sign Up for Group Classes</a>'
+		. '</div>';
+
+	// Prefer: after the clients-only intro paragraph in #group-classes.
+	$anchor = stripos( $html, 'id="group-classes"' );
+	if ( false === $anchor ) {
+		$anchor = stripos( $html, "id='group-classes'" );
+	}
+	if ( false !== $anchor ) {
+		$window = substr( $html, $anchor, 4500 );
+		$needle = 'distractions screaming for their attention';
+		$rel    = stripos( $window, $needle );
+		if ( false !== $rel ) {
+			$p_rel = stripos( $window, '</p>', $rel );
+			if ( false !== $p_rel ) {
+				$at   = $anchor + $p_rel + 4;
+				$html = substr( $html, 0, $at ) . $cta . substr( $html, $at );
+				return $html;
+			}
+		}
+	}
+
+	// Fallback: above the zipcode finder heading on this page.
+	$zip = 'Please Enter Your Zipcode to Find Group Classes Near You!';
+	$zpos = stripos( $html, $zip );
+	if ( false !== $zpos ) {
+		$html = substr( $html, 0, $zpos ) . $cta . substr( $html, $zpos );
+	}
+
+	return $html;
+}
+
+/**
+ * Jenny / Austin — home serving-area copy + group-class signup.
+ *
+ * @param string               $html     Page HTML.
+ * @param array<string, mixed> $location Location row.
+ * @param string               $rest     Path rest under the studio.
+ * @return string
+ */
+function dte_location_apply_austin_fixes( $html, $location, $rest = '' ) {
+	if ( ! is_string( $html ) || $html === '' || ! dte_location_is_austin_market( $location ) ) {
+		return $html;
+	}
+
+	// Home / chrome: Austin does not serve Hill Country (separate franchise).
+	$html = str_ireplace(
+		'Serving the Greater Austin / Hill Country Metro Area',
+		'Serving Greater Austin',
+		$html
+	);
+	$html = str_ireplace(
+		'Serving the greater Austin / Hill Country Metro Area',
+		'Serving Greater Austin',
+		$html
+	);
+	$html = str_ireplace(
+		'Greater Austin / Hill Country Metro Area',
+		'Greater Austin',
+		$html
+	);
+	$html = str_ireplace(
+		'greater Austin / Hill Country',
+		'Greater Austin',
+		$html
+	);
+
+	$rest = trim( (string) $rest, '/' );
+	if ( $rest === 'training/group-classes' || $rest === 'classes' ) {
+		$html = dte_location_austin_inject_group_signup( $html );
+	}
+
+	return $html;
+}
+
+/**
+ * True for Salt Lake City (Oakley) — not Northern Utah / Utah County.
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return bool
+ */
+function dte_location_is_salt_lake_market( $location ) {
+	if ( ! is_array( $location ) ) {
+		return false;
+	}
+	$family = array( 'salt-lake-city', 'slc' );
+	$hits   = array();
+	if ( function_exists( 'dte_location_slug' ) ) {
+		$hits[] = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
+	}
+	if ( function_exists( 'dte_location_public_slug' ) ) {
+		$hits[] = dte_location_public_slug( $location );
+	}
+	foreach ( $hits as $hit ) {
+		if ( in_array( strtolower( trim( (string) $hit, '/' ) ), $family, true ) ) {
+			return true;
+		}
+	}
+	if ( ! empty( $location['name'] ) && false !== stripos( (string) $location['name'], 'salt lake' ) ) {
+		return true;
+	}
+	return false;
+}
+
+/**
+ * SLC public / tracking phone → franchisee line shown on Setmore.
+ *
+ * @return string
+ */
+function dte_location_salt_lake_display_phone() {
+	return '801-266-4802';
+}
+
+/**
+ * SLC facility / about photo (replaces Dallas stock next to map).
+ *
+ * @return string Absolute media URL when possible.
+ */
+function dte_location_salt_lake_facility_photo_url() {
+	$path = '/oak/files/images/team/locations/salt-lake-city/DTE-SLC-About.jpg';
+	if ( function_exists( 'dte_media_base' ) ) {
+		$base = rtrim( (string) dte_media_base(), '/' );
+		if ( $base !== '' ) {
+			return $base . $path;
+		}
+	}
+	return 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media' . $path;
+}
+
+/**
+ * Oakley / SLC package includes (source of truth from ticket).
+ *
+ * @param string $name        Package card title.
+ * @param bool   $is_facility Facility tab.
+ * @return array<int, string>|null
+ */
+function dte_location_salt_lake_package_includes( $name, $is_facility ) {
+	$name = trim( preg_replace( '/\s+/', ' ', $name ) );
+	$key  = strtolower( $name );
+	$map  = array(
+		// Obedience in-home.
+		'silver|0'                     => array( '4 in-home lessons' ),
+		'gold|0'                       => array( '5 in-home lessons', '12 group classes' ),
+		'platinum|0'                   => array( '8 in-home lessons', 'Unlimited group classes', 'Lifetime support' ),
+		// Obedience facility.
+		'gold|1'                       => array( '5 day day-camp', '2 in-home lessons', '16 group classes' ),
+		'platinum|1'                   => array( '10 day day-camp', '3 in-home lessons', 'Unlimited group classes', 'Lifetime support' ),
+		'platinum elite|1'             => array( '10 day day-camp', '3 in-home lessons', 'Unlimited group classes', 'Lifetime support' ),
+		// Puppy.
+		'gold puppy|0'                 => array( '6 in-home lessons', 'Unlimited puppy group classes up to 6 months of age' ),
+		'puppy plus|0'                 => array( '6 in-home lessons', 'Unlimited puppy group classes up to 6 months of age' ),
+		'platinum puppy|1'             => array( '10 day day-camp', '4 in-home lessons', 'Unlimited puppy group classes up to 6 months of age' ),
+		'elite puppy day camp|1'       => array( '10 day day-camp', '4 in-home lessons', 'Unlimited puppy group classes up to 6 months of age' ),
+		'elite puppy|1'                => array( '10 day day-camp', '4 in-home lessons', 'Unlimited puppy group classes up to 6 months of age' ),
+		// Therapy / ESA.
+		'therapy dog|0'                => array( '8 in-home lessons', 'Unlimited group classes', 'Lifetime support', 'Therapy dog testing', 'Bandana & ID cards' ),
+		'therapy dog|1'                => array( '8 in-home lessons', 'Unlimited group classes', 'Lifetime support', 'Therapy dog testing', 'Bandana & ID cards' ),
+		'emotional support animal|0'   => array( '8 in-home lessons', 'Unlimited group classes', 'Lifetime support', 'Emotional support letter & certificate' ),
+		'emotional support animal|1'   => array( '8 in-home lessons', 'Unlimited group classes', 'Lifetime support', 'Emotional support letter & certificate' ),
+		// Service.
+		'psychiatric service dog|0'    => array( '4 public access lessons', '8 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'psychiatric service dog|1'    => array( '4 public access lessons', '8 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'personalized autism canine|0' => array( '4 public access lessons', '10 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'personalized autism canine|1' => array( '4 public access lessons', '10 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'mobility support|0'           => array( '4 public access lessons', '12 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'mobility support|1'           => array( '4 public access lessons', '12 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'mobility support service dog|0' => array( '4 public access lessons', '12 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'mobility support service dog|1' => array( '4 public access lessons', '12 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'medical alert dog|0'          => array( '4 public access lessons', '18 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'medical alert dog|1'          => array( '4 public access lessons', '18 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'medical response|0'           => array( '4 public access lessons', '12 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		'medical response|1'           => array( '4 public access lessons', '12 task lessons', 'Unlimited group classes', 'Lifetime support', 'ID cards', 'Service vest', 'Certificate of completion' ),
+		// Personal protection.
+		'personal protection - level 1|0' => array( '12 in-home lessons', '15 group classes', 'Bark & hold, initial bite work' ),
+		'personal protection - level 1|1' => array( '12 in-home lessons', '15 group classes', 'Bark & hold, initial bite work' ),
+		'personal protection - level 2|0' => array( '12 in-home lessons', '15 group classes', 'Bite work & targeting' ),
+		'personal protection - level 2|1' => array( '12 in-home lessons', '15 group classes', 'Bite work & targeting' ),
+		'personal protection - level 3|0' => array( '12 in-home lessons', 'Unlimited group classes', 'Passive protection & off leash bite work' ),
+		'personal protection - level 3|1' => array( '12 in-home lessons', 'Unlimited group classes', 'Passive protection & off leash bite work' ),
+		'personal protection - level 4|0' => array( '12 in-home lessons', 'Unlimited group classes', 'Home invasion & car break in simulations' ),
+		'personal protection - level 4|1' => array( '12 in-home lessons', 'Unlimited group classes', 'Home invasion & car break in simulations' ),
+		'level 1|0'                    => array( '12 in-home lessons', '15 group classes', 'Bark & hold, initial bite work' ),
+		'level 1|1'                    => array( '12 in-home lessons', '15 group classes', 'Bark & hold, initial bite work' ),
+		'level 2|0'                    => array( '12 in-home lessons', '15 group classes', 'Bite work & targeting' ),
+		'level 2|1'                    => array( '12 in-home lessons', '15 group classes', 'Bite work & targeting' ),
+		'level 3|0'                    => array( '12 in-home lessons', 'Unlimited group classes', 'Passive protection & off leash bite work' ),
+		'level 3|1'                    => array( '12 in-home lessons', 'Unlimited group classes', 'Passive protection & off leash bite work' ),
+		'level 4|0'                    => array( '12 in-home lessons', 'Unlimited group classes', 'Home invasion & car break in simulations' ),
+		'level 4|1'                    => array( '12 in-home lessons', 'Unlimited group classes', 'Home invasion & car break in simulations' ),
+	);
+
+	$flag = $is_facility ? '1' : '0';
+	foreach ( $map as $pattern => $lines ) {
+		list( $label, $mode ) = explode( '|', $pattern );
+		if ( $mode !== $flag ) {
+			continue;
+		}
+		if ( $key === $label || 0 === strpos( $key, $label ) ) {
+			return $lines;
+		}
+	}
+	return null;
+}
+
+/**
+ * Apply Oakley package includes across SLC package cards.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_apply_salt_lake_packages( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	$updated = preg_replace_callback(
+		'#<div id="(package-card-(in-home|facility)-\d+(?:-2)?)" class="wi-package-card-alt">.*?(?=<div id="package-card-(?:in-home|facility)-|\z)#is',
+		static function ( $m ) {
+			$card        = $m[0];
+			$is_facility = ( false !== strpos( $m[1], 'facility-' ) )
+				|| (bool) preg_match( '/\d+\s*-?\s*day camp/i', $card );
+
+			if ( ! preg_match( '#class="[^"]*package-name[^"]*"[^>]*>\s*([^<]+)#i', $card, $tm )
+				&& ! preg_match( '#<h[23][^>]*class="[^"]*package-name[^"]*"[^>]*>\s*([^<]+)#i', $card, $tm )
+				&& ! preg_match( '#<h[23][^>]*>\s*([^<]+?)\s*</h[23]>#i', $card, $tm )
+			) {
+				return $card;
+			}
+			$name = trim( html_entity_decode( $tm[1], ENT_QUOTES, 'UTF-8' ) );
+			$lname = strtolower( $name );
+
+			// Drop extra in-home puppy product SLC does not offer.
+			if ( ! $is_facility && ( $lname === 'elite puppy prep' || false !== stripos( $name, 'Elite Puppy Prep' ) ) ) {
+				return '';
+			}
+
+			// Rename facility Platinum to franchisee label.
+			if ( $is_facility && $lname === 'platinum' ) {
+				$card = preg_replace(
+					'#(package-name[^>]*>\s*)Platinum(\s*<)#i',
+					'$1Platinum Elite Training Camp$2',
+					$card,
+					1
+				);
+				$name = 'Platinum Elite Training Camp';
+			}
+			if ( ! $is_facility && ( $lname === 'puppy plus' || $lname === 'gold puppy' ) ) {
+				$card = preg_replace(
+					'#(package-name[^>]*>\s*)(?:Puppy Plus|Gold Puppy)(\s*<)#i',
+					'$1Gold Puppy$2',
+					$card,
+					1
+				);
+				$name = 'Gold Puppy';
+			}
+			if ( $is_facility && ( false !== stripos( $name, 'Elite Puppy' ) || $lname === 'puppy plus' || $lname === 'platinum puppy' ) ) {
+				$card = preg_replace(
+					'#(package-name[^>]*>\s*)[^<]+(\s*<)#i',
+					'$1Platinum Puppy$2',
+					$card,
+					1
+				);
+				$name = 'Platinum Puppy';
+			}
+
+			// Scrub leftover Elite Puppy Prep marketing copy inside kept cards.
+			$card = str_ireplace(
+				'With our Elite Puppy Prep program, your puppy will be ready to learn advanced obedience training and other specialty trainings you want for your pup.',
+				'This program gets your puppy ready for advanced obedience and the specialty training you want for your pup.',
+				$card
+			);
+
+			$lines = dte_location_salt_lake_package_includes( $name, $is_facility );
+			if ( ! $lines ) {
+				return $card;
+			}
+			return dte_location_replace_package_includes_block( $card, $lines );
+		},
+		$html
+	);
+
+	$html = is_string( $updated ) ? $updated : $html;
+
+	// Bounded post-pass: facility Platinum title (in case card walk missed nested markup).
+	$html = preg_replace(
+		'#(id="package-card-facility-\d+(?:-2)?"[^>]*>.{0,900}?package-name[^>]*>\s*)Platinum(\s*</)#is',
+		'$1Platinum Elite Training Camp$2',
+		$html
+	);
+	if ( ! is_string( $html ) ) {
+		return '';
+	}
+
+	// SLC shell often only has Facility Gold for obedience — inject Elite Training Camp.
+	$html = dte_location_salt_lake_ensure_facility_platinum( $html );
+
+	return is_string( $html ) ? $html : '';
+}
+
+/**
+ * Ensure Facility Platinum Elite Training Camp card exists (clone Facility Gold if needed).
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_salt_lake_ensure_facility_platinum( $html ) {
+	if ( ! is_string( $html ) || $html === '' || false !== stripos( $html, 'Platinum Elite Training Camp' ) ) {
+		return $html;
+	}
+
+	$updated = preg_replace_callback(
+		'#(<div id="package-card-facility-\d+" class="wi-package-card-alt">.*?)(?=<div id="package-card-)#is',
+		static function ( $m ) {
+			$card = $m[1];
+			if ( ! preg_match( '#package-name[^>]*>\s*Gold\s*<#i', $card ) ) {
+				return $m[0];
+			}
+			$clone = $card;
+			$clone = preg_replace( '#package-card-facility-\d+#i', 'package-card-facility-elite-platinum', $clone, 1 );
+			$clone = preg_replace( '#(package-name[^>]*>\s*)Gold(\s*<)#i', '$1Platinum Elite Training Camp$2', $clone, 1 );
+			$clone = preg_replace(
+				'#(<p class="package-description">).*?(</p>)#is',
+				'$1Platinum Elite Training Camp is our in-facility advanced obedience / behavioral program with day-camp training, follow-up in-home lessons, unlimited group classes, and lifetime support.$2',
+				$clone,
+				1
+			);
+			$lines = dte_location_salt_lake_package_includes( 'Platinum Elite Training Camp', true );
+			if ( $lines && function_exists( 'dte_location_replace_package_includes_block' ) ) {
+				$clone = dte_location_replace_package_includes_block( $clone, $lines );
+			}
+			return $card . $clone;
+		},
+		$html,
+		1
+	);
+
+	return is_string( $updated ) ? $updated : $html;
+}
+
+/**
+ * One generic Setmore signup for SLC group classes (not per-class product links).
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_salt_lake_unify_group_signup( $html ) {
+	$hub = 'https://dogtrainingelite9007.setmore.com/';
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	// Point every Setmore class product URL at the hub booking page.
+	$html = preg_replace(
+		'#https?://dogtrainingelite9007\.setmore\.com/[^"\'\s<>]*#i',
+		$hub,
+		$html
+	);
+	if ( ! is_string( $html ) ) {
+		return $html;
+	}
+
+	// Keep a single Sign Up control: hide extras after the first in the cards block.
+	if ( false === stripos( $html, 'dte-slc-one-signup' ) ) {
+		$css = '<style id="dte-slc-one-signup">.wi-group-classes-cards-1 a.sign-up{display:none!important}.wi-group-classes-cards-1 .well.item:first-child a.sign-up,.wi-group-classes-cards-1 .item:first-of-type a.sign-up{display:inline-block!important;width:auto!important}</style>';
+		$cta = '<div class="text-center my-6 dte-slc-group-signup"><a class="sign-up btn btn-primary" href="' . esc_url( $hub ) . '" target="_blank" rel="noopener noreferrer">Sign Up for Group Classes</a></div>';
+		$html = str_replace( '</head>', $css . '</head>', $html );
+		$anchor = stripos( $html, 'id="group-classes"' );
+		if ( false !== $anchor ) {
+			$window = substr( $html, $anchor, 4500 );
+			$rel    = stripos( $window, 'distractions screaming for their attention' );
+			if ( false !== $rel ) {
+				$p_rel = stripos( $window, '</p>', $rel );
+				if ( false !== $p_rel ) {
+					$at   = $anchor + $p_rel + 4;
+					$html = substr( $html, 0, $at ) . $cta . substr( $html, $at );
+				}
+			}
+		}
+	}
+
+	return $html;
+}
+
+/**
+ * Oakley / Salt Lake City — phone, facility photo, packages, stars, signup, layout.
+ *
+ * @param string               $html     Page HTML.
+ * @param array<string, mixed> $location Location row.
+ * @param string               $rest     Path rest under the studio.
+ * @return string
+ */
+function dte_location_apply_salt_lake_fixes( $html, $location, $rest = '' ) {
+	if ( ! is_string( $html ) || $html === '' || ! dte_location_is_salt_lake_market( $location ) ) {
+		return $html;
+	}
+
+	// Printed number from location matrix / local Locations admin (not CallRail swap 385-236-0505).
+	$phone  = '385-743-9185';
+	$digits = '3857439185';
+	foreach ( array( '385-236-0505', '(385) 236-0505', '385.236.0505', '3852360505' ) as $from ) {
+		$html = str_ireplace( $from, $phone, $html );
+	}
+	$html = str_ireplace( 'tel:3852360505', 'tel:' . $digits, $html );
+
+	// Replace Dallas facility stock (jpg + /webp/ variants) with SLC photo.
+	$slc_photo = dte_location_salt_lake_facility_photo_url();
+	$html      = preg_replace(
+		'#https?://[^"\'\s>]+/facilities/dallas/(?:webp/)?dallas-facility-(?:24|35)\.(?:jpg|jpeg|png|webp)#i',
+		$slc_photo,
+		$html
+	);
+	if ( ! is_string( $html ) ) {
+		return '';
+	}
+	foreach ( array( 'dallas-facility-35', 'dallas-facility-24' ) as $dallas ) {
+		$html = str_ireplace(
+			array(
+				'/oak/files/images/facilities/dallas/' . $dallas . '.jpg',
+				'/oak/files/images/facilities/dallas/' . $dallas . '.webp',
+				'/oak/files/images/facilities/dallas/webp/' . $dallas . '.webp',
+				'/oak/files/images/facilities/dallas/webp/' . $dallas . '.jpg',
+			),
+			$slc_photo,
+			$html
+		);
+	}
+
+	$html = dte_location_repair_package_stars( $html );
+	$html = preg_replace(
+		'#<img\b[^>]*(?:alt=["\'](?:Platinum|Gold|Silver)["\']|platinum-star|gold-star|silver-star)[^>]*>#i',
+		'<i class="fa-solid fa-star dte-package-star" aria-hidden="true"></i>',
+		$html
+	);
+	if ( ! is_string( $html ) ) {
+		return '';
+	}
+	$html = preg_replace(
+		'#<img\b[^>]*alt=["\'][^"\']*blue star logo[^"\']*["\'][^>]*>#i',
+		'<i class="fa-solid fa-star dte-package-star dte-popular-star" aria-hidden="true"></i>',
+		$html
+	);
+	if ( ! is_string( $html ) ) {
+		return '';
+	}
+
+	$html = dte_location_apply_salt_lake_packages( $html );
+	if ( function_exists( 'dte_location_fix_facility_package_goals' ) ) {
+		$html = dte_location_fix_facility_package_goals( $html );
+	}
+
+	// Unify Setmore anywhere product deep-links appear (group-classes + facility embeds).
+	$rest = trim( (string) $rest, '/' );
+	if ( $rest === 'training/group-classes' || $rest === 'classes' || false !== stripos( $html, 'dogtrainingelite9007.setmore.com' ) ) {
+		$html = dte_location_salt_lake_unify_group_signup( $html );
+	}
+
+	// Layout: training/content cards must not stack images over labels.
+	if ( false === stripos( $html, 'dte-slc-layout-fix' ) ) {
+		$css = '<style id="dte-slc-layout-fix">'
+			. '.wi-subnav-card-slider-1 .scroll-cols,.wi-content-cards .row{display:flex;flex-wrap:wrap;gap:1rem}'
+			. '.wi-subnav-card-slider-1 .scroll-cols .page,.wi-content-cards .wi-subnav-card{position:relative;overflow:hidden;flex:1 1 16rem;max-width:100%}'
+			. '.wi-subnav-card-slider-1 .scroll-cols .page img,.wi-subnav-card-slider-1 .scroll-cols .page picture,'
+			. '.wi-content-cards .wi-subnav-card img,.wi-content-cards .wi-subnav-card picture,'
+			. '.wi-content-cards .wi-subnav-card .img,.wi-content-cards .wi-subnav-card .image{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;max-width:100%;width:100%;height:auto;display:block;object-fit:cover}'
+			. '.wi-subnav-card-slider-1 .scroll-cols .page .details,.wi-content-cards .wi-subnav-card .details{position:relative;z-index:2;background:var(--light,#fff)}'
+			. '.dte-package-star{color:#c9a227;font-size:2rem;display:inline-block;margin:.25rem 0}'
+			. '.dte-popular-star{color:#fff;font-size:1rem;margin-right:.35rem}'
+			. '</style>';
+		$html = str_replace( '</head>', $css . '</head>', $html );
+	}
+
+	return $html;
+}
+
+/**
  * Drop Gilbert/AZ class times from other markets' group-classes pages.
  *
  * @param string               $html     Page HTML.
@@ -1114,17 +2791,93 @@ function dte_location_remove_blocks_containing( $html, $marker, $tag ) {
 /**
  * Hide national Instagram posts that belong to another city.
  *
+ * Pastel #52 safety net: strip by asset path and caption alt, not only headings
+ * (IG tiles put Watermelon / Laydon text in img alt=).
+ *
  * @param string               $html     Page HTML.
  * @param array<string, mixed> $location Location row.
  * @return string
  */
 function dte_location_strip_foreign_instagram( $html, $location ) {
-	$slug = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : '';
-	if ( $slug === 'richmond' || $slug === 'richmond-va' ) {
+	if ( ! is_string( $html ) || $html === '' ) {
 		return $html;
 	}
 
-	return dte_location_remove_class_cards_labeled( $html, array( 'Watermelon Festival', 'Carytown Watermelon' ) );
+	$slug = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : '';
+	$slug = sanitize_title( (string) $slug );
+
+	// Known leaked franchise asset folders → skip when this IS that studio.
+	$foreign_folders = array(
+		'richmond-va' => array( 'richmond', 'richmond-va' ),
+		'central-ma'  => array( 'central-ma' ),
+	);
+	$deny_folders = array();
+	foreach ( $foreign_folders as $folder => $owners ) {
+		if ( ! in_array( $slug, $owners, true ) ) {
+			$deny_folders[] = $folder;
+		}
+	}
+
+	if ( $deny_folders && function_exists( 'dte_html_div_span' ) && false !== stripos( $html, '__instagram_assets__/' ) ) {
+		foreach ( $deny_folders as $folder ) {
+			$needle = '__instagram_assets__/' . $folder . '/';
+			$guard  = 0;
+			while ( $guard < 20 && false !== ( $at = stripos( $html, $needle ) ) ) {
+				++$guard;
+				$from    = max( 0, $at - 1200 );
+				$window  = substr( $html, $from, $at - $from );
+				$col_rel = strripos( $window, '<div class="col-' );
+				if ( false === $col_rel ) {
+					break;
+				}
+				$col_at = $from + $col_rel;
+				$span   = dte_html_div_span( $html, $col_at );
+				if ( ! is_array( $span ) || ( $span[1] - $col_at ) > 20000 ) {
+					break;
+				}
+				$html = substr( $html, 0, $span[0] ) . substr( $html, $span[1] + 6 );
+			}
+		}
+	}
+
+	// Caption / alt denylist (heading strip alone misses IG tiles).
+	$bad_alts = array( 'Watermelon Festival', 'Carytown Watermelon', 'Laydon', 'Layden' );
+	if ( $slug === 'richmond' || $slug === 'richmond-va' ) {
+		$bad_alts = array( 'Laydon', 'Layden' );
+	}
+	if ( $slug === 'central-ma' ) {
+		$bad_alts = array( 'Watermelon Festival', 'Carytown Watermelon' );
+	}
+
+	$html = dte_location_remove_class_cards_labeled( $html, $bad_alts );
+
+	// Also drop col tiles whose img alt contains the phrase.
+	if ( function_exists( 'dte_html_div_span' ) ) {
+		foreach ( $bad_alts as $phrase ) {
+			$guard = 0;
+			while ( $guard < 12 && preg_match( '#alt=(["\'])[^"\']*' . preg_quote( $phrase, '#' ) . '[^"\']*\1#i', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+				++$guard;
+				$at      = (int) $m[0][1];
+				$from    = max( 0, $at - 1200 );
+				$window  = substr( $html, $from, $at - $from );
+				$col_rel = strripos( $window, '<div class="col-' );
+				if ( false === $col_rel ) {
+					// Prevent infinite loop on non-col matches.
+					$html = substr( $html, 0, $at ) . substr( $html, $at + strlen( $m[0][0] ) );
+					continue;
+				}
+				$col_at = $from + $col_rel;
+				$span   = dte_html_div_span( $html, $col_at );
+				if ( ! is_array( $span ) || ( $span[1] - $col_at ) > 20000 ) {
+					$html = substr( $html, 0, $at ) . substr( $html, $at + strlen( $m[0][0] ) );
+					continue;
+				}
+				$html = substr( $html, 0, $span[0] ) . substr( $html, $span[1] + 6 );
+			}
+		}
+	}
+
+	return is_string( $html ) ? $html : '';
 }
 
 /**
@@ -1508,12 +3261,26 @@ function dte_location_cities_links_inner( $location ) {
  * @return string
  */
 function dte_location_fill_service_cities( $html, $location ) {
-	if ( function_exists( 'dte_locations_replace_div_inner' ) ) {
-		$html = dte_locations_replace_div_inner(
-			$html,
-			'<div class="wi-surrounding-list row">',
-			dte_location_cities_links_inner( $location )
-		);
+	if ( ! is_string( $html ) || false === strpos( $html, 'wi-surrounding-list' ) ) {
+		return $html;
+	}
+	if ( ! function_exists( 'dte_locations_replace_div_inner' ) || ! function_exists( 'dte_html_div_span' ) ) {
+		return $html;
+	}
+
+	$inner = dte_location_cities_links_inner( $location );
+	$open  = '<div class="wi-surrounding-list row">';
+	if ( false !== strpos( $html, $open ) ) {
+		$html = dte_locations_replace_div_inner( $html, $open, $inner );
+	} else {
+		// Class order may differ; find the surrounding-list div opener.
+		if ( preg_match( '/<div\b[^>]*\bwi-surrounding-list\b[^>]*>/', $html, $match, PREG_OFFSET_CAPTURE ) ) {
+			$at   = (int) $match[0][1];
+			$span = dte_html_div_span( $html, $at );
+			if ( $span ) {
+				$html = substr( $html, 0, $span[0] ) . $inner . substr( $html, $span[1] );
+			}
+		}
 	}
 
 	$city = trim( (string) $location['city'] );
@@ -1637,6 +3404,62 @@ function dte_location_retitle_generated( $html, $title ) {
 }
 
 /**
+ * Update <title> and og:title only — leave the on-page hero H1 alone.
+ *
+ * @param string $html  Page HTML.
+ * @param string $title Title text.
+ * @return string
+ */
+function dte_location_retitle_document( $html, $title ) {
+	$title = trim( $title );
+	if ( $title === '' || ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	$safe = esc_html( $title );
+	$attr = esc_attr( $title );
+	$html = preg_replace( '#<title>[^<]*</title>#i', '<title>' . $safe . '</title>', $html, 1 );
+	$html = preg_replace( '#(<meta property="og:title" content=")[^"]*#i', '$1' . $attr, $html, 1 );
+
+	return is_string( $html ) ? $html : '';
+}
+
+/**
+ * #5 Force Howard County city <title>/og:title from the request path.
+ * Path-based so it cannot miss when the location row slug/alias differs.
+ *
+ * @param string $html Page HTML.
+ * @param string $path Request path.
+ * @return string
+ */
+function dte_location_retitle_howard_county_city_pages( $html, $path = '' ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	if ( $path === '' && function_exists( 'dte_request_path' ) ) {
+		$path = dte_request_path();
+	}
+	$path = '/' . trim( (string) $path, '/' );
+	if ( ! preg_match( '#^/howard-county/cities-we-serve/([a-z0-9-]+)/?$#i', $path, $match ) ) {
+		return $html;
+	}
+
+	$city_slug = sanitize_title( $match[1] );
+	$place     = function_exists( 'dte_location_published_city_label' )
+		? dte_location_published_city_label( $city_slug, array( 'state' => 'MD' ) )
+		: ucwords( str_replace( '-', ' ', preg_replace( '/^(dog-training-|dog-trainer-)/', '', $city_slug ) ) );
+	$place = trim( (string) $place );
+	if ( $place === '' ) {
+		return $html;
+	}
+	if ( ! preg_match( '/,\s*MD$/i', $place ) ) {
+		$place .= ', MD';
+	}
+
+	return dte_location_retitle_document( $html, 'Dog Training in ' . $place );
+}
+
+/**
  * Call buttons and schema phone follow the location record.
  *
  * @param string               $html     Page HTML.
@@ -1664,6 +3487,93 @@ function dte_location_phone_with_hub_fallback( $location ) {
 	}
 
 	return $location;
+}
+
+/**
+ * Phones that must win over mirror HTML / stale admin cache.
+ *
+ * /san-francisco still shipped Oak's 415-853-8348 even after Locations admin
+ * edits — mirror tel: links stayed put. Force the CallRail/organic line.
+ *
+ * @param array<string, mixed>|null $location Location row.
+ * @return string Display phone or empty.
+ */
+function dte_location_forced_display_phone( $location = null ) {
+	$slug = '';
+	if ( is_array( $location ) ) {
+		if ( function_exists( 'dte_location_public_slug' ) ) {
+			$slug = dte_location_public_slug( $location );
+		}
+		if ( $slug === '' && function_exists( 'dte_location_slug' ) ) {
+			$slug = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
+		}
+	}
+	// Also key off the live request path (slug row can disagree with /san-francisco).
+	if ( $slug === '' && function_exists( 'dte_request_path' ) ) {
+		$path = trim( (string) dte_request_path(), '/' );
+		$slug = sanitize_title( strtok( $path, '/' ) );
+	}
+	$slug = sanitize_title( (string) $slug );
+
+	$forced = array(
+		'san-francisco' => '(415) 738-0943',
+	);
+
+	return isset( $forced[ $slug ] ) ? $forced[ $slug ] : '';
+}
+
+/**
+ * Hard swap San Francisco phones by request path (last-resort, before output).
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_force_san_francisco_phone_html( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	$path = function_exists( 'dte_request_path' ) ? trim( (string) dte_request_path(), '/' ) : '';
+	$top  = sanitize_title( strtok( $path, '/' ) );
+	if ( $top !== 'san-francisco' ) {
+		return $html;
+	}
+
+	$phone = '(415) 738-0943';
+	$tel   = '4157380943';
+	$html  = str_ireplace(
+		array(
+			'(415) 853-8348',
+			'415-853-8348',
+			'415.853.8348',
+			'4158538348',
+			'tel:4158538348',
+		),
+		array(
+			$phone,
+			$phone,
+			$phone,
+			$tel,
+			'tel:' . $tel,
+		),
+		$html
+	);
+
+	// Catch remaining tel: / display variants via apply_phone helpers.
+	if ( function_exists( 'dte_location_apply_phone' ) ) {
+		$html = dte_location_apply_phone(
+			$html,
+			array(
+				'path'  => '/san-francisco',
+				'phone' => $phone,
+			)
+		);
+	}
+
+	if ( ! headers_sent() ) {
+		header( 'x-dte-sf-phone: 4157380943' );
+	}
+
+	return is_string( $html ) ? $html : '';
 }
 
 /**
@@ -1766,6 +3676,192 @@ function dte_location_pricing_package_shell() {
 }
 
 /**
+ * Transient key for a studio's pricing package-group HTML.
+ *
+ * @param string $slug Public location slug.
+ * @return string
+ */
+function dte_location_pricing_packages_cache_key( $slug ) {
+	return 'dte_pricing_pkgs_v1_' . preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $slug ) );
+}
+
+/**
+ * Pull the obedience / service / puppy package-group sections (bounded string walk).
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_extract_package_groups( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return '';
+	}
+
+	$start = stripos( $html, '<section class="package-group' );
+	if ( false === $start ) {
+		$start = stripos( $html, "<section class='package-group" );
+	}
+	if ( false === $start ) {
+		return '';
+	}
+
+	$puppy = stripos( $html, 'id="package-category-puppy"', $start );
+	if ( false === $puppy ) {
+		$puppy = stripos( $html, "id='package-category-puppy'", $start );
+	}
+	if ( false === $puppy ) {
+		return '';
+	}
+
+	$len   = strlen( $html );
+	$i     = $puppy;
+	$depth = 0;
+	while ( $i < $len ) {
+		$open  = stripos( $html, '<section', $i );
+		$close = stripos( $html, '</section>', $i );
+		if ( false === $close ) {
+			break;
+		}
+		if ( false !== $open && $open < $close ) {
+			++$depth;
+			$i = $open + 8;
+			continue;
+		}
+		--$depth;
+		$end = $close + 10;
+		if ( $depth <= 0 ) {
+			return substr( $html, $start, $end - $start );
+		}
+		$i = $end;
+	}
+
+	return '';
+}
+
+/**
+ * Apply location phone digits onto package HTML.
+ *
+ * @param string               $pkgs     Package-group HTML.
+ * @param array<string, mixed> $location Location row.
+ * @return string
+ */
+function dte_location_prepare_pricing_packages( $pkgs, $location ) {
+	if ( ! is_string( $pkgs ) || $pkgs === '' ) {
+		return '';
+	}
+
+	$location = dte_location_phone_with_hub_fallback( $location );
+	$phone    = trim( (string) $location['phone'] );
+	$tel      = preg_replace( '/[^\d+]/', '', $phone );
+	if ( $phone !== '' && is_string( $tel ) && $tel !== '' ) {
+		$pkgs = preg_replace( '#href=(["\'])tel:[^"\']+\1#', 'href="tel:' . esc_attr( $tel ) . '"', $pkgs );
+		$pkgs = str_replace( array( '720-689-0720', '7206890720' ), $phone, $pkgs );
+	}
+
+	return dte_location_localize_pricing_copy( $pkgs, $location );
+}
+
+/**
+ * Remember package groups when a location /pricing page is rendered (no extra network).
+ *
+ * @param string $html Page HTML.
+ * @param string $slug Public location slug.
+ * @return void
+ */
+function dte_location_remember_pricing_packages( $html, $slug ) {
+	$slug = trim( (string) $slug, '/' );
+	if ( $slug === '' ) {
+		return;
+	}
+	$pkgs = dte_location_extract_package_groups( $html );
+	if ( $pkgs === '' || false === stripos( $pkgs, 'wi-package-card' ) ) {
+		return;
+	}
+	set_transient( dte_location_pricing_packages_cache_key( $slug ), $pkgs, WEEK_IN_SECONDS );
+}
+
+/**
+ * Load this studio's /pricing package groups from transient, local seed file, or restored HTML.
+ * No network — safe for front-end render.
+ *
+ * @param string $slug Public location slug.
+ * @return string
+ */
+function dte_location_load_pricing_packages( $slug ) {
+	$slug = trim( (string) $slug, '/' );
+	if ( $slug === '' ) {
+		return '';
+	}
+
+	$key    = dte_location_pricing_packages_cache_key( $slug );
+	$cached = get_transient( $key );
+	if ( is_string( $cached ) && $cached !== '' && false !== stripos( $cached, 'wi-package-card' ) ) {
+		return $cached;
+	}
+
+	$file = get_template_directory() . '/inc/data/pricing-packages/' . $slug . '.html';
+	if ( is_readable( $file ) ) {
+		$pkgs = (string) file_get_contents( $file );
+		if ( $pkgs !== '' && false !== stripos( $pkgs, 'wi-package-card' ) ) {
+			set_transient( $key, $pkgs, WEEK_IN_SECONDS );
+			return $pkgs;
+		}
+	}
+
+	$pricing = dte_location_page_html( '/' . $slug . '/pricing' );
+	if ( $pricing !== '' ) {
+		$pkgs = dte_location_extract_package_groups( $pricing );
+		if ( $pkgs !== '' ) {
+			set_transient( $key, $pkgs, WEEK_IN_SECONDS );
+			return $pkgs;
+		}
+	}
+
+	return '';
+}
+
+/**
+ * On /get-started, swap prices/programs to the same studio's /pricing package template.
+ *
+ * @param string               $html     Page HTML.
+ * @param array<string, mixed> $location Location row.
+ * @param string               $rest     Path after location slug.
+ * @return string
+ */
+function dte_location_apply_get_started_pricing_packages( $html, $location, $rest ) {
+	if ( 'get-started' !== (string) $rest || ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	$slug = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : '';
+	if ( $slug === '' && function_exists( 'dte_location_slug' ) ) {
+		$slug = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
+	}
+	$pkgs = dte_location_load_pricing_packages( $slug );
+	if ( $pkgs === '' ) {
+		return $html;
+	}
+
+	$pkgs = dte_location_prepare_pricing_packages( $pkgs, $location );
+	if ( $pkgs === '' ) {
+		return $html;
+	}
+
+	$old = dte_location_extract_package_groups( $html );
+	if ( $old !== '' ) {
+		return str_replace( $old, $pkgs, $html );
+	}
+
+	$wrapped = '<div class="dte-pricing-packages">' . $pkgs . '</div>';
+	if ( preg_match( '#<div[^>]*\bwi-packages-category-list[^>]*>#i', $html, $match, PREG_OFFSET_CAPTURE ) ) {
+		$at = $match[0][1] + strlen( $match[0][0] );
+		return substr( $html, 0, $at ) . $wrapped . substr( $html, $at );
+	}
+
+	$updated = preg_replace( '#</main>#i', $wrapped . '</main>', $html, 1 );
+	return is_string( $updated ) ? $updated : $html . $wrapped;
+}
+
+/**
  * Insert package cards when the location page has the category list but no cards.
  *
  * @param string               $html     Page HTML.
@@ -1777,20 +3873,20 @@ function dte_location_fill_empty_packages( $html, $location ) {
 		return $html;
 	}
 
-	$shell = dte_location_pricing_package_shell();
+	$slug = function_exists( 'dte_location_public_slug' ) ? dte_location_public_slug( $location ) : '';
+	if ( $slug === '' && function_exists( 'dte_location_slug' ) ) {
+		$slug = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
+	}
+
+	$shell = dte_location_load_pricing_packages( $slug );
+	if ( $shell === '' ) {
+		$shell = dte_location_pricing_package_shell();
+	}
 	if ( $shell === '' ) {
 		return $html;
 	}
 
-	$location = dte_location_phone_with_hub_fallback( $location );
-	$phone    = trim( (string) $location['phone'] );
-	$tel      = preg_replace( '/[^\d+]/', '', $phone );
-	if ( $phone !== '' && is_string( $tel ) && $tel !== '' ) {
-		$shell = preg_replace( '#href=(["\'])tel:[^"\']+\1#', 'href="tel:' . esc_attr( $tel ) . '"', $shell );
-		$shell = str_replace( array( '720-689-0720', '7206890720' ), $phone, $shell );
-	}
-
-	$shell = dte_location_localize_pricing_copy( $shell, $location );
+	$shell = dte_location_prepare_pricing_packages( $shell, $location );
 	$shell = '<div class="dte-pricing-packages">' . $shell . '</div>';
 	if ( preg_match( '#<div[^>]*\bwi-packages-category-list[^>]*>#i', $html, $match, PREG_OFFSET_CAPTURE ) ) {
 		$at = $match[0][1] + strlen( $match[0][0] );
@@ -1861,6 +3957,10 @@ function dte_unlazy_nitro_images( $html ) {
 
 function dte_location_apply_phone( $html, $location ) {
 	$location = dte_location_phone_with_hub_fallback( $location );
+	$forced   = dte_location_forced_display_phone( $location );
+	if ( $forced !== '' ) {
+		$location['phone'] = $forced;
+	}
 	$phone = trim( (string) $location['phone'] );
 	$tel   = preg_replace( '/[^\d+]/', '', $phone );
 	if ( $phone === '' || ! is_string( $tel ) || $tel === '' ) {
@@ -1869,6 +3969,30 @@ function dte_location_apply_phone( $html, $location ) {
 
 	$safe = esc_html( $phone );
 	$href = esc_attr( 'tel:' . $tel );
+
+	// Strip known stale San Francisco Oak number left in plain text / attrs.
+	if ( $tel === '4157380943' ) {
+		$html = str_ireplace(
+			array(
+				'(415) 853-8348',
+				'415-853-8348',
+				'415.853.8348',
+				'4158538348',
+				'tel:4158538348',
+			),
+			array(
+				$phone,
+				$phone,
+				$phone,
+				$tel,
+				'tel:' . $tel,
+			),
+			$html
+		);
+		if ( ! headers_sent() ) {
+			header( 'x-dte-sf-phone: 4157380943' );
+		}
+	}
 
 	$is_sms_or_text = static function ( $attrs, $inner ) {
 		$blob  = strtolower( $attrs . ' ' . wp_strip_all_tags( (string) $inner ) );
@@ -2176,6 +4300,7 @@ function dte_apply_location_admin( $html, $path ) {
 		$html = dte_location_replace_phoenix_copy( $html, $location );
 	}
 	$html = dte_location_strip_unoffered_services( $html, $location );
+	$html = dte_location_strip_duplicate_package_panes( $html );
 	$html = dte_location_strip_foreign_instagram( $html, $location );
 	if ( $rest === 'training/group-classes' || $rest === 'classes' || $rest === '' ) {
 		$html = dte_location_strip_foreign_class_schedule( $html, $location );
@@ -2191,6 +4316,27 @@ function dte_apply_location_admin( $html, $path ) {
 				$html = dte_location_retitle_generated( $html, 'Dog Training in ' . $place );
 			}
 		}
+	} elseif ( '' !== $rest && false !== strpos( $html, 'wi-surrounding-list' ) && function_exists( 'dte_location_fill_service_cities' ) ) {
+		// Non-home pages that still print the surrounding list.
+		$html = dte_location_fill_service_cities( $html, $location );
+	}
+
+	// After other transforms so package cards cannot keep Place Cot / Tampa labels.
+	$html = dte_location_apply_suncoast_fixes( $html, $location, $rest );
+	if ( function_exists( 'dte_location_apply_west_houston_packages' ) ) {
+		$html = dte_location_apply_west_houston_packages( $html, $location );
+	}
+	if ( function_exists( 'dte_location_apply_sarasota_fixes' ) ) {
+		$html = dte_location_apply_sarasota_fixes( $html, $location, $rest );
+	}
+	if ( function_exists( 'dte_location_apply_huntsville_fixes' ) ) {
+		$html = dte_location_apply_huntsville_fixes( $html, $location, $rest );
+	}
+	if ( function_exists( 'dte_location_apply_austin_fixes' ) ) {
+		$html = dte_location_apply_austin_fixes( $html, $location, $rest );
+	}
+	if ( function_exists( 'dte_location_apply_salt_lake_fixes' ) ) {
+		$html = dte_location_apply_salt_lake_fixes( $html, $location, $rest );
 	}
 
 	if ( $rest === 'cities-we-serve' && ! dte_location_html_is_published_cities_index( $html ) ) {
@@ -2204,6 +4350,17 @@ function dte_apply_location_admin( $html, $path ) {
 			$html  = dte_location_retitle_generated( $html, 'Areas We Service Near ' . $place );
 			$html  = dte_location_insert_cities_section( $html, $location );
 		}
+	}
+
+	// Ticket 7469 — re-strip after any late cities fill so denylist cannot be overwritten.
+	if (
+		( $rest === 'cities-we-serve' || strpos( $rest, 'cities-we-serve/' ) === 0 )
+		&& function_exists( 'dte_location_is_sarasota_market' )
+		&& dte_location_is_sarasota_market( $location )
+		&& function_exists( 'dte_location_sarasota_strip_cities' )
+		&& function_exists( 'dte_location_sarasota_hidden_cities' )
+	) {
+		$html = dte_location_sarasota_strip_cities( $html, dte_location_sarasota_hidden_cities() );
 	}
 
 	if ( ! $saved && strpos( $rest, 'cities-we-serve/' ) === 0 && ! $fetched_city && ! dte_location_html_is_published_city_page( $html ) ) {
@@ -2221,6 +4378,9 @@ function dte_apply_location_admin( $html, $path ) {
 		}
 	}
 
+	// #5 Howard County city pages: path-based title (also applied again at send).
+	$html = dte_location_retitle_howard_county_city_pages( $html, $path );
+
 	$html = dte_location_apply_phone( $html, $location );
 	if ( function_exists( 'dte_location_fill_schema' ) ) {
 		$html = dte_location_fill_schema( $html, $location );
@@ -2234,11 +4394,24 @@ function dte_apply_location_admin( $html, $path ) {
 	$html = dte_location_ensure_zip_locations_js( $html );
 	if ( dte_location_studio_is_picked( $path ) ) {
 		$html = dte_location_fill_empty_packages( $html, $location );
+		$html = dte_location_apply_get_started_pricing_packages( $html, $location, $rest );
+		// Shell / pricing packages can reintroduce duplicate no-toggle panes.
+		$html = dte_location_strip_duplicate_package_panes( $html );
 		$html = dte_location_localize_pricing_copy( $html, $location );
 		$html = dte_location_unlock_picked_studio( $html, $path );
+		if ( function_exists( 'dte_location_apply_west_houston_packages' ) ) {
+			$html = dte_location_apply_west_houston_packages( $html, $location );
+		}
+		// Package shell can restore In-Home-active tabs; re-apply facility page fixes.
+		if ( $rest === 'facility-training' && function_exists( 'dte_location_sarasota_facility_training_fixes' ) && function_exists( 'dte_location_is_sarasota_market' ) && dte_location_is_sarasota_market( $location ) ) {
+			$html = dte_location_sarasota_facility_training_fixes( $html );
+		}
 	}
 	if ( $rest === 'pricing' || substr( $rest, -8 ) === '/pricing' ) {
 		$html = dte_unlazy_nitro_images( $html );
+		if ( $slug !== '' ) {
+			dte_location_remember_pricing_packages( $html, $slug );
+		}
 	}
 	if ( function_exists( 'dte_apply_location_widgets' ) ) {
 		$html = dte_apply_location_widgets( $html, $location );
@@ -2252,6 +4425,9 @@ function dte_apply_location_admin( $html, $path ) {
 	if ( function_exists( 'dte_ensure_leave_review_cta' ) ) {
 		$html = dte_ensure_leave_review_cta( $html, $path );
 	}
+
+	// Packages / widgets can re-inject old tel: links — phone must win last.
+	$html = dte_location_apply_phone( $html, $location );
 
 	return $html;
 }

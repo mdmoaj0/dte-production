@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Slug => Google Place ID for Maps leave-a-review links.
  * Generated from tools/gbp-reviews/location_map.json — do not edit by hand.
@@ -34,11 +34,11 @@ return array(
 	'charlotte-nc' => 'ChIJGeH0zDunVogR0SEfkan0lAg',
 	'chattanooga' => 'ChIJGceEiSHim2wRHVMuZOTkvDo',
 	'chattanooga-tn' => 'ChIJGceEiSHim2wRHVMuZOTkvDo',
-	'chi-town' => 'ChIJH2wpl3lCnaMRiCVbEbZdQho',
-	'chicago' => 'ChIJH2wpl3lCnaMRiCVbEbZdQho',
+	'chi-town' => 'ChIJxVaklpvHD4gRp8bpWbPziwI',
+	'chicago' => 'ChIJxVaklpvHD4gRp8bpWbPziwI',
 	'chicagoland' => 'ChIJxVaklpvHD4gRp8bpWbPziwI',
 	'chicagoland-north' => 'ChIJxVaklpvHD4gRp8bpWbPziwI',
-	'chitown' => 'ChIJH2wpl3lCnaMRiCVbEbZdQho',
+	'chitown' => 'ChIJxVaklpvHD4gRp8bpWbPziwI',
 	'cincinnati' => 'ChIJk4Tdjknsfk8RMPTU6Q_PteA',
 	'clarksville' => 'ChIJgVZdNQAFpgMRdvSQe3Gt4eE',
 	'clarksville-tn' => 'ChIJgVZdNQAFpgMRdvSQe3Gt4eE',
@@ -242,3 +242,4 @@ return array(
 	'wilmington-nc' => 'ChIJab12TxbzqYkRfWNFFxRKTmI',
 	'woodlands' => 'ChIJqVx5K5zttyMReFHBV0btNHw',
 );
+

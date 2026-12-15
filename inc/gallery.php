@@ -673,6 +673,50 @@ function dte_gallery_picture_html( $image, $alt ) {
 }
 
 /**
+ * Stock gallery / highlight photos from gallery.csv (pre-migration defaults).
+ *
+ * Used when the Management gallery table is empty so location pages are not wiped blank.
+ *
+ * @param string $placement gallery|highlight.
+ * @return array<int, array<string, string>>
+ */
+function dte_gallery_default_photos( $placement = 'gallery' ) {
+	$placement = ( 'highlight' === $placement ) ? 'highlight' : 'gallery';
+	static $cache = null;
+	if ( null === $cache ) {
+		$cache = array(
+			'gallery'   => array(),
+			'highlight' => array(),
+		);
+		$media = 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media/oak/files/images';
+		$path  = get_template_directory() . '/gallery.csv';
+		if ( function_exists( 'dte_records_read_csv' ) && is_readable( $path ) ) {
+			foreach ( dte_records_read_csv( $path ) as $row ) {
+				$place = isset( $row['placement'] ) ? sanitize_key( (string) $row['placement'] ) : 'gallery';
+				if ( ! in_array( $place, array( 'gallery', 'highlight' ), true ) ) {
+					$place = 'gallery';
+				}
+				$image = isset( $row['image'] ) ? trim( (string) $row['image'] ) : '';
+				if ( $image === '' ) {
+					continue;
+				}
+				if ( 0 !== strpos( $image, 'http' ) ) {
+					$rel   = preg_replace( '#^/+oak/+files/images/#', '', $image );
+					$image = $media . '/' . ltrim( (string) $rel, '/' );
+				}
+				$cache[ $place ][] = array(
+					'image' => $image,
+					'alt'   => isset( $row['alt'] ) ? (string) $row['alt'] : '',
+				);
+			}
+		}
+		// Do not invent extra oak paths — only CSV URLs that still resolve on CDN.
+	}
+
+	return $cache[ $placement ];
+}
+
+/**
  * Replace the gallery page grid and the highlight strips.
  *
  * @param string $html Page HTML.
@@ -684,12 +728,28 @@ function dte_apply_gallery_frontend( $html ) {
 		$open    = strpos( $html, '<div class="gallery">', $section );
 		$span    = false === $open ? null : dte_html_div_span( $html, $open );
 		if ( $span ) {
-			$cards = '';
-			foreach ( dte_get_gallery( 'gallery' ) as $photo ) {
-				$cards .= '<a href="' . esc_url( $photo['image'] ) . '" data-fancybox="images" class="item"> <picture> ' . dte_gallery_picture_html( $photo['image'], $photo['alt'] ) . ' </picture> </a> ';
+			$photos = dte_get_gallery( 'gallery' );
+			if ( ! $photos && function_exists( 'dte_gallery_default_photos' ) ) {
+				$photos = dte_gallery_default_photos( 'gallery' );
 			}
-			$html = substr( $html, 0, $span[0] ) . $cards . substr( $html, $span[1] );
+			// Never wipe a mirrored gallery to blank when no rows exist.
+			if ( $photos ) {
+				$cards = '';
+				foreach ( $photos as $photo ) {
+					$cards .= '<a href="' . esc_url( $photo['image'] ) . '" data-fancybox="images" class="item"> <picture> ' . dte_gallery_picture_html( $photo['image'], $photo['alt'] ) . ' </picture> </a> ';
+				}
+				$html = substr( $html, 0, $span[0] ) . $cards . substr( $html, $span[1] );
+			}
 		}
+	}
+
+	// Dead WebP on Supabase — JPEG sibling is fine; drop the broken <source>.
+	if ( false !== stripos( $html, 'dogs-kids/webp/dogs-kids-50.webp' ) ) {
+		$html = preg_replace(
+			'#<source\b[^>]*srcset=["\'][^"\']*dogs-kids/webp/dogs-kids-50\.webp[^"\']*["\'][^>]*/?>#i',
+			'',
+			$html
+		);
 	}
 
 	$open = '<div class="gallery-highlight-preview">';
@@ -697,9 +757,17 @@ function dte_apply_gallery_frontend( $html ) {
 		return $html;
 	}
 
+	$photos = dte_get_gallery( 'highlight' );
+	if ( ! $photos && function_exists( 'dte_gallery_default_photos' ) ) {
+		$photos = dte_gallery_default_photos( 'highlight' );
+	}
+	if ( ! $photos ) {
+		return $html;
+	}
+
 	$cards = '';
 	$index = 0;
-	foreach ( dte_get_gallery( 'highlight' ) as $photo ) {
+	foreach ( $photos as $photo ) {
 		++$index;
 		$cards .= '<div class="item item-' . $index . '"> <picture> ' . dte_gallery_picture_html( $photo['image'], $photo['alt'] ) . ' </picture> <a class="see-gallery" href="/about/gallery">See Gallery <i class="fa-solid fa-angle-right"></i></a> </div> ';
 	}
@@ -718,31 +786,325 @@ function dte_apply_gallery_frontend( $html ) {
 }
 
 /**
- * Replace the Instagram tile row.
+ * Allowed __instagram_assets__/{folder}/ names for a public location slug.
+ *
+ * Pastel #52 / Ticket 7383 — each studio gallery may only show its own IG tiles.
+ * Folders come from seeded Instagram asset paths (instagram.csv).
+ *
+ * @param string $slug Public location slug.
+ * @return array<int, string>
+ */
+function dte_instagram_asset_folders_for_slug( $slug ) {
+	$slug = sanitize_title( (string) $slug );
+	if ( $slug === '' ) {
+		return array();
+	}
+
+	// Alias → public slug (mirrors hub aliases used elsewhere).
+	$aliases = array(
+		'greater-new-hampshire' => 'manchester',
+		'greater-nh'            => 'manchester',
+		'new-hampshire'         => 'manchester',
+		'broward'               => 'fort-lauderdale',
+		'broward-county'        => 'fort-lauderdale',
+		'richmond-va'           => 'richmond',
+		'greater-nashville'     => 'hendersonville',
+		'kansas-city-south'     => 'kansas-city',
+		'northeast-ohio'        => 'northeast-ohio',
+		'west-houston'          => 'west-houston',
+		'central-ma'            => 'central-ma',
+		'phoenixaz'             => 'phoenix',
+	);
+	if ( isset( $aliases[ $slug ] ) ) {
+		$slug = $aliases[ $slug ];
+	}
+
+	// Public slug → asset folder names under __instagram_assets__/.
+	$folders = array(
+		'manchester'         => array( 'manchester', 'greater-new-hampshire', 'greater-nh', 'new-hampshire' ),
+		'fort-lauderdale'    => array( 'broward-county', 'broward', 'fort-lauderdale' ),
+		'richmond'            => array( 'richmond-va', 'richmond' ),
+		'hendersonville'      => array( 'greater-nashville', 'hendersonville', 'nashville' ),
+		'kansas-city'         => array( 'kansas-city-south', 'kansas-city' ),
+		'northeast-ohio'      => array( 'northeast-ohio' ),
+		'west-houston'        => array( 'west-houston' ),
+		'central-ma'          => array( 'central-ma' ),
+		// Oak/CSV folder is phoenixaz; public path is /phoenix.
+		'phoenix'             => array( 'phoenix', 'phoenixaz' ),
+	);
+
+	$allowed = isset( $folders[ $slug ] ) ? $folders[ $slug ] : array( $slug );
+	$allowed[] = $slug;
+
+	return array_values( array_unique( array_filter( array_map( 'sanitize_title', $allowed ) ) ) );
+}
+
+/**
+ * Remove the #instagram-feed section and hero jump CTA.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_instagram_remove_feed_section( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	// Hero CTA that only jumps to the Instagram block (bounded string cut).
+	$href_at = stripos( $html, 'href="#instagram-feed"' );
+	if ( false !== $href_at ) {
+		$search_from = max( 0, $href_at - 120 );
+		$open_rel    = stripos( substr( $html, $search_from, $href_at - $search_from + 1 ), '<a' );
+		$close_at    = stripos( $html, '</a>', $href_at );
+		if ( false !== $open_rel && false !== $close_at ) {
+			$open_at = $search_from + $open_rel;
+			$html    = substr( $html, 0, $open_at ) . substr( $html, $close_at + 4 );
+		}
+	}
+
+	$id_at = stripos( $html, 'id="instagram-feed"' );
+	if ( false === $id_at ) {
+		$id_at = stripos( $html, "id='instagram-feed'" );
+	}
+	if ( false === $id_at ) {
+		return $html;
+	}
+
+	$search_from = max( 0, $id_at - 200 );
+	$open_rel    = stripos( substr( $html, $search_from, $id_at - $search_from + 1 ), '<section' );
+	if ( false === $open_rel ) {
+		$needle = '<div class="row wi-instagram-tiles-1">';
+		$at     = strpos( $html, $needle );
+		if ( false !== $at && function_exists( 'dte_html_div_span' ) ) {
+			$span = dte_html_div_span( $html, $at );
+			if ( $span ) {
+				$end = stripos( $html, '</div>', $span[1] );
+				if ( false !== $end ) {
+					$html = substr( $html, 0, $at ) . substr( $html, $end + 6 );
+				}
+			}
+		}
+		return $html;
+	}
+
+	$open_at = $search_from + $open_rel;
+	$pos     = $open_at + 8;
+	$depth   = 1;
+	$len     = strlen( $html );
+	while ( $pos < $len && $depth > 0 ) {
+		$next_open  = stripos( $html, '<section', $pos );
+		$next_close = stripos( $html, '</section>', $pos );
+		if ( false === $next_close ) {
+			return $html;
+		}
+		if ( false !== $next_open && $next_open < $next_close ) {
+			++$depth;
+			$pos = $next_open + 8;
+			continue;
+		}
+		--$depth;
+		if ( 0 === $depth ) {
+			$html = substr( $html, 0, $open_at ) . substr( $html, $next_close + 10 );
+			break;
+		}
+		$pos = $next_close + 10;
+	}
+
+	return $html;
+}
+
+/**
+ * Drop Instagram tiles whose asset folder is not this studio's.
+ *
+ * @param string               $html     Page HTML.
+ * @param array<string, mixed> $location Location row.
+ * @return string
+ */
+function dte_instagram_filter_location_tiles( $html, $location ) {
+	if ( ! is_string( $html ) || $html === '' || false === stripos( $html, '__instagram_assets__/' ) ) {
+		return $html;
+	}
+	if ( ! function_exists( 'dte_html_div_span' ) ) {
+		return $html;
+	}
+
+	$slug = '';
+	if ( function_exists( 'dte_location_public_slug' ) ) {
+		$slug = dte_location_public_slug( $location );
+	}
+	if ( $slug === '' && function_exists( 'dte_location_slug' ) ) {
+		$slug = dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' );
+	}
+	$allowed = array_fill_keys( dte_instagram_asset_folders_for_slug( $slug ), true );
+
+	$guard  = 0;
+	$offset = 0;
+	while ( $guard < 40 && false !== ( $at = stripos( $html, '__instagram_assets__/', $offset ) ) ) {
+		++$guard;
+		$start = $at + strlen( '__instagram_assets__/' );
+		$slash = strpos( $html, '/', $start );
+		if ( false === $slash ) {
+			break;
+		}
+		$folder = sanitize_title( substr( $html, $start, $slash - $start ) );
+		if ( $folder !== '' && isset( $allowed[ $folder ] ) ) {
+			$offset = $slash + 1;
+			continue;
+		}
+
+		// Remove the wrapping col div for this foreign tile.
+		// Lookback must cover long Instagram alt text (job posts, etc.).
+		$lookback = 16000;
+		$from     = max( 0, $at - $lookback );
+		$window   = substr( $html, $from, $at - $from );
+		$col_rel  = strripos( $window, '<div class="col-' );
+		if ( false === $col_rel ) {
+			$offset = $slash + 1;
+			continue;
+		}
+		$col_at = $from + $col_rel;
+		$span   = dte_html_div_span( $html, $col_at );
+		if ( ! is_array( $span ) || ( $span[1] - $col_at ) > 40000 ) {
+			$offset = $slash + 1;
+			continue;
+		}
+		$html   = substr( $html, 0, $span[0] ) . substr( $html, $span[1] + 6 );
+		$offset = $span[0];
+	}
+
+	// Point "See More on Instagram" at this franchise's profile when known.
+	$ig = '';
+	if ( function_exists( 'dte_location_directory_social' ) ) {
+		$social = dte_location_directory_social( $location );
+		if ( is_array( $social ) && ! empty( $social['instagram'] ) ) {
+			$ig = trim( (string) $social['instagram'] );
+		}
+	}
+	if ( $ig === '' && function_exists( 'dte_location_profile_urls' ) ) {
+		$profiles = dte_location_profile_urls( $location );
+		if ( is_array( $profiles ) && ! empty( $profiles['instagram'] ) ) {
+			$ig = trim( (string) $profiles['instagram'] );
+		}
+	}
+	if ( $ig !== '' ) {
+		$ig   = trailingslashit( $ig );
+		$html = preg_replace(
+			'#(<a\b[^>]*\bhref=(["\']))https?://(?:www\.)?instagram\.com/dogtrainingelitehq/?\2([^>]*>\s*See More on Instagram\s*</a>)#i',
+			'$1' . esc_url( $ig ) . '$2$3',
+			$html,
+			1
+		);
+	}
+
+	$html = dte_instagram_strip_dead_asset_tiles( $html );
+
+	return is_string( $html ) ? $html : '';
+}
+
+/**
+ * Remove Instagram tiles whose Supabase files are missing / malformed.
+ *
+ * No network calls — strip by known-dead basenames and paths with no image extension.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_instagram_strip_dead_asset_tiles( $html ) {
+	if ( ! is_string( $html ) || $html === '' || false === stripos( $html, '__instagram_assets__/' ) ) {
+		return $html;
+	}
+	if ( ! function_exists( 'dte_html_div_span' ) ) {
+		return $html;
+	}
+
+	// Confirmed 400 on Supabase (Manchester / Phoenix mirrored tiles).
+	$dead = array(
+		'17957650037540931_image.jpg',
+		'18008559940732937_image.jpg',
+		'18037331131478210_image',
+		'18007176097528288_image', // Phoenix — extensionless path, 400 on Supabase.
+	);
+
+	foreach ( $dead as $basename ) {
+		$guard = 0;
+		while ( $guard < 8 && false !== ( $at = stripos( $html, $basename ) ) ) {
+			++$guard;
+			$from    = max( 0, $at - 16000 );
+			$window  = substr( $html, $from, $at - $from );
+			$col_rel = strripos( $window, '<div class="col-' );
+			if ( false === $col_rel ) {
+				$html = substr( $html, 0, $at ) . substr( $html, $at + strlen( $basename ) );
+				continue;
+			}
+			$col_at = $from + $col_rel;
+			$span   = dte_html_div_span( $html, $col_at );
+			if ( ! is_array( $span ) || ( $span[1] - $col_at ) > 40000 ) {
+				$html = substr( $html, 0, $at ) . substr( $html, $at + strlen( $basename ) );
+				continue;
+			}
+			$html = substr( $html, 0, $span[0] ) . substr( $html, $span[1] + 6 );
+		}
+	}
+
+	// Any remaining asset path with no image extension (e.g. .../123_image").
+	$guard  = 0;
+	$offset = 0;
+	while ( $guard < 20 && preg_match( '#__instagram_assets__/[^"\'\s>]+_image(?!\.(?:jpe?g|png|webp|gif))(?=["\'\s>])#i', $html, $m, PREG_OFFSET_CAPTURE, $offset ) ) {
+		++$guard;
+		$at      = (int) $m[0][1];
+		$from    = max( 0, $at - 16000 );
+		$window  = substr( $html, $from, $at - $from );
+		$col_rel = strripos( $window, '<div class="col-' );
+		if ( false === $col_rel ) {
+			$offset = $at + strlen( $m[0][0] );
+			continue;
+		}
+		$col_at = $from + $col_rel;
+		$span   = dte_html_div_span( $html, $col_at );
+		if ( ! is_array( $span ) || ( $span[1] - $col_at ) > 40000 ) {
+			$offset = $at + strlen( $m[0][0] );
+			continue;
+		}
+		$html   = substr( $html, 0, $span[0] ) . substr( $html, $span[1] + 6 );
+		$offset = $span[0];
+	}
+
+	return is_string( $html ) ? $html : '';
+}
+
+/**
+ * Apply Instagram feed rules for gallery pages.
+ *
+ * National pages: hide the mixed Instagram section.
+ * Location pages: keep only that studio's __instagram_assets__ tiles;
+ * hide the section when none remain (Pastel #52 / Ticket 7383).
  *
  * @param string $html Page HTML.
  * @return string
  */
 function dte_apply_instagram_frontend( $html ) {
-	$needle = '<div class="row wi-instagram-tiles-1">';
-	if ( false === strpos( $html, $needle ) || ! function_exists( 'dte_html_div_span' ) ) {
+	if ( ! is_string( $html ) || $html === '' ) {
 		return $html;
 	}
 
-	$cards = '';
-	foreach ( dte_get_instagram() as $post ) {
-		$cards .= '<div class="col-lg-3 col-6"> <a class="post" href="' . esc_url( $post['url'] ) . '" target="_blank" rel="nofollow"> <img data-skip-webp alt="' . esc_attr( $post['alt'] ) . '" src="' . esc_url( $post['image'] ) . '" /> </a> </div> ';
-	}
+	$path = function_exists( 'dte_request_path' ) ? dte_request_path() : '';
+	$match = ( $path !== '' && function_exists( 'dte_match_location_prefix' ) )
+		? dte_match_location_prefix( $path )
+		: null;
 
-	$offset = 0;
-	while ( false !== ( $at = strpos( $html, $needle, $offset ) ) ) {
-		$span = dte_html_div_span( $html, $at );
-		if ( ! $span ) {
-			break;
+	// Location gallery (or any location page that still ships #instagram-feed).
+	if ( is_array( $match ) && ! empty( $match['location'] ) && false !== stripos( $html, 'instagram-feed' ) ) {
+		$rest = isset( $match['rest'] ) ? (string) $match['rest'] : '';
+		if ( $rest === 'about/gallery' || $rest === '' || false !== stripos( $html, 'id="instagram-feed"' ) ) {
+			$html = dte_instagram_filter_location_tiles( $html, $match['location'] );
+			// No remaining studio tiles → hide the whole feed (Manchester today).
+			if ( false === stripos( $html, '__instagram_assets__/' ) ) {
+				return dte_instagram_remove_feed_section( $html );
+			}
+			return $html;
 		}
-		$html   = substr( $html, 0, $span[0] ) . $cards . substr( $html, $span[1] );
-		$offset = $span[0] + strlen( $cards );
 	}
 
-	return $html;
+	// National / non-location: keep mixed feed hidden.
+	return dte_instagram_remove_feed_section( $html );
 }

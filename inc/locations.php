@@ -561,7 +561,7 @@ function dte_locations_admin_page() {
 					<label>
 						<span><?php esc_html_e( 'Surrounding areas', 'dogtrainingelite' ); ?></span>
 						<textarea id="dte-areas" placeholder="Scottsdale&#10;Tempe&#10;Chandler"></textarea>
-						<small><?php esc_html_e( 'One city per line. These cities are this studio’s Cities We Serve links. A city that already has a page keeps that URL.', 'dogtrainingelite' ); ?></small>
+						<small><?php esc_html_e( 'One city per line (commas also work). When this field has cities, it fully controls the Surrounding Areas list on the site. A city that already has a page keeps that URL.', 'dogtrainingelite' ); ?></small>
 					</label>
 					<label>
 						<span><?php esc_html_e( 'Local note', 'dogtrainingelite' ); ?></span>
@@ -1055,7 +1055,9 @@ function dte_locations_sanitize( $raw ) {
 	$state      = isset( $raw['state'] ) ? strtoupper( sanitize_text_field( $raw['state'] ) ) : '';
 	$tagline    = isset( $raw['tagline'] ) ? sanitize_text_field( $raw['tagline'] ) : '';
 	$phone      = isset( $raw['phone'] ) ? sanitize_text_field( $raw['phone'] ) : '';
-	$areas      = isset( $raw['areas'] ) ? sanitize_textarea_field( str_replace( '|', "\n", (string) $raw['areas'] ) ) : '';
+	$areas_raw = isset( $raw['areas'] ) ? (string) $raw['areas'] : '';
+	$areas_raw = preg_replace( '/\s*[|,]\s*/', "\n", $areas_raw );
+	$areas     = sanitize_textarea_field( is_string( $areas_raw ) ? $areas_raw : '' );
 	$about      = isset( $raw['about'] ) ? sanitize_textarea_field( $raw['about'] ) : '';
 	$hero_image = isset( $raw['hero_image'] ) ? esc_url_raw( $raw['hero_image'] ) : '';
 	$photo      = isset( $raw['photo'] ) ? esc_url_raw( $raw['photo'] ) : '';
@@ -2256,7 +2258,7 @@ function dte_shared_hubs() {
 	return array(
 		'austin'       => array( 'austintx', 'hillcountry' ),
 		'boston'       => array( 'southie' ),
-		'chicago'      => array( 'chicagoland', 'chitown' ),
+		'chicago'      => array( 'chitown', 'chicagoland' ),
 		'cleveland'    => array( 'northeast-ohio' ),
 		'houston'      => array( 'west-houston', 'north-east-houston', 'south-houston' ),
 		'orlando'      => array( 'orlando-fl', 'north-orlando' ),
@@ -2654,7 +2656,13 @@ function dte_location_national_blog_links( $html ) {
 		return $html;
 	}
 
-	if ( ! dte_match_location_prefix( dte_request_path() ) ) {
+	$match = dte_match_location_prefix( dte_request_path() );
+	if ( ! $match ) {
+		return $html;
+	}
+
+	// Sarasota keeps studio blog links (/sarasota/blog) per franchisee request.
+	if ( function_exists( 'dte_location_is_sarasota_market' ) && dte_location_is_sarasota_market( $match['location'] ) ) {
 		return $html;
 	}
 
@@ -2874,6 +2882,28 @@ function dte_location_lead_form_markup( $location ) {
  * @return string
  */
 function dte_location_strip_vendor_widgets( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	// Leave-a-review injects the studio lead form inside .wi-leave-a-review-thumbs.
+	// Protect that block — a later strip pass was emptying thumbs-down.
+	$token   = '<!--DTE_LEAVE_REVIEW_THUMBS-->';
+	$saved   = '';
+	$marker  = 'wi-leave-a-review-thumbs';
+	$mark_at = strpos( $html, $marker );
+	if ( false !== $mark_at && function_exists( 'dte_html_div_span' ) ) {
+		$open = strrpos( substr( $html, 0, $mark_at ), '<div' );
+		if ( false !== $open ) {
+			$span = dte_html_div_span( $html, $open );
+			if ( $span ) {
+				$close_end = $span[1] + 6;
+				$saved     = substr( $html, $open, $close_end - $open );
+				$html      = substr( $html, 0, $open ) . $token . substr( $html, $close_end );
+			}
+		}
+	}
+
 	$patterns = array(
 		'#<script\b[^>]*(?:cdn\.apigateway\.co/webchat-client|nitrocdn\.com/[^>]*webchat-client)[^>]*>\s*</script>#i',
 		'#<script\b[^>]*data-crm-form-widget[^>]*>\s*</script>#i',
@@ -2890,6 +2920,10 @@ function dte_location_strip_vendor_widgets( $html ) {
 		if ( is_string( $updated ) ) {
 			$html = $updated;
 		}
+	}
+
+	if ( $saved !== '' ) {
+		$html = str_replace( $token, $saved, $html );
 	}
 
 	return $html;
@@ -3239,13 +3273,37 @@ function dte_apply_location_widgets( $html, $location ) {
 		$force_strip = true;
 	}
 
+	// Careers pages need an application path, not the client lead form.
+	$is_careers = (bool) preg_match( '#(?:^|/)about/careers/?$#', $path );
+	if ( $is_careers ) {
+		$form        = '';
+		$force_strip = true;
+	}
+
 	if ( $chat === '' && $form === '' && ! $force_strip ) {
 		return $html;
 	}
 
 	$html = dte_location_strip_vendor_widgets( $html );
 
-	if ( $form !== '' ) {
+	if ( $is_careers && function_exists( 'dte_html_div_span' ) ) {
+		$needle = 'oak_contact_form_wrapper';
+		$guard  = 0;
+		while ( $guard < 8 && false !== ( $at = strpos( $html, $needle ) ) ) {
+			++$guard;
+			$open = strrpos( substr( $html, 0, $at ), '<div' );
+			if ( false === $open ) {
+				break;
+			}
+			$span = dte_html_div_span( $html, $open );
+			if ( ! $span ) {
+				break;
+			}
+			$html = substr( $html, 0, $span[0] ) . substr( $html, $span[1] + 6 );
+		}
+	}
+
+	if ( $form !== '' && ! $is_careers ) {
 		$html = dte_location_replace_lead_forms( $html, $form );
 		if ( strpos( $html, 'data-crm-form-widget' ) === false ) {
 			$mount = '<div class="dte-vendasta-form dte-vendasta-form--footer">' . $form . '</div>';
@@ -3291,6 +3349,9 @@ function dte_apply_location_frontend( $html, $path ) {
 	if ( function_exists( 'dte_location_apply_phone' ) ) {
 		$html = dte_location_apply_phone( $html, $location );
 	}
+	if ( function_exists( 'dte_location_fill_service_cities' ) ) {
+		$html = dte_location_fill_service_cities( $html, $location );
+	}
 
 	$pattern = '#<section>\s*<div class="container">\s*<div class="row wi-location-landing">.*?</section>#s';
 	if ( preg_match( $pattern, $html, $match ) ) {
@@ -3298,7 +3359,21 @@ function dte_apply_location_frontend( $html, $path ) {
 		$html    = substr_replace( $html, $section, strpos( $html, $match[0] ), strlen( $match[0] ) );
 	}
 
-	return dte_location_strip_unpublished_street( $html, $location );
+	$html = dte_location_strip_unpublished_street( $html, $location );
+	if ( function_exists( 'dte_location_apply_suncoast_fixes' ) ) {
+		$rest = '';
+		if ( function_exists( 'dte_request_path' ) ) {
+			$path = '/' . trim( (string) dte_request_path(), '/' );
+			$rest = preg_replace( '#^/suncoast/?#', '', $path );
+			$rest = is_string( $rest ) ? trim( $rest, '/' ) : '';
+		}
+		$html = dte_location_apply_suncoast_fixes( $html, $location, $rest );
+	}
+	if ( function_exists( 'dte_location_apply_west_houston_packages' ) ) {
+		$html = dte_location_apply_west_houston_packages( $html, $location );
+	}
+
+	return $html;
 }
 
 /**
@@ -3310,24 +3385,47 @@ function dte_apply_location_frontend( $html, $path ) {
  */
 function dte_location_inject_public_facility( $html, $location ) {
 	$facility = dte_location_public_facility_address( $location );
-	if ( $facility === '' || strpos( $html, 'dte-facility-address' ) !== false ) {
+	if ( $facility !== '' && strpos( $html, 'dte-facility-address' ) === false ) {
+		$block   = '<p class="dte-facility-address mb-3">' . esc_html( $facility ) . '</p>';
+		$count   = 0;
+		$updated = preg_replace(
+			'#(<h[1-6][^>]*>\s*Visit Our Facility\s*</h[1-6]>)#i',
+			'$1' . $block,
+			$html,
+			1,
+			$count
+		);
+		if ( is_string( $updated ) && $count > 0 ) {
+			$html = $updated;
+		} else {
+			$updated = preg_replace( '#(<h1\b[^>]*>.*?</h1>)#is', '$1' . $block, $html, 1 );
+			if ( is_string( $updated ) ) {
+				$html = $updated;
+			}
+		}
+	}
+
+	// Hero address sits on dark photo overlays — force light text there only.
+	return dte_location_style_facility_address( $html );
+}
+
+/**
+ * Keep .dte-facility-address readable on dark hero banners (all location pages).
+ * Does not change address color outside .hero-section (e.g. facility content columns).
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_location_style_facility_address( $html ) {
+	if ( ! is_string( $html ) || false === strpos( $html, 'dte-facility-address' ) ) {
+		return $html;
+	}
+	if ( false !== strpos( $html, 'id="dte-facility-address-style"' ) ) {
 		return $html;
 	}
 
-	$block = '<p class="dte-facility-address mb-3">' . esc_html( $facility ) . '</p>';
-	$count = 0;
-	$updated = preg_replace(
-		'#(<h[1-6][^>]*>\s*Visit Our Facility\s*</h[1-6]>)#i',
-		'$1' . $block,
-		$html,
-		1,
-		$count
-	);
-	if ( is_string( $updated ) && $count > 0 ) {
-		return $updated;
-	}
-
-	$updated = preg_replace( '#(<h1\b[^>]*>.*?</h1>)#is', '$1' . $block, $html, 1 );
+	$style   = '<style id="dte-facility-address-style">.hero-section .dte-facility-address{color:var(--light,#fff)!important}</style>';
+	$updated = preg_replace( '#</head>#i', $style . '</head>', $html, 1 );
 	return is_string( $updated ) ? $updated : $html;
 }
 
@@ -3426,7 +3524,12 @@ function dte_location_fill_card( $section, $location, $name, $tagline, $address,
 	$has_media = (bool) preg_match( '#<div class="image">\s*(?:<picture\b|<img\b)#is', $section );
 	if ( '' === $photo && ! $has_media ) {
 		$media = function_exists( 'dte_media_base' ) ? rtrim( (string) dte_media_base(), '/' ) : '';
-		if ( '' !== $media ) {
+		$slug  = function_exists( 'dte_location_slug' ) ? dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' ) : '';
+		// Salt Lake: never fall back to Dallas facility stock.
+		if ( in_array( $slug, array( 'salt-lake-city', 'slc' ), true ) ) {
+			$slc = '/oak/files/images/team/locations/salt-lake-city/DTE-SLC-About.jpg';
+			$photo = ( '' !== $media ) ? ( $media . $slc ) : $slc;
+		} elseif ( '' !== $media ) {
 			$photo = $media . '/oak/files/images/facilities/dallas/dallas-facility-35.jpg';
 		} else {
 			$photo = '/oak/files/images/facilities/dallas/dallas-facility-35.jpg';
@@ -3977,7 +4080,7 @@ function dte_location_facility_directory() {
 		array( '9441 S Union Square, Sandy, UT 84070', array( 'salt-lake-city', 'slc' ) ),
 		array( '2411 NE Loop 410 Ste. 126, San Antonio, TX 78217', array( 'san-antonio', 'sanantonio' ) ),
 		array( '1470 New State Highway, Raynham, MA 02767', array( 'southie', 'south-boston' ) ),
-		array( '1562 S Tamiami Trail, Venice, FL 34293', array( 'sarasota', 'southwest-florida', 'swfl', 'venice', 'sarasota-venice' ) ),
+		array( '1562 S Tamiami Trail, Unit 4, Venice, FL 34293', array( 'sarasota', 'southwest-florida', 'swfl', 'venice', 'sarasota-venice' ) ),
 		array( '740 W College St, Springfield, MO 65806', array( 'springfield', 'springfield-mo' ) ),
 		array( '13380 Manchester Rd, Des Peres, MO 63131', array( 'st-louis', 'stlouis' ) ),
 		array( '28921 US Hwy 19N, Clearwater, FL 33761', array( 'suncoast', 'st-petersburg', 'st-petersburg-fl' ) ),
@@ -4024,6 +4127,7 @@ function dte_location_facility_pin_directory() {
 		'8147 Staples Mill Road, Henrico, VA 23228'                => array( 'lat' => '37.43503245', 'lng' => '-77.62007755' ),
 		'1470 New State Highway, Raynham, MA 02767'                => array( 'lat' => '41.9048355', 'lng' => '-71.0111723' ),
 		'740 W College St, Springfield, MO 65806'                  => array( 'lat' => '37.208159', 'lng' => '-93.3001646' ),
+		'1562 S Tamiami Trail, Unit 4, Venice, FL 34293'           => array( 'lat' => '27.0757127', 'lng' => '-82.4272181' ),
 		'1562 S Tamiami Trail, Venice, FL 34293'                   => array( 'lat' => '27.0757127', 'lng' => '-82.4272181' ),
 		'4104 Okeechobee Rd, Ft. Pierce, FL 34957'                 => array( 'lat' => '27.4275653', 'lng' => '-80.368284' ),
 		'2514 River Rd Ste 108 & 109, Piedmont, SC 29673'          => array( 'lat' => '34.7642947', 'lng' => '-82.4747445' ),

@@ -38,7 +38,8 @@ ROWS = [
     (["kentuckiana", "kentuckiana-ky"], "https://www.facebook.com/DogTrainingEliteKentuckiana", "https://www.instagram.com/dogtrainingelitekentuckiana/"),
     (["lexington", "central-kentucky"], "https://www.facebook.com/dogtrainingelitelexington", "https://www.instagram.com/dogtrainingelitelexington/"),
     (["louisville", "louisville-ky"], "https://www.facebook.com/dogtrainingelitelouisville", "https://www.instagram.com/dogtrainingelitelouisville/"),
-    (["bristol-plymouth"], "https://www.facebook.com/dogtrainingelitebristolplymouth", "https://www.instagram.com/dte_bristolplymouth/"),
+    # /boston hub + South Boston (southie) share Bristol–Plymouth profiles.
+    (["bristol-plymouth", "boston", "southie", "south-boston"], "https://www.facebook.com/dogtrainingelitebristolplymouth", "https://www.instagram.com/dte_bristolplymouth/"),
     (["annapolis", "annapolis-md"], "https://www.facebook.com/dogtrainingeliteannapolis", "https://www.instagram.com/dogtrainingeliteannapolis/"),
     (["baltimore", "baltimore-md"], "https://www.facebook.com/dogtrainingelitebaltimore", "https://www.instagram.com/dogtrainingelitebaltimore/"),
     (["central-maryland", "howard-county", "howard-and-anne-arundel-county"], "https://www.facebook.com/dogtrainingelitecentralmaryland", ""),

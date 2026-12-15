@@ -13,7 +13,6 @@ $parts = array(
     'main-open',
     'hero',
     'gallery-photos',
-    'instagram-feed',
     'get-your-free-assessment',
     'about-dog-training-elite',
     'educate-empower-elevate-elite',

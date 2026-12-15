@@ -317,6 +317,184 @@ function dte_leave_review_strip_chat( $html ) {
 	return $html;
 }
 
+/**
+ * First matching HTML element including its opening and closing tags.
+ * Bounded string scan — not a full-document regex.
+ *
+ * @param string $html Page HTML.
+ * @param string $tag  Tag name (e.g. header).
+ * @return string
+ */
+function dte_leave_review_extract_tag( $html, $tag ) {
+	$tag = strtolower( trim( (string) $tag ) );
+	if ( $tag === '' || ! is_string( $html ) || $html === '' ) {
+		return '';
+	}
+
+	$open_pat = '<' . $tag . '\b';
+	$at       = stripos( $html, $open_pat );
+	if ( false === $at ) {
+		return '';
+	}
+
+	$gt = strpos( $html, '>', $at );
+	if ( false === $gt ) {
+		return '';
+	}
+
+	$close     = '</' . $tag . '>';
+	$depth     = 1;
+	$pos       = $gt + 1;
+	$len       = strlen( $html );
+	$guard     = 0;
+	$max_scan  = min( $len, $at + 250000 );
+
+	while ( $pos < $max_scan && $depth > 0 && $guard < 5000 ) {
+		++$guard;
+		$next_open  = stripos( $html, $open_pat, $pos );
+		$next_close = stripos( $html, $close, $pos );
+		if ( false === $next_close || $next_close >= $max_scan ) {
+			return '';
+		}
+		if ( false !== $next_open && $next_open < $next_close && $next_open < $max_scan ) {
+			++$depth;
+			$pos = $next_open + strlen( $open_pat );
+			continue;
+		}
+		--$depth;
+		if ( 0 === $depth ) {
+			return substr( $html, $at, $next_close + strlen( $close ) - $at );
+		}
+		$pos = $next_close + strlen( $close );
+	}
+
+	return '';
+}
+
+/**
+ * Swap national leave-a-review chrome for this studio's home header + title.
+ *
+ * @param string                    $html     Page HTML.
+ * @param array<string,mixed>|null  $location Location row.
+ * @return string
+ */
+function dte_leave_review_adopt_location_chrome( $html, $location ) {
+	if ( ! is_string( $html ) || $html === '' || ! is_array( $location ) ) {
+		return $html;
+	}
+
+	$home = '';
+	if ( function_exists( 'dte_location_home_shell' ) ) {
+		$home = dte_location_home_shell( $location );
+	}
+	if ( is_string( $home ) && $home !== '' ) {
+		$home_header = dte_leave_review_extract_tag( $home, 'header' );
+		$page_header = dte_leave_review_extract_tag( $html, 'header' );
+		if ( $home_header !== '' && $page_header !== '' && $home_header !== $page_header ) {
+			$at = stripos( $html, '<header' );
+			if ( false !== $at ) {
+				$html = substr( $html, 0, $at ) . $home_header . substr( $html, $at + strlen( $page_header ) );
+			}
+		}
+	}
+
+	$place = '';
+	if ( function_exists( 'dte_location_public_place' ) ) {
+		$place = trim( (string) dte_location_public_place( $location ) );
+	}
+	if ( $place === '' && ! empty( $location['city'] ) ) {
+		$place = trim( (string) $location['city'] );
+	}
+	if ( $place !== '' && function_exists( 'dte_location_retitle_document' ) ) {
+		$html = dte_location_retitle_document( $html, 'Leave a Review | Dog Training in ' . $place );
+	}
+
+	return is_string( $html ) ? $html : '';
+}
+
+/**
+ * Thumbs-down form markup: studio lead form, else contact CTA.
+ *
+ * @param array<string,mixed>|null $location Location row.
+ * @return string
+ */
+function dte_leave_review_form_markup( $location ) {
+	$form = '';
+	if ( is_array( $location ) && function_exists( 'dte_location_lead_form_markup' ) ) {
+		$form = trim( (string) dte_location_lead_form_markup( $location ) );
+	}
+	// Leave-a-review feedback still needs a form when the widget flag is off
+	// but a snippet exists on the location row.
+	if ( $form === '' && is_array( $location ) && ! empty( $location['lead_form_snippet'] ) && function_exists( 'dte_location_normalize_lead_form_snippet' ) ) {
+		$normalized = dte_location_normalize_lead_form_snippet( $location['lead_form_snippet'] );
+		if ( ! is_wp_error( $normalized ) ) {
+			$form = trim( (string) $normalized );
+		}
+	}
+	if ( $form !== '' ) {
+		return '<div class="dte-vendasta-form dte-leave-review-vendasta">' . $form . '</div>';
+	}
+
+	$contact = '/contact';
+	$phone   = '';
+	if ( is_array( $location ) ) {
+		if ( function_exists( 'dte_location_public_slug' ) ) {
+			$slug = dte_location_public_slug( $location );
+			if ( $slug !== '' ) {
+				$contact = '/' . $slug . '/contact';
+			}
+		}
+		$phone = preg_replace( '/\D+/', '', (string) ( $location['phone'] ?? '' ) );
+	}
+
+	$bits = '<p class="text-center"><a class="btn btn-primary" href="' . esc_url( $contact ) . '">Contact this location</a></p>';
+	if ( is_string( $phone ) && strlen( $phone ) >= 10 ) {
+		$bits .= '<p class="text-center mb-0"><a href="' . esc_url( 'tel:' . $phone ) . '">Call ' . esc_html( $phone ) . '</a></p>';
+	}
+
+	return $bits;
+}
+
+/**
+ * Refill an emptied thumbs-down form slot (second strip pass used to clear it).
+ *
+ * @param string                   $html     Page HTML.
+ * @param array<string,mixed>|null $location Location row.
+ * @return string
+ */
+function dte_leave_review_ensure_form( $html, $location ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+
+	$needle = 'dte-leave-review-form';
+	$at     = strpos( $html, $needle );
+	if ( false === $at || ! function_exists( 'dte_html_div_span' ) ) {
+		return $html;
+	}
+
+	$open = strrpos( substr( $html, 0, $at ), '<div' );
+	if ( false === $open ) {
+		return $html;
+	}
+
+	$span = dte_html_div_span( $html, $open );
+	if ( ! $span ) {
+		return $html;
+	}
+
+	$inner = trim( substr( $html, $span[0], $span[1] - $span[0] ) );
+	if ( $inner !== '' && false !== strpos( $inner, 'data-crm-form-widget' ) ) {
+		return $html;
+	}
+	if ( $inner !== '' && false !== strpos( $inner, 'Contact this location' ) ) {
+		return $html;
+	}
+
+	$form = dte_leave_review_form_markup( $location );
+	return substr( $html, 0, $span[0] ) . $form . substr( $html, $span[1] );
+}
+
 function dte_leave_review_thumbs_html( $location ) {
 	$place    = dte_leave_review_place_name( $location );
 	$targets  = dte_leave_review_targets( $location );
@@ -333,20 +511,7 @@ function dte_leave_review_thumbs_html( $location ) {
 		$badges = '<div class="col-12"><p class="text-center">Thank you. A team member can help you leave a review.</p></div>';
 	}
 
-	$form = '';
-	if ( is_array( $location ) && function_exists( 'dte_location_lead_form_markup' ) ) {
-		$form = dte_location_lead_form_markup( $location );
-	}
-	if ( $form === '' ) {
-		$contact = '/contact';
-		if ( is_array( $location ) && function_exists( 'dte_location_public_slug' ) ) {
-			$slug = dte_location_public_slug( $location );
-			if ( $slug !== '' ) {
-				$contact = '/' . $slug . '/contact';
-			}
-		}
-		$form = '<p class="text-center"><a class="btn btn-primary" href="' . esc_url( $contact ) . '">Contact this location</a></p>';
-	}
+	$form = dte_leave_review_form_markup( $location );
 
 	$css = '<style id="dte-leave-review-css">'
 		. '.wi-leave-a-review-thumbs{margin:1.5rem 0;position:relative;z-index:30;pointer-events:auto}'
@@ -403,13 +568,6 @@ function dte_apply_leave_review_gate( $html, $path ) {
 		return $html;
 	}
 
-	$html = dte_leave_review_strip_chat( $html );
-
-	// Idempotent: location-pages + reviews both call this; do not inject twice.
-	if ( strpos( $html, 'data-dte-leave-review=' ) !== false || strpos( $html, 'wi-leave-a-review-thumbs' ) !== false ) {
-		return $html;
-	}
-
 	$location = null;
 	if ( function_exists( 'dte_match_location_prefix' ) ) {
 		$match = dte_match_location_prefix( $path );
@@ -417,6 +575,18 @@ function dte_apply_leave_review_gate( $html, $path ) {
 			$location = $match['location'];
 		}
 	}
+
+	if ( is_array( $location ) ) {
+		$html = dte_leave_review_adopt_location_chrome( $html, $location );
+	}
+
+	// Idempotent repair path: location-pages + reviews both call this.
+	// Do not strip again here — a second strip emptied the thumbs-down form.
+	if ( strpos( $html, 'data-dte-leave-review=' ) !== false || strpos( $html, 'wi-leave-a-review-thumbs' ) !== false ) {
+		return dte_leave_review_ensure_form( $html, $location );
+	}
+
+	$html = dte_leave_review_strip_chat( $html );
 
 	$widget = dte_leave_review_thumbs_html( $location );
 

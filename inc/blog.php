@@ -29,11 +29,15 @@ function dte_blog_query_value($key) {
 }
 
 function dte_blog_requested_page() {
-    if (!isset($_GET['p'])) {
-        return 1;
+    // Use ?bp= for list pagination — ?p= collides with WordPress post ID.
+    if (isset($_GET['bp'])) {
+        return max(1, (int) $_GET['bp']);
+    }
+    if (isset($_GET['p']) && !isset($_GET['post'])) {
+        return max(1, (int) $_GET['p']);
     }
 
-    return max(1, (int) $_GET['p']);
+    return 1;
 }
 
 function dte_blog_location_match($path = '') {
@@ -70,7 +74,7 @@ function dte_blog_list_href($page, $category, $hash = false) {
         $args['category'] = $category;
     }
     if ($page > 1) {
-        $args['p'] = $page;
+        $args['bp'] = $page;
     }
 
     $url = dte_blog_base_path();
@@ -1145,13 +1149,13 @@ function dte_blog_archive_urls($location, $page) {
         $public = function_exists('dte_location_public_slug') ? dte_location_public_slug($location) : '';
         $stored = function_exists('dte_location_slug') ? dte_location_slug($location['path']) : '';
         if ($public !== '') {
-            $urls[] = 'https://dogtrainingelite.com/' . rawurlencode($public) . '/blog?p=' . $page;
+            $urls[] = 'https://dogtrainingelite.com/' . rawurlencode($public) . '/blog?bp=' . $page;
         }
         if ($stored !== '' && $stored !== $public) {
-            $urls[] = 'https://dogtrainingelite.com/' . rawurlencode($stored) . '/blog?p=' . $page;
+            $urls[] = 'https://dogtrainingelite.com/' . rawurlencode($stored) . '/blog?bp=' . $page;
         }
     } else {
-        $urls[] = 'https://dogtrainingelite.com/blog?p=' . $page;
+        $urls[] = 'https://dogtrainingelite.com/blog?bp=' . $page;
     }
 
     return array_values(array_unique($urls));
@@ -1266,22 +1270,28 @@ function dte_render_dynamic_blog($html) {
     }
 
     $page = dte_blog_requested_page();
-    $mirror_archive = $match || !dte_blog_has_dte_posts();
+
+    // Location blogs: apply WP list before any mirror-archive redirect (that
+    // redirect was forcing page 2–10 back to page 1).
+    if ($match) {
+        if (function_exists('dte_blog_apply_assigned_list') && dte_blog_location_list_is_assigned($match['location'])) {
+            return dte_blog_apply_assigned_list($html, $match['location']);
+        }
+        if (strpos($html, 'id="blog-posts"') !== false && dte_blog_has_dte_posts()) {
+            return dte_apply_blog_list($html, dte_blog_query_value('category'), $page);
+        }
+        return $html;
+    }
+
+    $mirror_archive = !dte_blog_has_dte_posts();
     if ($slug === '' && $page > 1 && $mirror_archive && strpos($html, 'id="blog-posts"') !== false) {
-        $archive = dte_blog_finish_archive(dte_blog_archive_document($match ? $match['location'] : null, $page, $html));
+        $archive = dte_blog_finish_archive(dte_blog_archive_document(null, $page, $html));
         if ($archive !== '') {
             return $archive;
         }
 
         wp_redirect(home_url(dte_blog_list_href(0, dte_blog_query_value('category'))), 302);
         exit;
-    }
-
-    if ($match) {
-        if (function_exists('dte_blog_apply_assigned_list') && dte_blog_location_list_is_assigned($match['location'])) {
-            return dte_blog_apply_assigned_list($html, $match['location']);
-        }
-        return $html;
     }
 
     if (strpos($html, 'id="blog-posts"') === false) {

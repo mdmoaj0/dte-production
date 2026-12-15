@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const DTE_TEAM_DB = '1';
+const DTE_TEAM_DB = '2';
 
 add_action( 'init', 'dte_team_install' );
 add_action( 'admin_menu', 'dte_team_admin_menu' );
@@ -48,13 +48,21 @@ function dte_team_install() {
 		photo varchar(500) NOT NULL DEFAULT '',
 		photo_webp varchar(500) NOT NULL DEFAULT '',
 		bio longtext NOT NULL,
+		is_active tinyint(1) NOT NULL DEFAULT 1,
+		pages longtext NOT NULL,
 		menu_order int(11) NOT NULL DEFAULT 0,
 		PRIMARY KEY  (id),
-		KEY menu_order (menu_order)
+		KEY menu_order (menu_order),
+		KEY is_active (is_active)
 	) {$charset};";
 
 	dbDelta( $sql );
-	update_option( 'dte_team_db_version', DTE_TEAM_DB );
+	dte_team_ensure_schema();
+
+	if ( get_option( 'dte_team_db_version' ) !== DTE_TEAM_DB ) {
+		dte_team_migrate_to_v2();
+		update_option( 'dte_team_db_version', DTE_TEAM_DB );
+	}
 
 	if ( get_option( 'dte_team_seeded' ) ) {
 		return;
@@ -71,6 +79,67 @@ function dte_team_install() {
 	}
 
 	update_option( 'dte_team_seeded', 1 );
+}
+
+/**
+ * Add status/pages columns on existing installs without wiping rows.
+ */
+function dte_team_ensure_schema() {
+	global $wpdb;
+
+	$table = dte_team_table();
+	$cols  = $wpdb->get_col( "DESCRIBE {$table}", 0 );
+	if ( ! is_array( $cols ) ) {
+		return;
+	}
+
+	if ( ! in_array( 'is_active', $cols, true ) ) {
+		$wpdb->query( "ALTER TABLE {$table} ADD COLUMN is_active tinyint(1) NOT NULL DEFAULT 1 AFTER bio" );
+	}
+	if ( ! in_array( 'pages', $cols, true ) ) {
+		// Nullable first so existing rows are safe on live MySQL.
+		$wpdb->query( "ALTER TABLE {$table} ADD COLUMN pages longtext NULL AFTER is_active" );
+	}
+}
+
+/**
+ * Backfill active + page assignments, then hide McKenzie Taylor once.
+ */
+function dte_team_migrate_to_v2() {
+	global $wpdb;
+
+	$table = dte_team_table();
+	$rows  = $wpdb->get_results( "SELECT id, name, photo, pages FROM {$table}", ARRAY_A );
+	if ( ! is_array( $rows ) ) {
+		return;
+	}
+
+	foreach ( $rows as $row ) {
+		$pages = dte_team_decode_pages( isset( $row['pages'] ) ? (string) $row['pages'] : '' );
+		if ( ! $pages ) {
+			$pages = dte_team_default_pages_for_photo( isset( $row['photo'] ) ? (string) $row['photo'] : '' );
+			$wpdb->update(
+				$table,
+				array( 'pages' => dte_team_encode_pages( $pages ) ),
+				array( 'id' => (int) $row['id'] ),
+				array( '%s' ),
+				array( '%d' )
+			);
+		}
+	}
+
+	if ( get_option( 'dte_team_mckenzie_deactivated' ) ) {
+		return;
+	}
+
+	$wpdb->query(
+		$wpdb->prepare(
+			"UPDATE {$table} SET is_active = 0 WHERE name LIKE %s OR name LIKE %s",
+			'McKenzie Taylor%',
+			'%McKenzie Taylor%'
+		)
+	);
+	update_option( 'dte_team_mckenzie_deactivated', 1 );
 }
 
 /**
@@ -132,6 +201,7 @@ function dte_team_admin_assets( $hook ) {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'dte_team' ),
 			'items'   => dte_get_team(),
+			'pages'   => dte_team_page_catalog(),
 		)
 	);
 }
@@ -149,7 +219,7 @@ function dte_team_admin_page() {
 			<div>
 				<p class="dte-kicker"><?php esc_html_e( 'Management', 'dogtrainingelite' ); ?></p>
 				<h1><?php esc_html_e( 'Team', 'dogtrainingelite' ); ?></h1>
-				<p class="dte-lead"><?php esc_html_e( 'Trainers shown on the Meet the Trainers page. Each person has a photo, title, and bio.', 'dogtrainingelite' ); ?></p>
+				<p class="dte-lead"><?php esc_html_e( 'Trainers for Meet the Trainers. Set active status and which live pages each person appears on. Inactive trainers stay in this list but are hidden on the site.', 'dogtrainingelite' ); ?></p>
 			</div>
 			<div class="dte-top-actions">
 				<button type="button" class="dte-btn dte-btn-ghost" id="dte-export"><?php esc_html_e( 'Export CSV', 'dogtrainingelite' ); ?></button>
@@ -161,7 +231,7 @@ function dte_team_admin_page() {
 			<input type="file" id="dte-csv" accept=".csv,text/csv" hidden>
 			<div>
 				<strong><?php esc_html_e( 'Upload a CSV', 'dogtrainingelite' ); ?></strong>
-				<p><?php esc_html_e( 'Columns: name, title, photo, bio. A matching name and title updates that trainer. Separate bio paragraphs with a blank line.', 'dogtrainingelite' ); ?></p>
+				<p><?php esc_html_e( 'Columns: name, title, photo, bio, active, pages. Pages is a pipe-separated list of page keys (national or location slug). Matching name and title updates that trainer.', 'dogtrainingelite' ); ?></p>
 			</div>
 			<button type="button" class="dte-btn dte-btn-ghost" id="dte-browse"><?php esc_html_e( 'Choose file', 'dogtrainingelite' ); ?></button>
 		</section>
@@ -173,9 +243,25 @@ function dte_team_admin_page() {
 				</label>
 				<label class="dte-search">
 					<span class="screen-reader-text"><?php esc_html_e( 'Search trainers', 'dogtrainingelite' ); ?></span>
-					<input type="search" id="dte-search" placeholder="<?php esc_attr_e( 'Search by name, title, or bio', 'dogtrainingelite' ); ?>">
+					<input type="search" id="dte-search" placeholder="<?php esc_attr_e( 'Search by name, title, bio, or page', 'dogtrainingelite' ); ?>">
+				</label>
+				<label class="dte-filter">
+					<span class="screen-reader-text"><?php esc_html_e( 'Filter by status', 'dogtrainingelite' ); ?></span>
+					<select id="dte-filter-status">
+						<option value="all"><?php esc_html_e( 'All statuses', 'dogtrainingelite' ); ?></option>
+						<option value="active"><?php esc_html_e( 'Active only', 'dogtrainingelite' ); ?></option>
+						<option value="inactive"><?php esc_html_e( 'Inactive only', 'dogtrainingelite' ); ?></option>
+					</select>
+				</label>
+				<label class="dte-filter">
+					<span class="screen-reader-text"><?php esc_html_e( 'Filter by page', 'dogtrainingelite' ); ?></span>
+					<select id="dte-filter-page">
+						<option value="all"><?php esc_html_e( 'All pages', 'dogtrainingelite' ); ?></option>
+					</select>
 				</label>
 				<div class="dte-bulk">
+					<button type="button" class="dte-btn dte-btn-ghost" id="dte-activate-selected" disabled><?php esc_html_e( 'Activate selected', 'dogtrainingelite' ); ?></button>
+					<button type="button" class="dte-btn dte-btn-ghost" id="dte-deactivate-selected" disabled><?php esc_html_e( 'Deactivate selected', 'dogtrainingelite' ); ?></button>
 					<button type="button" class="dte-btn dte-btn-ghost" id="dte-delete-selected" disabled><?php esc_html_e( 'Delete selected', 'dogtrainingelite' ); ?></button>
 					<button type="button" class="dte-btn dte-btn-danger" id="dte-delete-all"><?php esc_html_e( 'Delete all', 'dogtrainingelite' ); ?></button>
 				</div>
@@ -189,6 +275,8 @@ function dte_team_admin_page() {
 							<th><?php esc_html_e( 'Photo', 'dogtrainingelite' ); ?></th>
 							<th><?php esc_html_e( 'Name', 'dogtrainingelite' ); ?></th>
 							<th><?php esc_html_e( 'Title', 'dogtrainingelite' ); ?></th>
+							<th><?php esc_html_e( 'Status', 'dogtrainingelite' ); ?></th>
+							<th><?php esc_html_e( 'Pages', 'dogtrainingelite' ); ?></th>
 							<th><?php esc_html_e( 'Bio', 'dogtrainingelite' ); ?></th>
 							<th></th>
 						</tr>
@@ -200,7 +288,7 @@ function dte_team_admin_page() {
 		</section>
 
 		<div class="dte-modal" id="dte-modal" hidden>
-			<div class="dte-dialog" role="dialog" aria-modal="true" aria-labelledby="dte-modal-title">
+			<div class="dte-dialog dte-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="dte-modal-title">
 				<header>
 					<h2 id="dte-modal-title"><?php esc_html_e( 'Add trainer', 'dogtrainingelite' ); ?></h2>
 					<button type="button" class="dte-icon" id="dte-close" aria-label="<?php esc_attr_e( 'Close', 'dogtrainingelite' ); ?>">&times;</button>
@@ -215,12 +303,27 @@ function dte_team_admin_page() {
 						<span><?php esc_html_e( 'Title', 'dogtrainingelite' ); ?></span>
 						<input type="text" id="dte-title" placeholder="Owner &amp; Trainer - DTE Arizona">
 					</label>
+					<label class="dte-toggle-row" for="dte-active">
+						<input type="checkbox" id="dte-active" checked>
+						<span><?php esc_html_e( 'Active on assigned pages', 'dogtrainingelite' ); ?></span>
+					</label>
 					<div class="dte-images">
 						<div class="dte-image">
 							<span><?php esc_html_e( 'Photo', 'dogtrainingelite' ); ?></span>
 							<button type="button" class="dte-image-btn" data-input="dte-photo"><?php esc_html_e( 'Choose image', 'dogtrainingelite' ); ?></button>
 							<input type="hidden" id="dte-photo" value="">
 						</div>
+					</div>
+					<div class="dte-pages-field">
+						<div class="dte-pages-head">
+							<span><?php esc_html_e( 'Show on pages', 'dogtrainingelite' ); ?></span>
+							<div class="dte-pages-actions">
+								<button type="button" class="dte-link" id="dte-pages-all"><?php esc_html_e( 'Assign all live pages', 'dogtrainingelite' ); ?></button>
+								<button type="button" class="dte-link" id="dte-pages-none"><?php esc_html_e( 'Clear', 'dogtrainingelite' ); ?></button>
+							</div>
+						</div>
+						<p class="dte-help"><?php esc_html_e( 'National controls who appears on /about/meet-trainers. Location checkboxes record where the trainer belongs. Deactivating a trainer hides them on national and removes their card from any location Meet the Trainers page.', 'dogtrainingelite' ); ?></p>
+						<div class="dte-pages-list" id="dte-pages-list"></div>
 					</div>
 					<label>
 						<span><?php esc_html_e( 'Bio', 'dogtrainingelite' ); ?></span>
@@ -299,6 +402,32 @@ function dte_team_ajax() {
 		);
 	}
 
+	if ( 'set_active' === $op ) {
+		$ids    = isset( $_POST['ids'] ) ? json_decode( wp_unslash( $_POST['ids'] ), true ) : array();
+		$ids    = is_array( $ids ) ? array_values( array_filter( array_map( 'intval', $ids ) ) ) : array();
+		$active = ! empty( $_POST['active'] );
+		if ( ! $ids ) {
+			wp_send_json_error( array( 'message' => __( 'Select at least one trainer.', 'dogtrainingelite' ) ), 400 );
+		}
+		$changed = dte_team_set_active( $ids, $active );
+		wp_send_json_success(
+			array(
+				'team'    => dte_get_team(),
+				'message' => $active
+					? sprintf(
+						/* translators: %d: number updated */
+						_n( '%d trainer activated.', '%d trainers activated.', $changed, 'dogtrainingelite' ),
+						$changed
+					)
+					: sprintf(
+						/* translators: %d: number updated */
+						_n( '%d trainer deactivated.', '%d trainers deactivated.', $changed, 'dogtrainingelite' ),
+						$changed
+					),
+			)
+		);
+	}
+
 	if ( 'delete_selected' === $op ) {
 		$ids = isset( $_POST['ids'] ) ? json_decode( wp_unslash( $_POST['ids'] ), true ) : array();
 		$ids = is_array( $ids ) ? array_values( array_filter( array_map( 'intval', $ids ) ) ) : array();
@@ -357,10 +486,13 @@ function dte_team_ajax() {
 /**
  * Trainers in page order.
  *
+ * @param array<string, mixed> $args Optional. active_only, page.
  * @return array<int, array<string, mixed>>
  */
-function dte_get_team() {
+function dte_get_team( $args = array() ) {
 	global $wpdb;
+
+	dte_team_ensure_schema();
 
 	$table = dte_team_table();
 	$rows  = $wpdb->get_results( "SELECT * FROM {$table} ORDER BY menu_order ASC, id ASC", ARRAY_A );
@@ -368,19 +500,46 @@ function dte_get_team() {
 		return array();
 	}
 
+	$active_only = ! empty( $args['active_only'] );
+	$page_key    = isset( $args['page'] ) ? sanitize_key( (string) $args['page'] ) : '';
+
 	$items = array();
 	foreach ( $rows as $row ) {
-		$items[] = array(
-			'id'         => (int) $row['id'],
-			'name'       => (string) $row['name'],
-			'title'      => (string) $row['title'],
-			'photo'      => (string) $row['photo'],
-			'photo_webp' => (string) $row['photo_webp'],
-			'bio'        => dte_team_bio_text( (string) $row['bio'] ),
-		);
+		$item = dte_team_format_row( $row );
+		if ( $active_only && empty( $item['active'] ) ) {
+			continue;
+		}
+		if ( '' !== $page_key && ! in_array( $page_key, $item['pages'], true ) ) {
+			continue;
+		}
+		$items[] = $item;
 	}
 
 	return $items;
+}
+
+/**
+ * Normalize one DB row for admin/JS.
+ *
+ * @param array<string, mixed> $row DB row.
+ * @return array<string, mixed>
+ */
+function dte_team_format_row( $row ) {
+	$pages = dte_team_decode_pages( isset( $row['pages'] ) ? (string) $row['pages'] : '' );
+	if ( ! $pages ) {
+		$pages = dte_team_default_pages_for_photo( isset( $row['photo'] ) ? (string) $row['photo'] : '' );
+	}
+
+	return array(
+		'id'         => (int) $row['id'],
+		'name'       => (string) $row['name'],
+		'title'      => (string) $row['title'],
+		'photo'      => (string) $row['photo'],
+		'photo_webp' => (string) $row['photo_webp'],
+		'bio'        => dte_team_bio_text( (string) $row['bio'] ),
+		'active'     => ! isset( $row['is_active'] ) || (int) $row['is_active'] === 1,
+		'pages'      => $pages,
+	);
 }
 
 /**
@@ -405,8 +564,10 @@ function dte_team_save( $raw ) {
 		'photo'      => $clean['photo'],
 		'photo_webp' => $clean['photo_webp'],
 		'bio'        => $clean['bio'],
+		'is_active'  => $clean['is_active'],
+		'pages'      => $clean['pages'],
 	);
-	$format = array( '%s', '%s', '%s', '%s', '%s' );
+	$format = array( '%s', '%s', '%s', '%s', '%s', '%d', '%s' );
 
 	if ( $id > 0 ) {
 		$exists = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE id = %d", $id ) );
@@ -418,7 +579,7 @@ function dte_team_save( $raw ) {
 	}
 
 	$data['menu_order'] = (int) $wpdb->get_var( "SELECT MAX(menu_order) FROM {$table}" ) + 1;
-	$wpdb->insert( $table, $data, array( '%s', '%s', '%s', '%s', '%s', '%d' ) );
+	$wpdb->insert( $table, $data, array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%d' ) );
 
 	return (int) $wpdb->insert_id;
 }
@@ -441,12 +602,32 @@ function dte_team_sanitize( $raw ) {
 		$webp = dte_team_webp_from_photo( $photo );
 	}
 
+	$active = 1;
+	if ( array_key_exists( 'active', $raw ) ) {
+		$active = empty( $raw['active'] ) || '0' === (string) $raw['active'] || 'false' === strtolower( (string) $raw['active'] ) ? 0 : 1;
+	} elseif ( array_key_exists( 'is_active', $raw ) ) {
+		$active = empty( $raw['is_active'] ) || '0' === (string) $raw['is_active'] ? 0 : 1;
+	}
+
+	$pages = array();
+	if ( isset( $raw['pages'] ) ) {
+		if ( is_array( $raw['pages'] ) ) {
+			$pages = dte_team_normalize_pages( $raw['pages'] );
+		} else {
+			$pages = dte_team_normalize_pages( preg_split( '/[|,]/', (string) $raw['pages'] ) );
+		}
+	} else {
+		$pages = dte_team_default_pages_for_photo( $photo );
+	}
+
 	return array(
 		'name'       => $name,
 		'title'      => isset( $raw['title'] ) ? sanitize_text_field( (string) $raw['title'] ) : '',
 		'photo'      => $photo,
 		'photo_webp' => $webp,
 		'bio'        => dte_team_bio_html( isset( $raw['bio'] ) ? (string) $raw['bio'] : '' ),
+		'is_active'  => $active,
+		'pages'      => dte_team_encode_pages( $pages ),
 	);
 }
 
@@ -525,6 +706,28 @@ function dte_team_delete( $id ) {
 }
 
 /**
+ * Activate or deactivate trainers.
+ *
+ * @param array<int, int> $ids    Row ids.
+ * @param bool            $active Active state.
+ * @return int
+ */
+function dte_team_set_active( $ids, $active ) {
+	global $wpdb;
+
+	$ids = array_values( array_filter( array_map( 'intval', $ids ) ) );
+	if ( ! $ids ) {
+		return 0;
+	}
+
+	$table = dte_team_table();
+	$in    = implode( ',', $ids );
+	$flag  = $active ? 1 : 0;
+
+	return (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET is_active = %d WHERE id IN ({$in})", $flag ) );
+}
+
+/**
  * Remove selected trainers, or every trainer.
  *
  * @param array<int, int> $ids Row ids.
@@ -596,8 +799,10 @@ function dte_team_import_rows( $rows ) {
 			'photo'      => $clean['photo'],
 			'photo_webp' => $clean['photo_webp'],
 			'bio'        => $clean['bio'],
+			'is_active'  => $clean['is_active'],
+			'pages'      => $clean['pages'],
 		);
-		$format = array( '%s', '%s', '%s', '%s', '%s' );
+		$format = array( '%s', '%s', '%s', '%s', '%s', '%d', '%s' );
 
 		if ( $match ) {
 			$wpdb->update( $table, $data, array( 'id' => $match ), $format, array( '%d' ) );
@@ -606,7 +811,7 @@ function dte_team_import_rows( $rows ) {
 		}
 
 		$data['menu_order'] = (int) $wpdb->get_var( "SELECT MAX(menu_order) FROM {$table}" ) + 1;
-		$wpdb->insert( $table, $data, array( '%s', '%s', '%s', '%s', '%s', '%d' ) );
+		$wpdb->insert( $table, $data, array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%d' ) );
 		++$added;
 	}
 
@@ -687,6 +892,245 @@ function dte_team_extract_members( $html ) {
 }
 
 /**
+ * Names already printed on the trainer card row.
+ *
+ * @param string $html Page HTML.
+ * @return array<int, string>
+ */
+function dte_team_names_on_page( $html ) {
+	$open = '<div class="row justify-content-center wi-team-cards-1">';
+	$at   = strpos( $html, $open );
+	if ( false === $at || ! function_exists( 'dte_html_div_span' ) ) {
+		return array();
+	}
+	$span = dte_html_div_span( $html, $at );
+	if ( ! $span ) {
+		return array();
+	}
+	$cards = substr( $html, $span[0], $span[1] - $span[0] );
+	if ( ! preg_match_all( '#<div class="h6 text-primary mb-1">\s*(.*?)\s*</div>#s', $cards, $matches ) ) {
+		return array();
+	}
+
+	$names = array();
+	foreach ( $matches[1] as $name ) {
+		$name = html_entity_decode( trim( wp_strip_all_tags( (string) $name ) ), ENT_QUOTES, 'UTF-8' );
+		if ( '' !== $name ) {
+			$names[] = $name;
+		}
+	}
+
+	return array_values( array_unique( $names ) );
+}
+
+/**
+ * Team rows for the names already on this page.
+ *
+ * @param array<int, string> $names Trainer names.
+ * @return array<int, array<string, mixed>>
+ */
+function dte_team_rows_named( $names ) {
+	global $wpdb;
+
+	$names = array_values( array_unique( array_filter( array_map( 'strval', $names ) ) ) );
+	if ( ! $names ) {
+		return array();
+	}
+
+	$table = dte_team_table();
+	$in    = implode( ',', array_fill( 0, count( $names ), '%s' ) );
+	$sql   = $wpdb->prepare( "SELECT * FROM {$table} WHERE name IN ({$in}) ORDER BY menu_order ASC, id ASC", $names );
+	$rows  = $wpdb->get_results( $sql, ARRAY_A );
+
+	return is_array( $rows ) ? $rows : array();
+}
+
+/**
+ * Update titles and bios for people already on a location meet-trainers page.
+ *
+ * Does not replace the card list.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_apply_team_location_bios( $html ) {
+	$names = dte_team_names_on_page( $html );
+	if ( ! $names ) {
+		return $html;
+	}
+
+	$grouped = array();
+	foreach ( dte_team_rows_named( $names ) as $row ) {
+		$grouped[ (string) $row['name'] ][] = $row;
+	}
+
+	foreach ( $names as $name ) {
+		if ( empty( $grouped[ $name ] ) ) {
+			continue;
+		}
+		$rows   = $grouped[ $name ];
+		$picked = $rows[0];
+		if ( count( $rows ) > 1 ) {
+			foreach ( $rows as $row ) {
+				$photo = (string) $row['photo'];
+				if ( '' !== $photo && false !== strpos( $html, $photo ) ) {
+					$picked = $row;
+					break;
+				}
+			}
+		}
+		$html = dte_team_patch_person( $html, $picked );
+	}
+
+	return $html;
+}
+
+/**
+ * Swap one trainer's title and bio copy in the existing markup.
+ *
+ * @param string               $html Page HTML.
+ * @param array<string, mixed> $row  Team row.
+ * @return string
+ */
+function dte_team_patch_person( $html, $row ) {
+	$name  = (string) $row['name'];
+	$title = (string) $row['title'];
+	$bio   = dte_team_bio_html( (string) $row['bio'] );
+	$at    = 0;
+	$mark  = '<div class="h6 text-primary mb-1">';
+
+	while ( false !== ( $at = strpos( $html, $mark, $at ) ) ) {
+		$end = strpos( $html, '</div>', $at );
+		if ( false === $end ) {
+			break;
+		}
+		$label = html_entity_decode( trim( wp_strip_all_tags( substr( $html, $at, $end - $at ) ) ), ENT_QUOTES, 'UTF-8' );
+		if ( $label !== $name ) {
+			$at = $end + 6;
+			continue;
+		}
+
+		$html = dte_team_replace_title_div(
+			$html,
+			'<div class="h6 sub text-quaternary title">',
+			$end + 6,
+			800,
+			$title,
+			true
+		);
+
+		$window = substr( $html, $at, 1200 );
+		if ( preg_match( '/data-src="#([^"]+)"/', $window, $src ) ) {
+			$html = dte_team_patch_bio_popup( $html, $src[1], $title, $bio );
+		}
+
+		break;
+	}
+
+	return $html;
+}
+
+/**
+ * Replace the inner title of the first matching heading in a bounded window.
+ *
+ * @param string $html       Page HTML.
+ * @param string $open       Opening div tag.
+ * @param int    $from       Search start.
+ * @param int    $limit      Max bytes to search.
+ * @param string $title      New title.
+ * @param bool   $keep_after Keep a trailing <br> or " | " suffix.
+ * @return string
+ */
+function dte_team_replace_title_div( $html, $open, $from, $limit, $title, $keep_after ) {
+	$window = substr( $html, $from, $limit );
+	$at     = strpos( $window, $open );
+	if ( false === $at ) {
+		return $html;
+	}
+	$abs   = $from + $at;
+	$inner = strpos( $html, '>', $abs );
+	$close = strpos( $html, '</div>', $inner );
+	if ( false === $inner || false === $close ) {
+		return $html;
+	}
+	++$inner;
+	$current = substr( $html, $inner, $close - $inner );
+	$suffix  = '';
+	if ( $keep_after ) {
+		$br = stripos( $current, '<br' );
+		if ( false !== $br ) {
+			$suffix = substr( $current, $br );
+		} else {
+			$pipe = strpos( $current, ' | ' );
+			if ( false !== $pipe ) {
+				$suffix = substr( $current, $pipe );
+			}
+		}
+	}
+	$prefix = ( '' === $suffix ) ? ' ' : '';
+	$new    = $prefix . esc_html( $title ) . ( '' !== $suffix ? $suffix : ' ' );
+
+	return substr( $html, 0, $inner ) . $new . substr( $html, $close );
+}
+
+/**
+ * Replace the bio popup title and paragraphs for one trainer.
+ *
+ * @param string $html  Page HTML.
+ * @param string $bio_id Popup id without #.
+ * @param string $title New title.
+ * @param string $bio   Bio HTML.
+ * @return string
+ */
+function dte_team_patch_bio_popup( $html, $bio_id, $title, $bio ) {
+	$needle = 'id="' . $bio_id . '"';
+	$pos    = 0;
+	while ( false !== ( $pos = strpos( $html, $needle, $pos ) ) ) {
+		$look = substr( $html, max( 0, $pos - 90 ), 110 );
+		if ( false === strpos( $look, 'wi-team-cards-bio' ) ) {
+			$pos += strlen( $needle );
+			continue;
+		}
+		$open = strrpos( substr( $html, 0, $pos ), '<div class="wi-team-cards-bio' );
+		if ( false === $open || ! function_exists( 'dte_html_div_span' ) ) {
+			return $html;
+		}
+		$span = dte_html_div_span( $html, $open );
+		if ( ! $span ) {
+			return $html;
+		}
+
+		$block = substr( $html, $open, $span[1] + 6 - $open );
+		$block = dte_team_replace_title_div(
+			$block,
+			'<div class="h5 sub text-primary mb-5 text-lg-start text-center">',
+			0,
+			strlen( $block ),
+			$title,
+			true
+		);
+
+		$content_at = strpos( $block, '<div class="content' );
+		if ( false !== $content_at ) {
+			$content_span = dte_html_div_span( $block, $content_at );
+			if ( $content_span ) {
+				$block = substr( $block, 0, $content_span[0] ) . $bio . substr( $block, $content_span[1] );
+			}
+		} else {
+			$p_at    = strpos( $block, '<p' );
+			$close_a = strpos( $block, 'data-fancybox-close' );
+			if ( false !== $p_at && false !== $close_a && $p_at < $close_a ) {
+				$block = substr( $block, 0, $p_at ) . $bio . ' ' . substr( $block, $close_a );
+			}
+		}
+
+		return substr( $html, 0, $open ) . $block . substr( $html, $span[1] + 6 );
+	}
+
+	return $html;
+}
+
+/**
  * Replace the trainer cards on the meet-trainers page.
  *
  * @param string $html Page HTML.
@@ -694,16 +1138,26 @@ function dte_team_extract_members( $html ) {
  * @return string
  */
 function dte_apply_team_frontend( $html, $path ) {
-	$norm = '/' . trim( (string) $path, '/' );
-	$meet = substr( $norm, -20 ) === '/about/meet-trainers';
-	if ( ! $meet || false === strpos( $html, 'wi-team-cards-1' ) ) {
+	if ( false === strpos( $html, 'wi-team-cards-1' ) ) {
 		return $html;
 	}
 
-	$members = dte_get_team();
-	if ( ! $members ) {
+	$path = '/' . trim( (string) $path, '/' );
+	if ( '/about/meet-trainers' !== $path ) {
+		if ( substr( $path, -20 ) === '/about/meet-trainers' ) {
+			$html = dte_apply_team_location_visibility( $html, $path );
+			return dte_apply_team_location_bios( $html );
+		}
+
 		return $html;
 	}
+
+	$members = dte_get_team(
+		array(
+			'active_only' => true,
+			'page'        => 'national',
+		)
+	);
 
 	$cards = '';
 	$bios  = '';
@@ -727,6 +1181,32 @@ function dte_apply_team_frontend( $html, $path ) {
 	$insert_at = $span[0] + strlen( $cards ) + strlen( '</div>' );
 
 	return substr( $html, 0, $insert_at ) . $bios . substr( $html, $insert_at );
+}
+
+/**
+ * Hide inactive trainers already printed on a location Meet the Trainers page.
+ *
+ * Does not rebuild location card lists from assignments (mirrored HTML stays source of truth).
+ *
+ * @param string $html Page HTML.
+ * @param string $path Request path.
+ * @return string
+ */
+function dte_apply_team_location_visibility( $html, $path ) {
+	unset( $path );
+
+	$hide = array();
+	foreach ( dte_get_team() as $member ) {
+		if ( empty( $member['active'] ) ) {
+			$hide[] = (string) $member['name'];
+		}
+	}
+
+	if ( ! $hide ) {
+		return $html;
+	}
+
+	return dte_team_remove_named_cards( $html, $hide );
 }
 
 /**
@@ -807,6 +1287,225 @@ function dte_team_picture_html( $member, $top = false ) {
 		$html .= '<source type="image/jpeg" srcset="' . $photo . '" /> ';
 		$style = $top ? ' style="object-position:top"' : '';
 		$html .= '<img alt="' . $alt . '" src="' . $photo . '"' . $style . ' />';
+	}
+
+	return $html;
+}
+
+/**
+ * Live pages trainers can be assigned to.
+ *
+ * @return array<int, array{key:string,label:string,path:string}>
+ */
+function dte_team_page_catalog() {
+	$pages   = array();
+	$pages[] = array(
+		'key'   => 'national',
+		'label' => __( 'National Meet the Trainers', 'dogtrainingelite' ),
+		'path'  => '/about/meet-trainers',
+	);
+
+	if ( ! function_exists( 'dte_get_locations' ) ) {
+		return $pages;
+	}
+
+	foreach ( dte_get_locations() as $location ) {
+		$status = isset( $location['publish_status'] ) ? strtolower( (string) $location['publish_status'] ) : 'published';
+		if ( 'draft' === $status ) {
+			continue;
+		}
+		$slug = function_exists( 'dte_location_slug' ) ? dte_location_slug( (string) $location['path'] ) : trim( (string) $location['path'], '/' );
+		$slug = sanitize_title( $slug );
+		if ( '' === $slug ) {
+			continue;
+		}
+		$name = trim( (string) $location['name'] );
+		if ( '' === $name ) {
+			$name = ucwords( str_replace( '-', ' ', $slug ) );
+		}
+		$pages[] = array(
+			'key'   => $slug,
+			'label' => $name,
+			'path'  => '/' . $slug . '/about/meet-trainers',
+		);
+	}
+
+	return $pages;
+}
+
+/**
+ * Page key from a request path.
+ *
+ * @param string $path Request path.
+ * @return string
+ */
+function dte_team_page_key_from_path( $path ) {
+	$path = '/' . trim( (string) $path, '/' );
+	if ( '/about/meet-trainers' === $path ) {
+		return 'national';
+	}
+	if ( preg_match( '#^/([^/]+)/about/meet-trainers$#', $path, $match ) ) {
+		return sanitize_title( $match[1] );
+	}
+
+	return '';
+}
+
+/**
+ * Default page keys inferred from a trainer photo URL.
+ *
+ * @param string $photo Photo URL.
+ * @return array<int, string>
+ */
+function dte_team_default_pages_for_photo( $photo ) {
+	$pages = array( 'national' );
+	if ( preg_match( '#/locations/([a-z0-9\-]+)/#i', (string) $photo, $match ) ) {
+		$slug = sanitize_title( $match[1] );
+		if ( '' !== $slug && 'national' !== $slug ) {
+			$pages[] = $slug;
+		}
+	}
+
+	return array_values( array_unique( $pages ) );
+}
+
+/**
+ * Normalize page keys.
+ *
+ * @param mixed $pages Raw pages.
+ * @return array<int, string>
+ */
+function dte_team_normalize_pages( $pages ) {
+	if ( ! is_array( $pages ) ) {
+		return array();
+	}
+
+	$allowed = array();
+	foreach ( dte_team_page_catalog() as $page ) {
+		$allowed[ $page['key'] ] = true;
+	}
+
+	$out = array();
+	foreach ( $pages as $page ) {
+		$key = sanitize_title( (string) $page );
+		if ( '' === $key ) {
+			continue;
+		}
+		if ( 'about-meet-trainers' === $key || 'meet-trainers' === $key ) {
+			$key = 'national';
+		}
+		if ( ! isset( $allowed[ $key ] ) && 'national' !== $key ) {
+			// Keep unknown location keys from CSV/photo so drafts still round-trip.
+			if ( ! preg_match( '/^[a-z0-9\-]+$/', $key ) ) {
+				continue;
+			}
+		}
+		$out[] = $key;
+	}
+
+	return array_values( array_unique( $out ) );
+}
+
+/**
+ * Decode pages JSON.
+ *
+ * @param string $value Stored value.
+ * @return array<int, string>
+ */
+function dte_team_decode_pages( $value ) {
+	$value = trim( (string) $value );
+	if ( '' === $value ) {
+		return array();
+	}
+	$decoded = json_decode( $value, true );
+	if ( ! is_array( $decoded ) ) {
+		return dte_team_normalize_pages( preg_split( '/[|,]/', $value ) );
+	}
+
+	return dte_team_normalize_pages( $decoded );
+}
+
+/**
+ * Encode pages JSON.
+ *
+ * @param array<int, string> $pages Page keys.
+ * @return string
+ */
+function dte_team_encode_pages( $pages ) {
+	$pages = dte_team_normalize_pages( $pages );
+	$json  = wp_json_encode( array_values( $pages ) );
+
+	return is_string( $json ) ? $json : '[]';
+}
+
+/**
+ * Remove trainer cards and bio popups by display name.
+ *
+ * @param string             $html  Page HTML.
+ * @param array<int, string> $names Names to remove.
+ * @return string
+ */
+function dte_team_remove_named_cards( $html, $names ) {
+	$names = array_values( array_unique( array_filter( array_map( 'strval', $names ) ) ) );
+	if ( ! $names || ! function_exists( 'dte_html_div_span' ) ) {
+		return $html;
+	}
+
+	$open = '<div class="row justify-content-center wi-team-cards-1">';
+	$at   = strpos( $html, $open );
+	if ( false === $at ) {
+		return $html;
+	}
+	$span = dte_html_div_span( $html, $at );
+	if ( ! $span ) {
+		return $html;
+	}
+
+	$cards = substr( $html, $span[0], $span[1] - $span[0] );
+	$bio_ids = array();
+	$parts   = preg_split( '/(?=<div class="col-lg-4 col-xl-3 col-md-6 col-12">)/', $cards );
+	if ( ! is_array( $parts ) ) {
+		return $html;
+	}
+
+	$kept = array();
+	foreach ( $parts as $part ) {
+		if ( '' === trim( $part ) || false === strpos( $part, 'col-lg-4 col-xl-3 col-md-6 col-12' ) ) {
+			if ( '' !== trim( $part ) && false === strpos( $part, 'col-lg-4' ) ) {
+				$kept[] = $part;
+			}
+			continue;
+		}
+		$name = '';
+		if ( preg_match( '#<div class="h6 text-primary mb-1">\s*(.*?)\s*</div>#s', $part, $match ) ) {
+			$name = html_entity_decode( trim( wp_strip_all_tags( $match[1] ) ), ENT_QUOTES, 'UTF-8' );
+		}
+		if ( '' !== $name && in_array( $name, $names, true ) ) {
+			if ( preg_match( '/data-src="#([^"]+)"/', $part, $bio ) ) {
+				$bio_ids[] = $bio[1];
+			}
+			continue;
+		}
+		$kept[] = $part;
+	}
+
+	$html = substr( $html, 0, $span[0] ) . implode( '', $kept ) . substr( $html, $span[1] );
+
+	foreach ( array_unique( $bio_ids ) as $bio_id ) {
+		$needle = 'id="' . $bio_id . '"';
+		$pos    = strpos( $html, $needle );
+		if ( false === $pos ) {
+			continue;
+		}
+		$start = strrpos( substr( $html, 0, $pos ), '<div class="wi-team-cards-bio' );
+		if ( false === $start ) {
+			continue;
+		}
+		$bio_span = dte_html_div_span( $html, $start );
+		if ( ! $bio_span ) {
+			continue;
+		}
+		$html = substr( $html, 0, $bio_span[0] ) . substr( $html, $bio_span[1] + 6 );
 	}
 
 	return $html;

@@ -1,0 +1,251 @@
+{
+  "exact": {
+    "/cleveland/cities-we-serve/warren-oh": "/cleveland/cities-we-serve/dog-training-cleveland-heights",
+    "/myrtle-beach": "/charleston",
+    "/atlanta/cities-we-serve/dog-training-alpharetta": "/atlanta",
+    "/atlanta/cities-we-serve/dog-training-dallas": "/atlanta",
+    "/atlanta/cities-we-serve/dog-training-douglasville": "/atlanta",
+    "/cincinnati/cities-we-serve/youngstown-oh": "/cincinnati/cities-we-serve/dog-training-lebanon",
+    "/connecticut/training/in-home-training/classical-conditioning": "/connecticut/training/obedience/classical-conditioning",
+    "/knoxville/professional-dog-trainers/hire-a-dog-trainer": "/knoxville/about/in-the-community",
+    "/knoxville/training/in-home-training/behavioral-training-in-dogs": "/knoxville/behavior-solutions",
+    "/myrtle-beach/cities-we-serve": "/charleston",
+    "/myrtle-beach/pricing": "/charleston",
+    "/port-charlotte": "/sarasota",
+    "/tulsa/professional-dog-trainers/hire-a-dog-trainer": "/tulsa/about/in-the-community",
+    "/utah-county/training/in-home-training/professional-dog-trainers/how-to-choose-a-dog-trainer": "/utah-county",
+    "/training/service-dog/emotional-support-animal/service-dog-training": "/training/service-dog",
+    "/training/in-home-training/classical-conditioning/behavior-training-vs-obedience-training": "/training/obedience/classical-conditioning",
+    "/training/in-home-training": "/about",
+    "/training/in-home-training/strengthen-bond-dog-training": "/training/puppy",
+    "/tampa/training/in-home-training/classical-conditioning/positive-reinforcement-vs-punishment": "/tampa/training/obedience/positive-reinforcement",
+    "/south-hillsborough": "/tampa",
+    "/sarasota/free-evaluation": "/sarasota/contact",
+    "/richmond/training/in-home-training/professional-dog-trainers/how-to-choose-a-dog-trainer": "/richmond",
+    "/orlando/training/puppy/puppy-training-classes-prices": "/orlando/classes/puppy",
+    "/orlando/free-evaluation": "/orlando/contact",
+    "/nashville/training/service-dog/service-dogs-for-veterans": "/nashville/training/service-dog/ptsd-service-dog",
+    "/nashville/training/in-home-training/dog-training-classes": "/nashville/training/group-classes",
+    "/minneapolis/training/in-home-training/behavioral-training-in-dogs": "/minneapolis/behavior-solutions",
+    "/miami/training/service-dog": "/",
+    "/learn-more/about-dog-training-elite": "/about",
+    "/louisville/cities-we-serve/versailles": "/central-kentucky/cities-we-serve/versailles",
+    "/frisco/training/in-home-training/classical-conditioning/training-with-ecollar": "/frisco/about/in-the-community/e-collar-dog-training",
+    "/franchise/why-dog-training-elite/tips-for-starting-a-dog-training-business": "/",
+    "/franchise/why-dog-training-elite/business-model": "/",
+    "/franchise/why-dog-training-elite/affordable-franchise-initial-investment": "/",
+    "/franchise/why-dog-training-elite": "/",
+    "/franchise.": "/",
+    "/franchise": "/",
+    "/fort-wayne/training/in-home-training": "/fort-wayne/about",
+    "/des-moines/training/facility-training": "/des-moines/facility-training",
+    "/denver/cities-we-serve/dog-training-commerce-city": "/",
+    "/des-moines/free-evaluation": "/des-moines/contact",
+    "/dallas/training/in-home-training/professional-dog-trainers": "/dallas",
+    "/dallas/payment": "/dallas/contact",
+    "/dallas/training/in-home-training/dog-training-classes": "/dallas/training/group-classes",
+    "/chicago/cities-we-serve/la-grange-dog-trainer": "/chicago",
+    "/dallas/home": "/dallas",
+    "/richmond/home": "/richmond",
+    "/utah-county/home": "/utah-county"
+  },
+  "query": {
+    "/franchise/research/blog?post=2022-dog-training-industry": "/"
+  },
+  "keep": [
+    {
+      "from": "/suncoast",
+      "to": "/tampa",
+      "note": "200 - live page. Keep, drop old redirect",
+      "raw_from": "https://dogtrainingelite.com/suncoast",
+      "raw_to": "https://dogtrainingelite.com/tampa"
+    },
+    {
+      "from": "/denver",
+      "to": "/",
+      "note": "200 - live page. Keep, drop old redirect",
+      "raw_from": "https://dogtrainingelite.com/denver",
+      "raw_to": "https://dogtrainingelite.com/"
+    },
+    {
+      "from": "/cincinnati/training/service-dog/medical-response-dog-training",
+      "to": "/cincinnati/training/service-dog",
+      "note": "200 - live page. Keep, drop old redirect",
+      "raw_from": "https://dogtrainingelite.com/cincinnati/training/service-dog/medical-response-dog-training",
+      "raw_to": "https://dogtrainingelite.com/cincinnati/training/service-dog"
+    },
+    {
+      "from": "/atlanta/training/service-dog/mobility-support",
+      "to": "/atlanta",
+      "note": "200 - live page. Keep, drop old redirect",
+      "raw_from": "https://dogtrainingelite.com/atlanta/training/service-dog/mobility-support",
+      "raw_to": "https://dogtrainingelite.com/atlanta"
+    },
+    {
+      "from": "/atlanta/training/service-dog/medical-response-dog-training",
+      "to": "/atlanta/training/service-dog",
+      "note": "200 - live page. Keep, drop old redirect",
+      "raw_from": "https://dogtrainingelite.com/atlanta/training/service-dog/medical-response-dog-training",
+      "raw_to": "https://dogtrainingelite.com/atlanta/training/service-dog"
+    },
+    {
+      "from": "/atlanta/cities-we-serve/dog-training-marietta",
+      "to": "/atlanta",
+      "note": "200 - live page. Keep, drop old redirect",
+      "raw_from": "https://dogtrainingelite.com/atlanta/cities-we-serve/dog-training-marietta",
+      "raw_to": "https://dogtrainingelite.com/atlanta"
+    }
+  ],
+  "skipped": [
+    {
+      "from": "/fitchburg/blog?post=understanding-reactivity-vs-aggression",
+      "to": "/",
+      "note": "301 to /?post=understanding-reactivity-vs-aggression - not map target",
+      "raw_from": "https://dogtrainingelite.com/fitchburg/blog?post=understanding-reactivity-vs-aggression",
+      "raw_to": "https://dogtrainingelite.com/",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/lowell/blog?post=understanding-reactivity-vs-aggression",
+      "to": "/",
+      "note": "301 to /?post=understanding-reactivity-vs-aggression - not map target",
+      "raw_from": "https://dogtrainingelite.com/lowell/blog?post=understanding-reactivity-vs-aggression",
+      "raw_to": "https://dogtrainingelite.com/",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/north-shore/blog?post=maynard-dog-training",
+      "to": "/",
+      "note": "301 to /?post=maynard-dog-training - not map target",
+      "raw_from": "https://dogtrainingelite.com/north-shore/blog?post=maynard-dog-training",
+      "raw_to": "https://dogtrainingelite.com/",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/port-charlotte/blog?post=navigating-best-service-dog-breeds",
+      "to": "/sarasota/blog",
+      "note": "301 to /sarasota/blog?post=navigating-best-service-dog-breeds - not map target",
+      "raw_from": "https://dogtrainingelite.com/port-charlotte/blog?post=navigating-best-service-dog-breeds",
+      "raw_to": "https://dogtrainingelite.com/sarasota/blog",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/port-charlotte/blog?post=plants-toxic-to-dogs",
+      "to": "/sarasota/blog",
+      "note": "301 to /sarasota/blog?post=plants-toxic-to-dogs - not map target",
+      "raw_from": "https://dogtrainingelite.com/port-charlotte/blog?post=plants-toxic-to-dogs",
+      "raw_to": "https://dogtrainingelite.com/sarasota/blog",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/worcester/blog?post=understanding-reactivity-vs-aggression",
+      "to": "/",
+      "note": "301 to /?post=understanding-reactivity-vs-aggression - not map target",
+      "raw_from": "https://dogtrainingelite.com/worcester/blog?post=understanding-reactivity-vs-aggression",
+      "raw_to": "https://dogtrainingelite.com/",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/worcester/blog?post=toxic-plants-to-avoid",
+      "to": "/",
+      "note": "301 to /?post=toxic-plants-to-avoid - not map target",
+      "raw_from": "https://dogtrainingelite.com/worcester/blog?post=toxic-plants-to-avoid",
+      "raw_to": "https://dogtrainingelite.com/",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/worcester/blog?post=can-dogs-have-pumpkin-pie-near-you",
+      "to": "/",
+      "note": "301 to /?post=can-dogs-have-pumpkin-pie-near-you - not map target",
+      "raw_from": "https://dogtrainingelite.com/worcester/blog?post=can-dogs-have-pumpkin-pie-near-you",
+      "raw_to": "https://dogtrainingelite.com/",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/west-philadelphia",
+      "to": "/philadelphia",
+      "note": "301 to /philadelphia?location=west-philadelphia - not map target",
+      "raw_from": "https://dogtrainingelite.com/west-philadelphia",
+      "raw_to": "https://dogtrainingelite.com/philadelphia",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/west-houston",
+      "to": "/houston",
+      "note": "301 to /houston?location=west-houston - not map target",
+      "raw_from": "https://dogtrainingelite.com/west-houston",
+      "raw_to": "https://dogtrainingelite.com/houston",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/port-charlotte/blog?post=addressing-destructive-dog-behavior",
+      "to": "/sarasota/blog",
+      "note": "301 to /sarasota/blog?post=addressing-destructive-dog-behavior - not map target",
+      "raw_from": "https://dogtrainingelite.com/port-charlotte/blog?post=addressing-destructive-dog-behavior",
+      "raw_to": "https://dogtrainingelite.com/sarasota/blog",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/north-east-houston",
+      "to": "/houston",
+      "note": "301 to /houston?location=north-east-houston - not map target",
+      "raw_from": "https://dogtrainingelite.com/north-east-houston",
+      "raw_to": "https://dogtrainingelite.com/houston",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/greater-philadelphia/contact",
+      "to": "/philadelphia/contact",
+      "note": "301 to /philadelphia/contact?location=greater-philadelphia - not map target",
+      "raw_from": "https://dogtrainingelite.com/greater-philadelphia/contact",
+      "raw_to": "https://dogtrainingelite.com/philadelphia/contact",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/franchise/blog?post=first-responders-in-the-dog-training-franchise",
+      "to": "/",
+      "note": "301 to /?post=first-responders-in-the-dog-training-franchise - not map target",
+      "raw_from": "https://dogtrainingelite.com/franchise/blog?post=first-responders-in-the-dog-training-franchise",
+      "raw_to": "https://dogtrainingelite.com/",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/franchise/blog?post=2022-dog-training-industry",
+      "to": "/",
+      "note": "301 to /?post=2022-dog-training-industry - not map target",
+      "raw_from": "https://dogtrainingelite.com/franchise/blog?post=2022-dog-training-industry",
+      "raw_to": "https://dogtrainingelite.com/",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/ChiTown",
+      "to": "/chitown",
+      "note": "301 to /chicago?location=chitown - not map target",
+      "raw_from": "https://dogtrainingelite.com/ChiTown",
+      "raw_to": "https://dogtrainingelite.com/chitown",
+      "reason": "chitown_needs_alias_check"
+    },
+    {
+      "from": "/greater-tampa-south-hillsborough",
+      "to": "/tampa",
+      "note": "301 to /tampa?location=greater-tampa-south-hillsborough - not map target",
+      "raw_from": "https://dogtrainingelite.com/greater-tampa-south-hillsborough",
+      "raw_to": "https://dogtrainingelite.com/tampa",
+      "reason": "already_at_map_target"
+    },
+    {
+      "from": "/northeast-ohio",
+      "to": "/cleveland",
+      "note": "301 to /cleveland?location=northeast-ohio - not map target",
+      "raw_from": "https://dogtrainingelite.com/northeast-ohio",
+      "raw_to": "https://dogtrainingelite.com/cleveland",
+      "reason": "already_at_map_target"
+    }
+  ],
+  "counts": {
+    "exact": 48,
+    "query": 1,
+    "keep": 6,
+    "skipped": 18
+  }
+}
