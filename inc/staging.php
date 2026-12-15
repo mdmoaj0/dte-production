@@ -217,6 +217,40 @@ function dte_apply_document_meta($html) {
         }
     }
 
+    // Twitter cards from existing OG/title when the document has no twitter:card yet.
+    if (stripos($html, 'twitter:card') === false) {
+        $tw_title = '';
+        $tw_desc  = '';
+        $tw_image = '';
+        if (preg_match('#<meta\b[^>]*property=["\']og:title["\'][^>]*content=(["\'])(.*?)\1#i', $html, $m)
+            || preg_match('#<meta\b[^>]*content=(["\'])(.*?)\1[^>]*property=["\']og:title["\']#i', $html, $m)) {
+            $tw_title = html_entity_decode($m[2], ENT_QUOTES, 'UTF-8');
+        } elseif (preg_match('#<title[^>]*>(.*?)</title>#is', $html, $m)) {
+            $tw_title = trim(html_entity_decode(wp_strip_all_tags($m[1]), ENT_QUOTES, 'UTF-8'));
+        }
+        if (preg_match('#<meta\b[^>]*property=["\']og:description["\'][^>]*content=(["\'])(.*?)\1#i', $html, $m)
+            || preg_match('#<meta\b[^>]*content=(["\'])(.*?)\1[^>]*property=["\']og:description["\']#i', $html, $m)
+            || preg_match('#<meta\b[^>]*name=["\']description["\'][^>]*content=(["\'])(.*?)\1#i', $html, $m)) {
+            $tw_desc = html_entity_decode($m[2], ENT_QUOTES, 'UTF-8');
+        }
+        if (preg_match('#<meta\b[^>]*property=["\']og:image["\'][^>]*content=(["\'])(.*?)\1#i', $html, $m)
+            || preg_match('#<meta\b[^>]*content=(["\'])(.*?)\1[^>]*property=["\']og:image["\']#i', $html, $m)) {
+            $tw_image = $m[2];
+        }
+
+        $tags = '<meta name="twitter:card" content="summary_large_image" />';
+        if ($tw_title !== '') {
+            $tags .= '<meta name="twitter:title" content="' . esc_attr($tw_title) . '" />';
+        }
+        if ($tw_desc !== '') {
+            $tags .= '<meta name="twitter:description" content="' . esc_attr($tw_desc) . '" />';
+        }
+        if ($tw_image !== '') {
+            $tags .= '<meta name="twitter:image" content="' . esc_url($tw_image) . '" />';
+        }
+        $html = preg_replace('#</head>#i', $tags . '</head>', $html, 1);
+    }
+
     return $html;
 }
 

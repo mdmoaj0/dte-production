@@ -54,7 +54,10 @@
       api: 1,
       oak: 1,
     };
-    return reserved[parts[0]] ? "" : parts[0];
+    if (reserved[parts[0]]) return "";
+    // Shared Cleveland hub serves NEO — tag leads as northeast-ohio (master list #31).
+    if (parts[0] === "cleveland") return "northeast-ohio";
+    return parts[0];
   }
 
   function collect(form) {

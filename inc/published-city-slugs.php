@@ -435,6 +435,7 @@ return array(
 		'north-royalton-oh',
 		'novelty',
 		'oakwood-village-oh',
+		'painesville',
 		'painsville',
 		'parkman',
 		'parma-heights-oh',

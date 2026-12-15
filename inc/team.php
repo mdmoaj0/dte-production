@@ -1138,26 +1138,42 @@ function dte_team_patch_bio_popup( $html, $bio_id, $title, $bio ) {
  * @return string
  */
 function dte_apply_team_frontend( $html, $path ) {
-	if ( false === strpos( $html, 'wi-team-cards-1' ) ) {
-		return $html;
-	}
+	$path     = '/' . trim( (string) $path, '/' );
+	$page_key = 'national';
+	$is_loc   = false;
 
-	$path = '/' . trim( (string) $path, '/' );
 	if ( '/about/meet-trainers' !== $path ) {
-		if ( substr( $path, -20 ) === '/about/meet-trainers' ) {
+		if ( substr( $path, -20 ) !== '/about/meet-trainers' ) {
+			return $html;
+		}
+		$is_loc   = true;
+		$page_key = dte_team_page_key_from_path( $path );
+		if ( '' === $page_key ) {
 			$html = dte_apply_team_location_visibility( $html, $path );
 			return dte_apply_team_location_bios( $html );
 		}
-
-		return $html;
+		$members = dte_get_team(
+			array(
+				'active_only' => true,
+				'page'        => $page_key,
+			)
+		);
+		// No assigned trainers for this location: keep mirrored cards, only hide inactive.
+		if ( ! $members ) {
+			$html = dte_apply_team_location_visibility( $html, $path );
+			return dte_apply_team_location_bios( $html );
+		}
+	} else {
+		if ( false === strpos( $html, 'wi-team-cards-1' ) ) {
+			return $html;
+		}
+		$members = dte_get_team(
+			array(
+				'active_only' => true,
+				'page'        => 'national',
+			)
+		);
 	}
-
-	$members = dte_get_team(
-		array(
-			'active_only' => true,
-			'page'        => 'national',
-		)
-	);
 
 	$cards = '';
 	$bios  = '';
@@ -1169,6 +1185,24 @@ function dte_apply_team_frontend( $html, $path ) {
 	$html = dte_team_strip_bios( $html );
 	$open = '<div class="row justify-content-center wi-team-cards-1">';
 	$at   = strpos( $html, $open );
+
+	// Location shells sometimes lack the Oak cards row (home clone + zip wall).
+	// Inject a cards section after "Meet the Team" and drop the zip gate heading.
+	if ( false === $at && $is_loc && $cards !== '' ) {
+		$html = dte_team_strip_location_zip_heading( $html );
+		$block = $open . $cards . '</div>' . $bios;
+		if ( preg_match( '#(<h[12]\b[^>]*>\s*Meet the Team\s*</h[12]>)#i', $html, $hm, PREG_OFFSET_CAPTURE ) ) {
+			$end = $hm[1][1] + strlen( $hm[1][0] );
+			return substr( $html, 0, $end ) . $block . substr( $html, $end );
+		}
+		$replaced = preg_replace( '#</main>#i', $block . '</main>', $html, 1 );
+		if ( is_string( $replaced ) && $replaced !== $html ) {
+			return $replaced;
+		}
+		$replaced = preg_replace( '#</body>#i', $block . '</body>', $html, 1 );
+		return is_string( $replaced ) ? $replaced : $html;
+	}
+
 	if ( false === $at || ! function_exists( 'dte_html_div_span' ) ) {
 		return $html;
 	}
@@ -1181,6 +1215,25 @@ function dte_apply_team_frontend( $html, $path ) {
 	$insert_at = $span[0] + strlen( $cards ) + strlen( '</div>' );
 
 	return substr( $html, 0, $insert_at ) . $bios . substr( $html, $insert_at );
+}
+
+/**
+ * Remove the mirrored zip-gate heading on location Meet the Trainers shells.
+ *
+ * @param string $html Page HTML.
+ * @return string
+ */
+function dte_team_strip_location_zip_heading( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	$stripped = preg_replace(
+		'#<h[12]\b[^>]*>\s*Enter your zipcode to see your local dog trainers\s*</h[12]>#i',
+		'',
+		$html,
+		1
+	);
+	return is_string( $stripped ) ? $stripped : $html;
 }
 
 /**

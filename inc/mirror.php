@@ -458,75 +458,7 @@ function dte_migration_sheet_redirects() {
         '/louisville/cities-we-serve/versailles' => '/central-kentucky/cities-we-serve/versailles',
         '/miami/training/service-dog' => '/',
         '/minneapolis/training/in-home-training/behavioral-training-in-dogs' => '/minneapolis/behavior-solutions',
-        '/montgomery-county' => '/',
-        '/montgomery-county/about' => '/about',
-        '/montgomery-county/about/careers' => '/about/careers',
-        '/montgomery-county/about/faqs' => '/about/faqs',
-        '/montgomery-county/about/gallery' => '/about/gallery',
-        '/montgomery-county/about/in-the-community' => '/about/in-the-community',
-        '/montgomery-county/about/in-the-community/e-collar-dog-training' => '/about/in-the-community/e-collar-dog-training',
-        '/montgomery-county/about/in-the-community/military-retired-vet-programs' => '/about/in-the-community/military-retired-vet-programs',
-        '/montgomery-county/about/meet-trainers' => '/about/meet-trainers',
-        '/montgomery-county/accessibility' => '/accessibility',
-        '/montgomery-county/behavior-solutions' => '/behavior-solutions',
-        '/montgomery-county/behavior-solutions/biting' => '/behavior-solutions/biting',
-        '/montgomery-county/behavior-solutions/destructive-chewing-and-digging' => '/behavior-solutions/destructive-chewing-and-digging',
-        '/montgomery-county/behavior-solutions/excessive-barking' => '/behavior-solutions/excessive-barking',
-        '/montgomery-county/behavior-solutions/fear-and-reactiveness' => '/behavior-solutions/fear-and-reactiveness',
-        '/montgomery-county/behavior-solutions/potty-training' => '/behavior-solutions/potty-training',
-        '/montgomery-county/behavior-solutions/separation-anxiety' => '/behavior-solutions/separation-anxiety',
-        '/montgomery-county/behavior-solutions/socialization' => '/behavior-solutions/socialization',
-        '/montgomery-county/behavior-solutions/staying-and-coming' => '/behavior-solutions/staying-and-coming',
-        '/montgomery-county/blog' => '/blog',
-        '/montgomery-county/cities-we-serve' => '/locations',
-        '/montgomery-county/cities-we-serve/ashton' => '/locations',
-        '/montgomery-county/cities-we-serve/bethesda' => '/locations',
-        '/montgomery-county/cities-we-serve/brookeville' => '/locations',
-        '/montgomery-county/cities-we-serve/cabin-john' => '/locations',
-        '/montgomery-county/cities-we-serve/darnestown' => '/locations',
-        '/montgomery-county/cities-we-serve/garrett-park' => '/locations',
-        '/montgomery-county/cities-we-serve/glen-echo' => '/locations',
-        '/montgomery-county/cities-we-serve/kensington' => '/locations',
-        '/montgomery-county/cities-we-serve/martins-additions' => '/locations',
-        '/montgomery-county/cities-we-serve/north-bethesda' => '/locations',
-        '/montgomery-county/cities-we-serve/olney' => '/locations',
-        '/montgomery-county/cities-we-serve/rockville' => '/locations',
-        '/montgomery-county/cities-we-serve/sandy-spring' => '/locations',
-        '/montgomery-county/classes' => '/classes',
-        '/montgomery-county/classes/puppy' => '/classes/puppy',
-        '/montgomery-county/classes/puppy/socialization' => '/classes/puppy/socialization',
-        '/montgomery-county/contact' => '/contact',
-        '/montgomery-county/get-started' => '/get-started',
-        '/montgomery-county/pricing' => '/pricing',
-        '/montgomery-county/privacy-policy' => '/privacy-policy',
-        '/montgomery-county/professional-dog-trainers' => '/professional-dog-trainers',
-        '/montgomery-county/professional-dog-trainers/beagle-training' => '/professional-dog-trainers/beagle-training',
-        '/montgomery-county/professional-dog-trainers/border-collie-training' => '/professional-dog-trainers/border-collie-training',
-        '/montgomery-county/professional-dog-trainers/boxer-dog-training' => '/professional-dog-trainers/boxer-dog-training',
-        '/montgomery-county/professional-dog-trainers/doberman-training' => '/professional-dog-trainers/doberman-training',
-        '/montgomery-county/professional-dog-trainers/french-bulldog-training' => '/professional-dog-trainers/french-bulldog-training',
-        '/montgomery-county/professional-dog-trainers/german-shepherd-training' => '/professional-dog-trainers/german-shepherd-training',
-        '/montgomery-county/professional-dog-trainers/golden-doodle-dog-training' => '/professional-dog-trainers/golden-doodle-dog-training',
-        '/montgomery-county/professional-dog-trainers/golden-retriever-puppy-training' => '/professional-dog-trainers/golden-retriever-puppy-training',
-        '/montgomery-county/professional-dog-trainers/labrador-puppy-training' => '/professional-dog-trainers/labrador-puppy-training',
-        '/montgomery-county/professional-dog-trainers/pitbull-training' => '/professional-dog-trainers/pitbull-training',
-        '/montgomery-county/sitemap' => '/sitemap',
-        '/montgomery-county/training' => '/training',
-        '/montgomery-county/training/anxiety-aggression' => '/training/anxiety-aggression',
-        '/montgomery-county/training/group-classes' => '/training/group-classes',
-        '/montgomery-county/training/obedience' => '/training/obedience',
-        '/montgomery-county/training/obedience/agility' => '/training/obedience/agility',
-        '/montgomery-county/training/obedience/classical-conditioning' => '/training/obedience/classical-conditioning',
-        '/montgomery-county/training/obedience/off-leash' => '/training/obedience/off-leash',
-        '/montgomery-county/training/obedience/positive-reinforcement' => '/training/obedience/positive-reinforcement',
-        '/montgomery-county/training/obedience/puppy' => '/training/obedience/puppy',
-        '/montgomery-county/training/puppy' => '/training/puppy',
-        '/montgomery-county/training/puppy/crate-training' => '/training/puppy/crate-training',
-        '/montgomery-county/training/service-dog' => '/training/service-dog',
-        '/montgomery-county/training/service-dog/autism-support' => '/training/service-dog/autism-support',
-        '/montgomery-county/training/service-dog/psychiatric-service-dog-training' => '/training/service-dog/psychiatric-service-dog-training',
-        '/montgomery-county/training/service-dog/ptsd-service-dog' => '/training/service-dog/ptsd-service-dog',
-        '/montgomery-county/training/therapy-dog-training-program' => '/training/therapy-dog-training-program',
+        // Montgomery County is a live market — do not redirect the tree to national.
         '/myrtle-beach' => '/charleston',
         '/myrtle-beach/cities-we-serve' => '/charleston',
         '/myrtle-beach/pricing' => '/charleston',
@@ -534,6 +466,11 @@ function dte_migration_sheet_redirects() {
         '/nashville/training/service-dog/service-dogs-for-veterans' => '/nashville/training/service-dog/ptsd-service-dog',
         '/north-east-houston' => '/houston',
         '/northeast-ohio' => '/cleveland',
+        '/northeast-ohio/pricing' => '/cleveland/pricing',
+        '/cleveland/training/personal-protection' => '/cleveland/training',
+        '/cleveland/training/personal-protection/' => '/cleveland/training',
+        '/cleveland/training/service-dog/mobility-support' => '/cleveland/training/service-dog',
+        '/cleveland/training/service-dog/medical-response-dog-training' => '/cleveland/training/service-dog',
         '/orlando/free-evaluation' => '/orlando/contact',
         '/orlando/training/puppy/puppy-training-classes-prices' => '/orlando/classes/puppy',
         '/port-charlotte' => '/sarasota',
@@ -4761,7 +4698,7 @@ function dte_old_path_redirects() {
         '/franchise/the-pet-care-industry/franchising-in-the-pet-industry' => '/',
         '/giving-back' => '/',
         '/glendale' => '/phoenix',
-        '/lake-county' => '/northeast-ohio',
+        '/lake-county' => '/cleveland',
         '/lowell-ma' => '/',
         '/mandeville' => '/new-orleans',
         '/minneapolis/training/rescue-dog-training' => '/minneapolis/training/obedience',
@@ -5280,22 +5217,30 @@ function dte_rewrite_legacy_page_path($path) {
         }
         if (count($rest_segs) === 1 && preg_match('#dog-train#', $rest_segs[0]) && strpos($rest_segs[0], 'professional-dog-trainers') !== 0) {
             $target = '/' . $loc . '/cities-we-serve/' . $rest_segs[0];
+            // Unpublished dog-train* slugs must 404 — do not soft-301 to the Cities hub.
+            if (function_exists('dte_get_location_by_slug') && function_exists('dte_location_is_published_city')) {
+                $loc_row = dte_get_location_by_slug($loc);
+                if ($loc_row && !dte_location_is_published_city($loc_row, $rest_segs[0])) {
+                    return '';
+                }
+            }
             return $target === $incoming ? '' : $target;
         }
         if (count($rest_segs) === 1 && function_exists('dte_location_page_rests') && !in_array($rest, dte_location_page_rests(), true) && !in_array($rest_segs[0], $roots, true)) {
             $city_slug = $rest_segs[0];
-            $target    = '/' . $loc . '/cities-we-serve/' . $city_slug;
+            // Published short city form → /cities-we-serve/{slug}. Unknown junk → real 404 (no hub soft-301).
             if (function_exists('dte_get_location_by_slug') && function_exists('dte_location_is_published_city')) {
                 $loc_row = dte_get_location_by_slug($loc);
-                if ($loc_row && !dte_location_is_published_city($loc_row, $city_slug)) {
-                    $target = '/' . $loc . '/cities-we-serve';
+                if (!$loc_row || !dte_location_is_published_city($loc_row, $city_slug)) {
+                    return '';
                 }
             } elseif (function_exists('dte_get_location_by_slug') && function_exists('dte_location_published_city_slugs')) {
                 $loc_row = dte_get_location_by_slug($loc);
-                if ($loc_row && !in_array($city_slug, dte_location_published_city_slugs($loc_row), true)) {
-                    $target = '/' . $loc . '/cities-we-serve';
+                if (!$loc_row || !in_array($city_slug, dte_location_published_city_slugs($loc_row), true)) {
+                    return '';
                 }
             }
+            $target = '/' . $loc . '/cities-we-serve/' . $city_slug;
             return $target === $incoming ? '' : $target;
         }
         if (strpos($rest, 'cities-we-serve/') === 0 && function_exists('dte_get_location_by_slug')) {
@@ -5306,8 +5251,8 @@ function dte_rewrite_legacy_page_path($path) {
                     ? dte_location_is_published_city($loc_row, $city_slug)
                     : (function_exists('dte_location_published_city_slugs') && in_array($city_slug, dte_location_published_city_slugs($loc_row), true));
                 if (!$allowed) {
-                    $target = '/' . $loc . '/cities-we-serve';
-                    return $target === $incoming ? '' : $target;
+                    // Unpublished city URL → real 404 (do not soft-301 to the Cities hub).
+                    return '';
                 }
             }
         }
@@ -5353,6 +5298,28 @@ function dte_resolve_redirect($path) {
     }
     if (isset($old_paths[$clean])) {
         return $old_paths[$clean] === $incoming ? '' : $old_paths[$clean];
+    }
+
+    // Never soft-redirect XML sitemaps (live had /cleveland/sitemap.xml → HTML).
+    if (preg_match('#/sitemap\\.xml$#', $clean)) {
+        return '';
+    }
+
+    // Legacy Lake County tree → NEO Cleveland hub (single hop; subpages used to 404).
+    if ($clean === '/lake-county' || strpos($clean, '/lake-county/') === 0) {
+        $rest = ($clean === '/lake-county') ? '' : substr($clean, strlen('/lake-county'));
+        $target = '/cleveland' . $rest;
+        return $target === $incoming ? '' : $target;
+    }
+
+    // Nested medical-response URLs under NEO → service-dog hub.
+    if (strpos($clean, '/cleveland/training/service-dog/medical-response-dog-training/') === 0) {
+        return '/cleveland/training/service-dog';
+    }
+
+    // Painsville typo → Painesville (NEO cities).
+    if ($clean === '/cleveland/cities-we-serve/painsville') {
+        return '/cleveland/cities-we-serve/painesville';
     }
 
     $exact = dte_exact_redirects();
@@ -6564,8 +6531,15 @@ function dte_send_html($html, $status) {
     if (function_exists('dte_force_san_francisco_phone_html')) {
         $html = dte_force_san_francisco_phone_html($html);
     }
+    // Re-apply Privacy contact + legal URLs after street-strip / package passes.
+    if (function_exists('dte_a2p_apply_privacy_policy')) {
+        $html = dte_a2p_apply_privacy_policy($html);
+    }
+    if (function_exists('dte_a2p_apply_footer_sms_link')) {
+        $html = dte_a2p_apply_footer_sms_link($html);
+    }
     $html = dte_inject_admin_bar($html);
-    if ((int) $status === 200) {
+    if ((int) $status === 200 && function_exists('dte_attribution_prepare_page')) {
         $html = dte_attribution_prepare_page($html, $req);
     }
     if (function_exists('dte_send_staging_headers')) {
@@ -6689,11 +6663,12 @@ function dte_ensure_email_signature_webroot_files() {
             continue;
         }
         $dest = ABSPATH . str_replace('/', DIRECTORY_SEPARATOR, $rel);
-        if (is_file($dest) && filesize($dest) > 0) {
+        $src  = get_template_directory() . '/' . $rel;
+        if (!is_file($src) || filesize($src) <= 0) {
             continue;
         }
-        $src = get_template_directory() . '/' . $rel;
-        if (!is_file($src) || filesize($src) <= 0) {
+        // Refresh when missing OR stale (old opaque 1024px copy blocked transparent theme PNG).
+        if (is_file($dest) && filesize($dest) > 0 && (int) filesize($dest) === (int) filesize($src)) {
             continue;
         }
         $dir = dirname($dest);
@@ -7002,7 +6977,9 @@ function dte_serve_public_request() {
         dte_serve_xml_location_sitemap($sitemap_match[1]);
     }
 
-    dte_attribution_form_frame($path);
+    if (function_exists('dte_attribution_form_frame')) {
+        dte_attribution_form_frame($path);
+    }
 
     $slash_redirect = dte_trailing_slash_redirect_url();
     if ($slash_redirect !== '') {
@@ -7117,6 +7094,11 @@ function dte_serve_public_request() {
         $html = dte_restore_location_html($path);
     }
 
+    // A2P legal pages (Terms / SMS Terms) synthesized from the Privacy Policy shell.
+    if ($html === '' && $location_match && function_exists('dte_a2p_legal_document_html')) {
+        $html = dte_a2p_legal_document_html($location_match);
+    }
+
     if ($html === '') {
         dte_render_not_found();
     }
@@ -7168,7 +7150,13 @@ function dte_serve_public_request() {
 }
 
 require_once __DIR__ . '/blog.php';
-require_once __DIR__ . '/form-attribution.php';
+// Soft-load — missing file must not take the whole theme down (WP Engine fatal).
+$dte_form_attribution = __DIR__ . '/form-attribution.php';
+if (is_readable($dte_form_attribution)) {
+    require_once $dte_form_attribution;
+} elseif (defined('WP_DEBUG') && WP_DEBUG) {
+    error_log('DTE: missing inc/form-attribution.php — inquiry attribution disabled.');
+}
 
 add_action('send_headers', 'dte_off_hub_early', -30);
 add_action('init', 'dte_purge_offhub_caches_once', 0);

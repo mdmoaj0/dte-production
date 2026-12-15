@@ -83,12 +83,132 @@ function dte_a2p_privacy_url() {
 }
 
 /**
- * SMS Terms URL (Privacy Policy anchor; location-aware).
+ * Location public base path for the current request (e.g. /chattanooga).
+ *
+ * @return string Empty for national.
+ */
+function dte_a2p_location_base() {
+	$path = function_exists( 'dte_request_path' ) ? dte_request_path() : '/';
+	if ( function_exists( 'dte_match_location_prefix' ) ) {
+		$match = dte_match_location_prefix( $path );
+		if ( $match && ! empty( $match['location']['path'] ) ) {
+			$base = untrailingslashit( (string) $match['location']['path'] );
+			if ( $base !== '' && $base !== '/' ) {
+				return $base;
+			}
+		}
+		if ( $match ) {
+			$segments = array_values( array_filter( explode( '/', (string) $path ), 'strlen' ) );
+			if ( ! empty( $segments[0] ) ) {
+				return '/' . sanitize_title( $segments[0] );
+			}
+		}
+	}
+
+	return '';
+}
+
+/**
+ * Absolute https URL for a location-relative path (A2P reviewers want full URLs).
+ *
+ * @param string $path Path beginning with /.
+ * @return string
+ */
+function dte_a2p_absolute_url( $path ) {
+	$path = '/' . ltrim( (string) $path, '/' );
+	if ( function_exists( 'home_url' ) ) {
+		return untrailingslashit( home_url( $path ) );
+	}
+
+	return 'https://www.dogtrainingelite.com' . $path;
+}
+
+/**
+ * SMS Terms URL — dedicated page (Uma A2P audit Dec 15 2026).
  *
  * @return string
  */
 function dte_a2p_sms_terms_url() {
-	return dte_a2p_privacy_url() . '#text-messaging-terms';
+	$base = dte_a2p_location_base();
+	return ( $base !== '' ? $base : '' ) . '/sms-terms';
+}
+
+/**
+ * Terms & Conditions URL — dedicated page (Uma A2P audit Dec 15 2026).
+ *
+ * @return string
+ */
+function dte_a2p_terms_url() {
+	$base = dte_a2p_location_base();
+	return ( $base !== '' ? $base : '' ) . '/terms';
+}
+
+/**
+ * Current location row for A2P copy (name, phone, address).
+ *
+ * @return array<string, mixed>|null
+ */
+function dte_a2p_current_location() {
+	if ( ! function_exists( 'dte_match_location_prefix' ) || ! function_exists( 'dte_request_path' ) ) {
+		return null;
+	}
+	$match = dte_match_location_prefix( dte_request_path() );
+	if ( ! $match || empty( $match['location'] ) || ! is_array( $match['location'] ) ) {
+		return null;
+	}
+
+	return $match['location'];
+}
+
+/**
+ * Display brand name for A2P legal copy.
+ *
+ * @param array<string, mixed>|null $location Location row.
+ * @return string
+ */
+function dte_a2p_brand_name( $location = null ) {
+	if ( ! is_array( $location ) ) {
+		$location = dte_a2p_current_location();
+	}
+	if ( is_array( $location ) && ! empty( $location['name'] ) ) {
+		return trim( (string) $location['name'] );
+	}
+
+	return 'Dog Training Elite';
+}
+
+/**
+ * Public phone for A2P HELP / contact lines.
+ *
+ * @param array<string, mixed>|null $location Location row.
+ * @return string
+ */
+function dte_a2p_brand_phone( $location = null ) {
+	if ( ! is_array( $location ) ) {
+		$location = dte_a2p_current_location();
+	}
+	if ( is_array( $location ) && ! empty( $location['phone'] ) ) {
+		return trim( (string) $location['phone'] );
+	}
+
+	return '';
+}
+
+/**
+ * Mailing / street line for Privacy contact (from Locations admin).
+ *
+ * @param array<string, mixed>|null $location Location row.
+ * @return string
+ */
+function dte_a2p_brand_address( $location = null ) {
+	if ( ! is_array( $location ) ) {
+		$location = dte_a2p_current_location();
+	}
+	if ( ! is_array( $location ) ) {
+		return '';
+	}
+	$address = trim( (string) ( isset( $location['address'] ) ? $location['address'] : '' ) );
+	return preg_replace( '/\s+/', ' ', $address );
 }
 
 /**
@@ -314,11 +434,53 @@ function dte_a2p_apply_privacy_policy( $html ) {
 		}
 	}
 
+	// Issue 2 — blank "available at: /" template leftover.
+	$loc_base = dte_a2p_location_base();
+	$site_url = dte_a2p_absolute_url( $loc_base !== '' ? $loc_base : '/' );
+	$html     = preg_replace(
+		'#available at:\s*(?:<a\b[^>]*>\s*/\s*</a>|/)#i',
+		'available at: <a href="' . esc_url( $loc_base !== '' ? $loc_base : '/' ) . '">' . esc_html( $site_url ) . '</a>',
+		$html,
+		1
+	);
+	$html = is_string( $html ) ? $html : '';
+
+	// Issue 8 — Last Revised date under the policy heading.
+	if ( false === stripos( $html, 'Last Revised:' ) && false === stripos( $html, 'Last Revised</' ) ) {
+		$revised = ' <p><strong>Last Revised:</strong> December 15, 2026</p> ';
+		$html    = preg_replace(
+			'#(Website Privacy Policy\s*</h2>\s*<hr[^>]*>\s*</div>)#i',
+			'$1' . $revised,
+			$html,
+			1
+		);
+		$html = is_string( $html ) ? $html : '';
+	}
+
+	// Issue 3 — How to Contact Us must list reachable details (re-apply late; street strip can clear an earlier pass).
+	$location = dte_a2p_current_location();
+	$brand    = dte_a2p_brand_name( $location );
+	$phone    = dte_a2p_brand_phone( $location );
+	$address  = dte_a2p_brand_address( $location );
+	$contact  = ( $loc_base !== '' ? $loc_base : '' ) . '/contact';
+	$contact_p = '<p> We value your opinions and welcome your feedback. To contact us about this Policy or your Personal Information, '
+		. ( $phone !== ''
+			? 'call ' . esc_html( $brand ) . ' at <a href="tel:' . esc_attr( preg_replace( '/[^\d+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a>, or use our <a href="' . esc_url( $contact ) . '">Contact page</a>.'
+			: 'use our <a href="' . esc_url( $contact ) . '">Contact page</a>.' )
+		. ( $address !== '' ? ' Mailing address: <span class="dte-a2p-mailing-address">' . esc_html( $address ) . '</span>.' : '' )
+		. ' </p>';
+	$html = preg_replace(
+		'#(<h3>\s*How to Contact Us\s*</h3>\s*)<p>\s*We value your opinions and welcome your feedback\.\s*To contact us about this Policy or your Personal Information,[\s\S]*?</p>#i',
+		'$1' . $contact_p,
+		$html,
+		1
+	);
+
 	return is_string( $html ) ? $html : '';
 }
 
 /**
- * Add an SMS Terms footer link beside Privacy Policy (sitewide).
+ * Add SMS Terms + Terms & Conditions footer links beside Privacy Policy.
  *
  * @param string $html Page HTML.
  * @return string
@@ -327,55 +489,61 @@ function dte_a2p_apply_footer_sms_link( $html ) {
 	if ( ! is_string( $html ) || $html === '' ) {
 		return $html;
 	}
-	// Normalize separator when the SMS Terms link already exists (Privacy Policy | SMS Terms).
-	if ( strpos( $html, 'dte-a2p-sms-terms-link' ) !== false ) {
-		$normalized = preg_replace(
-			'#(</a>)(\s*\|?\s*)(<a\b[^>]*class=(["\'])[^"\']*dte-a2p-sms-terms-link[^"\']*\4[^>]*>\s*SMS Terms\s*</a>)#i',
-			'$1 | $3',
-			$html,
-			1
-		);
-		return is_string( $normalized ) ? $normalized : $html;
-	}
 
-	$sms  = dte_a2p_sms_terms_url();
-	$link = ' | <a class="dte-a2p-sms-terms-link" href="' . esc_url( $sms ) . '">SMS Terms</a>';
+	$sms   = dte_a2p_sms_terms_url();
+	$terms = dte_a2p_terms_url();
+	$sms_link   = ' | <a class="dte-a2p-sms-terms-link" href="' . esc_url( $sms ) . '">SMS Terms</a>';
+	$terms_link = ' | <a class="dte-a2p-terms-link" href="' . esc_url( $terms ) . '">Terms &amp; Conditions</a>';
 
-	// Insert after every Privacy Policy anchor that points at privacy-policy
-	// (national + location footers). Skip when the next sibling is already SMS Terms.
-	$updated = preg_replace_callback(
-		'#(<a\b[^>]*href=(["\'])([^"\']*privacy-policy[^"\']*)\2[^>]*>\s*Privacy Policy\s*</a>)(\s*)(?!<a\b[^>]*class=(["\'])[^"\']*dte-a2p-sms-terms-link)#i',
-		static function ( $m ) use ( $link ) {
-			return $m[1] . $link . ( isset( $m[4] ) ? $m[4] : '' );
-		},
-		$html,
-		-1,
-		$count
+	// Refresh href on existing SMS Terms links (anchor → dedicated page).
+	$html = preg_replace(
+		'#(<a\b[^>]*class=(["\'])[^"\']*dte-a2p-sms-terms-link[^"\']*\2[^>]*\bhref=(["\']))[^"\']*(\3)#i',
+		'$1' . esc_url( $sms ) . '$4',
+		$html
 	);
+	$html = is_string( $html ) ? $html : '';
 
-	if ( is_string( $updated ) && $count > 0 ) {
-		return $updated;
+	if ( strpos( $html, 'dte-a2p-sms-terms-link' ) === false ) {
+		$updated = preg_replace_callback(
+			'#(<a\b[^>]*href=(["\'])([^"\']*privacy-policy[^"\']*)\2[^>]*>\s*Privacy Policy\s*</a>)(\s*)(?!<a\b[^>]*class=(["\'])[^"\']*dte-a2p-sms-terms-link)#i',
+			static function ( $m ) use ( $sms_link ) {
+				return $m[1] . $sms_link . ( isset( $m[4] ) ? $m[4] : '' );
+			},
+			$html,
+			-1,
+			$count
+		);
+		if ( is_string( $updated ) && $count > 0 ) {
+			$html = $updated;
+		} else {
+			$needle = '>Privacy Policy</a>';
+			$pos    = stripos( $html, $needle );
+			if ( false !== $pos ) {
+				$start = max( 0, $pos - 180 );
+				$chunk = substr( $html, $start, ( $pos - $start ) + strlen( $needle ) );
+				if ( stripos( $chunk, 'privacy-policy' ) !== false ) {
+					$at   = $pos + strlen( $needle );
+					$html = substr( $html, 0, $at ) . $sms_link . substr( $html, $at );
+				}
+			}
+		}
 	}
 
-	// Fallback: first plain ">Privacy Policy</a>" near a privacy-policy href.
-	$needle = '>Privacy Policy</a>';
-	$offset = 0;
-	$len    = strlen( $html );
-	while ( $offset < $len ) {
-		$pos = stripos( $html, $needle, $offset );
-		if ( $pos === false ) {
-			break;
+	// Terms & Conditions after SMS Terms (Issue 6).
+	if ( strpos( $html, 'dte-a2p-terms-link' ) === false ) {
+		$updated = preg_replace(
+			'#(<a\b[^>]*class=(["\'])[^"\']*dte-a2p-sms-terms-link[^"\']*\2[^>]*>\s*SMS Terms\s*</a>)#i',
+			'$1' . $terms_link,
+			$html,
+			-1,
+			$count
+		);
+		if ( is_string( $updated ) && $count > 0 ) {
+			$html = $updated;
 		}
-		$start = max( 0, $pos - 180 );
-		$chunk = substr( $html, $start, ( $pos - $start ) + strlen( $needle ) );
-		if ( stripos( $chunk, 'privacy-policy' ) !== false ) {
-			$at = $pos + strlen( $needle );
-			return substr( $html, 0, $at ) . $link . substr( $html, $at );
-		}
-		$offset = $pos + strlen( $needle );
 	}
 
-	return $html;
+	return is_string( $html ) ? $html : '';
 }
 
 /**
@@ -405,7 +573,9 @@ function dte_a2p_inject_form_consent_script( $html ) {
 			'html'    => $label,
 			'privacy' => $privacy,
 			'sms'     => $sms,
+			'terms'   => dte_a2p_terms_url(),
 			'legacy'  => dte_a2p_legacy_sms_consent_strings(),
+			'purchase'=> 'Consent is not a condition of purchase.',
 		)
 	);
 	if ( ! is_string( $payload ) || $payload === '' ) {
@@ -419,15 +589,50 @@ function dte_a2p_inject_form_consent_script( $html ) {
 		. 'function ensureFooter(){'
 		. 'var existing=document.querySelector("a.dte-a2p-sms-terms-link");'
 		. 'if(existing){'
+		. 'existing.href=CFG.sms;'
 		. 'var prev=existing.previousSibling;'
 		. 'if(!prev||prev.nodeType!==3||!/\\|/.test(prev.nodeValue||"")){existing.insertAdjacentText("beforebegin"," | ");}'
-		. 'return;}'
+		. '}else{'
 		. 'var links=document.querySelectorAll(\'a[href*="privacy-policy"]\');'
 		. 'for(var i=0;i<links.length;i++){'
 		. 'var a=links[i]; if(norm(a.textContent)!=="Privacy Policy")continue;'
 		. 'var sms=document.createElement("a"); sms.className="dte-a2p-sms-terms-link"; sms.href=CFG.sms; sms.textContent="SMS Terms";'
 		. 'if(a.parentNode){a.insertAdjacentElement("afterend",sms); a.insertAdjacentText("afterend"," | ");}'
 		. 'break;}}'
+		. 'existing=document.querySelector("a.dte-a2p-sms-terms-link");}'
+		. 'if(existing&&!document.querySelector("a.dte-a2p-terms-link")){'
+		. 'var t=document.createElement("a"); t.className="dte-a2p-terms-link"; t.href=CFG.terms; t.textContent="Terms & Conditions";'
+		. 'existing.insertAdjacentElement("afterend",t); existing.insertAdjacentText("afterend"," | ");'
+		. '}'
+		. 'var smsAnchors=document.querySelectorAll(\'a[href*="#text-messaging-terms"],a[href*="sms-terms"]\');'
+		. 'for(var s=0;s<smsAnchors.length;s++){if(/text messaging terms|sms terms/i.test(norm(smsAnchors[s].textContent))){smsAnchors[s].href=CFG.sms;}}'
+		. '}'
+		. 'function ensurePurchaseClause(root){'
+		. 'if(!root||!root.querySelectorAll)return;'
+		. 'var nodes=root.querySelectorAll("label,span,div,p,small");'
+		. 'for(var i=0;i<nodes.length;i++){'
+		. 'var el=nodes[i],t=norm(el.textContent);'
+		. 'if(t.length<40||t.length>600)continue;'
+		. 'if(!/(appointment reminders|service updates|quotes|non-marketing|transactional)/i.test(t))continue;'
+		. 'if(/promotional|marketing SMS|special offers/i.test(t)&&!/appointment reminders/i.test(t))continue;'
+		. 'if(/consent is not a condition of purchase/i.test(t))continue;'
+		. 'if(!/by checking this box/i.test(t))continue;'
+		. 'el.appendChild(document.createTextNode(" "+CFG.purchase));'
+		. '}}'
+		. 'function makePhoneOptional(root){'
+		. 'if(!root||!root.querySelectorAll)return;'
+		. 'var inputs=root.querySelectorAll("input");'
+		. 'for(var i=0;i<inputs.length;i++){'
+		. 'var inp=inputs[i],nm=(inp.getAttribute("name")||"")+" "+(inp.id||"")+" "+(inp.getAttribute("autocomplete")||"");'
+		. 'if(!/phone|tel/i.test(nm)&&String(inp.type||"").toLowerCase()!=="tel")continue;'
+		. 'inp.required=false; inp.removeAttribute("required"); inp.removeAttribute("aria-required");'
+		. 'var lab=inp.id&&root.querySelector?root.querySelector(\'label[for="\'+inp.id+\'"]\'):null;'
+		. 'if(!lab&&inp.closest)lab=inp.closest("label");'
+		. 'if(lab){lab.innerHTML=String(lab.innerHTML||"").replace(/Phone\\s*\\*/gi,"Phone");}'
+		. '}'
+		. 'var labels=root.querySelectorAll("label");'
+		. 'for(var j=0;j<labels.length;j++){if(/^Phone\\s*\\*$/i.test(norm(labels[j].textContent))){labels[j].textContent="Phone";}}'
+		. '}'
 		. 'function replaceTextNodes(node){'
 		. 'if(!node)return false; var changed=false;'
 		. 'for(var i=0;i<node.childNodes.length;i++){'
@@ -476,6 +681,7 @@ function dte_a2p_inject_form_consent_script( $html ) {
 		. 'var boxes=[]; try{ boxes=root.querySelectorAll(\'input[type="checkbox"][name*="text_opt"],input[type="checkbox"][name*="sms"],input[type="checkbox"][name*="opt_in"]\'); }catch(e){}'
 		. 'for(var b=0;b<boxes.length;b++){if(boxes[b].checked){boxes[b].checked=false;boxes[b].removeAttribute("checked");}}'
 		. '}catch(e){}'
+		. 'try{ensurePurchaseClause(root);makePhoneOptional(root);}catch(e){}'
 		. '}'
 		. 'function run(){try{ensureFooter();walk(document,0);}catch(e){}}'
 		. 'function schedule(){if(timer)return;timer=setTimeout(function(){timer=null;run();},200);}'
@@ -500,6 +706,162 @@ function dte_a2p_inject_form_consent_script( $html ) {
 }
 
 /**
+ * Whether this location rest path is an A2P legal document we synthesize.
+ *
+ * @param string $rest Path rest under the studio.
+ * @return string Empty, or 'terms' / 'sms-terms'.
+ */
+function dte_a2p_legal_rest_kind( $rest ) {
+	$rest = strtolower( trim( (string) $rest, '/' ) );
+	if ( in_array( $rest, array( 'terms', 'terms-and-conditions', 'tos', 'terms-of-service' ), true ) ) {
+		return 'terms';
+	}
+	if ( in_array( $rest, array( 'sms-terms', 'sms-policy', 'text-terms', 'text-messaging-terms' ), true ) ) {
+		return 'sms-terms';
+	}
+
+	return '';
+}
+
+/**
+ * Body HTML for Terms & Conditions (includes SMS section from audit).
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return string
+ */
+function dte_a2p_terms_body_html( $location ) {
+	$brand   = dte_a2p_brand_name( $location );
+	$phone   = dte_a2p_brand_phone( $location );
+	$privacy = dte_a2p_privacy_url();
+	$help    = $phone !== '' ? ' or call ' . esc_html( $phone ) : '';
+
+	return '<h2> Terms &amp; Conditions </h2> <hr class="my-8" />'
+		. '<p> These Terms &amp; Conditions govern your use of the ' . esc_html( $brand ) . ' website and related online services. By using this website, you agree to these terms. </p>'
+		. '<h3> Website Use </h3>'
+		. '<p> Content on this site is provided for general information about dog training services offered by ' . esc_html( $brand ) . '. You may not misuse the site, attempt unauthorized access, or use our content for unlawful purposes. </p>'
+		. '<h3> Services </h3>'
+		. '<p> Training packages, schedules, and availability are described on the site for convenience and may change. A free assessment or consultation does not create a service contract until confirmed by ' . esc_html( $brand ) . '. </p>'
+		. '<h3 id="text-messaging-program"> Text Messaging (SMS) Program </h3>'
+		. '<p> By checking an SMS consent box on our website, you agree to receive text messages from ' . esc_html( $brand ) . ' at the number you provide. Transactional messages may include appointment reminders, quotes and service updates. Promotional messages are sent only if you check the separate marketing box. </p>'
+		. '<p> Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. </p>'
+		. '<p> Reply <strong>STOP</strong> at any time to opt out. Reply <strong>HELP</strong> for help' . $help . '. </p>'
+		. '<p> Carriers are not liable for delayed or undelivered messages. </p>'
+		. '<p> Your mobile information and SMS opt-in data will not be shared with third parties or affiliates for marketing or promotional purposes. See our <a href="' . esc_url( $privacy ) . '">Privacy Policy</a>. </p>'
+		. '<h3> Limitation of Liability </h3>'
+		. '<p> To the fullest extent permitted by law, ' . esc_html( $brand ) . ' is not liable for indirect or consequential damages arising from use of this website. </p>'
+		. '<h3> Changes </h3>'
+		. '<p> We may update these Terms &amp; Conditions from time to time. The revised terms will be posted on this page. </p>';
+}
+
+/**
+ * Body HTML for standalone SMS Terms page.
+ *
+ * @param array<string, mixed> $location Location row.
+ * @return string
+ */
+function dte_a2p_sms_terms_body_html( $location ) {
+	$brand   = dte_a2p_brand_name( $location );
+	$phone   = dte_a2p_brand_phone( $location );
+	$privacy = dte_a2p_privacy_url();
+	$terms   = dte_a2p_terms_url();
+	$help    = $phone !== '' ? ' or call us at ' . esc_html( $phone ) : '';
+
+	return '<h2> Text Messaging (SMS) Terms </h2> <hr class="my-8" />'
+		. '<p> ' . esc_html( $brand ) . ' offers a text messaging program to people who opt in through the forms on our website. Messages may include appointment confirmations and reminders, scheduling updates, quotes, training follow ups, customer care messages and review requests. If you also opt in to marketing messages, you may receive special offers and promotional announcements. </p>'
+		. '<p> Consent to receive text messages is not a condition of purchase. Providing your phone number alone does not opt you in. </p>'
+		. '<p> Message frequency varies based on your inquiry and scheduled services. Message and data rates may apply. </p>'
+		. '<p> To stop receiving messages, reply <strong>STOP</strong> to any message. You will receive one confirmation message and no further messages after that. To rejoin, opt in again through our website. </p>'
+		. '<p> For help, reply <strong>HELP</strong>' . $help . '. </p>'
+		. '<p> Carriers are not liable for delayed or undelivered messages. </p>'
+		. '<p> No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties. </p>'
+		. '<p> See our <a href="' . esc_url( $privacy ) . '">Privacy Policy</a> and our <a href="' . esc_url( $terms ) . '">Terms &amp; Conditions</a> for more information. </p>';
+}
+
+/**
+ * Build a legal page from the location Privacy Policy shell.
+ *
+ * @param array{location:array<string,mixed>,rest:string} $match Location match.
+ * @return string HTML or empty.
+ */
+function dte_a2p_legal_document_html( $match ) {
+	if ( ! is_array( $match ) || empty( $match['location'] ) || ! is_array( $match['location'] ) ) {
+		return '';
+	}
+	$kind = dte_a2p_legal_rest_kind( isset( $match['rest'] ) ? $match['rest'] : '' );
+	if ( $kind === '' ) {
+		return '';
+	}
+
+	$location = $match['location'];
+	$base     = '';
+	if ( function_exists( 'dte_location_public_slug' ) ) {
+		$slug = dte_location_public_slug( $location );
+		if ( $slug !== '' ) {
+			$base = '/' . $slug;
+		}
+	}
+	if ( $base === '' && ! empty( $location['path'] ) ) {
+		$base = untrailingslashit( (string) $location['path'] );
+	}
+	if ( $base === '' || $base === '/' ) {
+		return '';
+	}
+
+	$privacy_path = $base . '/privacy-policy';
+	$shell        = '';
+	if ( function_exists( 'dte_location_page_html' ) ) {
+		$shell = (string) dte_location_page_html( $privacy_path );
+	}
+	if ( $shell === '' && function_exists( 'dte_mirror_fetch_html' ) && function_exists( 'dte_page_object_key' ) ) {
+		$fetched = dte_mirror_fetch_html( dte_page_object_key( $privacy_path ) );
+		if ( is_string( $fetched ) ) {
+			$shell = $fetched;
+		}
+	}
+	if ( $shell === '' && function_exists( 'dte_restore_location_html' ) ) {
+		$shell = (string) dte_restore_location_html( $privacy_path );
+	}
+	if ( $shell === '' ) {
+		return '';
+	}
+
+	$title = ( $kind === 'sms-terms' ) ? 'Text Messaging (SMS) Terms' : 'Terms & Conditions';
+	$body  = ( $kind === 'sms-terms' ) ? dte_a2p_sms_terms_body_html( $location ) : dte_a2p_terms_body_html( $location );
+	$brand = dte_a2p_brand_name( $location );
+
+	$shell = preg_replace( '#<title>[^<]*</title>#i', '<title>' . esc_html( $title . ' | ' . $brand ) . '</title>', $shell, 1 );
+	$shell = is_string( $shell ) ? $shell : '';
+	$shell = preg_replace( '#(<h1\b[^>]*>)(.*?)(</h1>)#is', '$1 ' . esc_html( $title ) . ' $3', $shell, 1 );
+	$shell = is_string( $shell ) ? $shell : '';
+
+	// Swap the privacy article (through end of How to Contact Us section) for legal body.
+	$replaced = preg_replace(
+		'#<h2[^>]*>\s*Website Privacy Policy\s*</h2>[\s\S]*?please contact us\.\s*</p>\s*</div>\s*</section>#i',
+		$body . ' </div> </section>',
+		$shell,
+		1,
+		$count
+	);
+	if ( ! is_string( $replaced ) || ! $count ) {
+		$replaced = preg_replace(
+			'#<h2[^>]*>\s*Website Privacy Policy\s*</h2>[\s\S]*?</section>#i',
+			$body . ' </section>',
+			$shell,
+			1,
+			$count
+		);
+	}
+	if ( is_string( $replaced ) && $count > 0 ) {
+		$shell = $replaced;
+	} else {
+		return '';
+	}
+
+	// Drop leftover privacy-only package clutter when possible is fine to leave; reviewers care about legal body.
+	return $shell;
+}
+
+/**
  * Apply all A2P compliance rewrites for the public HTML pipeline.
  *
  * @param string $html Page HTML.
@@ -509,6 +871,14 @@ function dte_a2p_apply( $html ) {
 	$html = dte_a2p_apply_sms_consent( $html );
 	$html = dte_a2p_apply_privacy_policy( $html );
 	$html = dte_a2p_apply_footer_sms_link( $html );
+	// Point form / footer Text Messaging Terms anchors at the dedicated SMS Terms page.
+	$sms = dte_a2p_sms_terms_url();
+	$html = preg_replace(
+		'~href=(["\'])([^"\']*privacy-policy#text-messaging-terms)\1~i',
+		'href=$1' . esc_url( $sms ) . '$1',
+		$html
+	);
+	$html = is_string( $html ) ? $html : '';
 	// Inject fixer last so consent rewrites cannot corrupt its CFG/legacy strings.
 	$html = dte_a2p_inject_form_consent_script( $html );
 	return $html;

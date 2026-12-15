@@ -2319,6 +2319,11 @@ function dte_requested_hub_member( $hub ) {
 		return $raw;
 	}
 
+	// Sole studio on this hub (e.g. cleveland → northeast-ohio): no zip pick required.
+	if ( count( $hubs[ $hub ] ) === 1 ) {
+		return (string) $hubs[ $hub ][0];
+	}
+
 	return '';
 }
 
@@ -4066,6 +4071,7 @@ function dte_location_facility_directory() {
 		array( '8801 University Ave, Suite D-22, Clive, IA 50325', array( 'des-moines', 'des-moines-ia' ) ),
 		array( '107 W. 23rd Street, Suite W-6, Panama City, FL 32405', array( 'panama-city', 'emerald-coast', 'emeraldcoast' ) ),
 		array( '23150 Lorain Rd, North Olmsted, OH 44070', array( 'greater-cleveland' ) ),
+		array( '6119 Highland Rd, Highland Heights, OH 44143', array( 'northeast-ohio', 'neohio', 'northeastohio' ) ),
 		array( '5001 Farm to Market 165, Dripping Springs, TX 78620', array( 'hillcountry', 'hill-country' ) ),
 		array( '10971 County Line Rd, Madison County, AL 35758', array( 'huntsville', 'huntsville-al' ) ),
 		array( '468 Gradle Drive, Suite 100, Carmel, IN 46032', array( 'indianapolis', 'indianapolis-in', 'carmel', 'fishers', 'carmel-fishers', 'carmel-fishers-in' ) ),
@@ -4116,6 +4122,7 @@ function dte_location_facility_pin_directory() {
 	}
 
 	$map = array(
+		'6119 Highland Rd, Highland Heights, OH 44143'             => array( 'lat' => '41.552763', 'lng' => '-81.458618' ),
 		'28921 US Hwy 19N, Clearwater, FL 33761'                   => array( 'lat' => '28.0356663', 'lng' => '-82.7376011' ),
 		'468 Gradle Drive, Suite 100, Carmel, IN 46032'            => array( 'lat' => '39.9287687', 'lng' => '-86.0952946' ),
 		'2004 Commercial Way, Green Bay, WI 54311'                 => array( 'lat' => '44.4696725', 'lng' => '-87.9833371' ),
@@ -4240,6 +4247,20 @@ function dte_location_strip_unpublished_street( $html, $location ) {
 		}
 		if ( $facility !== '' && stripos( $facility, $needle ) !== false ) {
 			continue;
+		}
+		// Keep A2P Privacy "How to Contact Us" mailing line (Twilio reviewers require it).
+		if ( false !== stripos( $html, 'dte-a2p-mailing-address' ) && false !== stripos( $html, $needle ) ) {
+			$parts = preg_split( '#(<span\b[^>]*\bdte-a2p-mailing-address\b[^>]*>.*?</span>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+			if ( is_array( $parts ) ) {
+				foreach ( $parts as $i => $part ) {
+					if ( $i % 2 === 1 ) {
+						continue; // protected span
+					}
+					$parts[ $i ] = str_ireplace( $needle, '', $part );
+				}
+				$html = implode( '', $parts );
+				continue;
+			}
 		}
 		$html = str_ireplace( $needle, '', $html );
 	}

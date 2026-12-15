@@ -32,7 +32,27 @@ function dte_render_not_found() {
 	if ( $location && function_exists( 'dte_apply_location_widgets' ) ) {
 		$html = dte_apply_location_widgets( $html, $location );
 	}
+	// Master list #6 — 404 pages must not advertise corporate LocalBusiness schema.
+	$html = dte_not_found_strip_business_schema( $html );
 	dte_send_html( $html, 404 );
+}
+
+/**
+ * Remove LocalBusiness JSON-LD from 404 documents.
+ *
+ * @param string $html 404 HTML.
+ * @return string
+ */
+function dte_not_found_strip_business_schema( $html ) {
+	if ( ! is_string( $html ) || $html === '' || false === stripos( $html, 'LocalBusiness' ) ) {
+		return $html;
+	}
+	$out = preg_replace(
+		'#<script\b[^>]*type=(["\'])application/ld\+json\1[^>]*>\s*\{[\s\S]*?LocalBusiness[\s\S]*?\}\s*</script>#i',
+		'',
+		$html
+	);
+	return is_string( $out ) ? $out : $html;
 }
 
 /**
