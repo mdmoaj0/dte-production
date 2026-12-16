@@ -6323,6 +6323,14 @@ function dte_enhance_html($html) {
         $html = dte_repair_ld_json_scripts($html);
     }
 
+    // Native templates echo their enhanced HTML without going through dte_send_html().
+    if (function_exists('dte_attribution_prepare_page') && !is_customize_preview()) {
+        $path = dte_request_path();
+        if (dte_is_template_path($path)) {
+            $html = dte_attribution_prepare_page($html, $path);
+        }
+    }
+
     return $html;
 }
 
