@@ -29,3 +29,11 @@ test('leaves unrelated destinations, logins, conflicts, non-redirects and POST a
         const {next,res}=run(...args);assert.equal(next,res);
     }
 });
+
+test('Denver inquiry pages stay with the local site', async () => {
+    const {readFileSync} = await import('node:fs');
+    const theme = readFileSync(new URL('../inc/mirror.php',import.meta.url),'utf8');
+    for (const page of ['contact','get-started']) {
+        assert.equal(theme.includes("'/denver/"+page+"' => '/"+page+"'"),false);
+    }
+});

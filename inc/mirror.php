@@ -408,8 +408,6 @@ function dte_migration_sheet_redirects() {
         '/denver/classes' => '/classes',
         '/denver/classes/puppy' => '/classes/puppy',
         '/denver/classes/puppy/socialization' => '/classes/puppy/socialization',
-        '/denver/contact' => '/contact',
-        '/denver/get-started' => '/get-started',
         '/denver/pricing' => '/pricing',
         '/denver/privacy-policy' => '/privacy-policy',
         '/denver/professional-dog-trainers' => '/professional-dog-trainers',
