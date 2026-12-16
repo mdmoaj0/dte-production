@@ -20,7 +20,7 @@ function dte_attribution_prepare_page($html, $path) {
 (function () {
     const script = document.currentScript;
     const origin = location.origin;
-    const scope = script.dataset.scope;
+    const scope = script.dataset.scope || '';
     const key = 'dte.inquiry-attribution.v1:' + scope;
     const lifetime = 30 * 60 * 1000;
     const fields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
@@ -31,7 +31,7 @@ function dte_attribution_prepare_page($html, $path) {
     function mayStore() {
         if (navigator.globalPrivacyControl === true) return false;
         let consent;
-        for (const entry of window.dataLayer || []) {
+        for (const entry of Array.isArray(window.dataLayer) ? window.dataLayer : []) {
             if (entry?.[0] === 'consent' && ['default', 'update'].includes(entry[1])) {
                 consent = entry[2]?.analytics_storage ?? consent;
             }
@@ -60,13 +60,13 @@ function dte_attribution_prepare_page($html, $path) {
         return fields.some(name => params.has(name)) || clickKeys.some(name => params.has(name));
     }
 
-    function fromStorage(name) {
+    function fromStorage(name, storageKey = key) {
         return storage(name, area => {
-            const record = JSON.parse(area.getItem(key) || 'null');
+            const record = JSON.parse(area.getItem(storageKey) || 'null');
             const age = Date.now() - record?.time;
             if (!Number.isFinite(age) || age < 0 || age >= lifetime || !record.values ||
                 typeof record.values !== 'object' || Array.isArray(record.values)) {
-                area.removeItem(key);
+                area.removeItem(storageKey);
                 return undefined;
             }
             const values = utms(new URLSearchParams(record.values));
@@ -78,15 +78,37 @@ function dte_attribution_prepare_page($html, $path) {
     }
 
     const page = new URL(location.href);
-    const referrer = URL.canParse(document.referrer) ? new URL(document.referrer) : null;
+    let referrer;
+    try { referrer = new URL(document.referrer); } catch { /* Direct or restricted referrer. */ }
+
+    // Only hand a national touch to a studio on an actual same-site navigation.
+    // No visitor, form or click identifiers are created. Vendasta records originUrl
+    // and assigns the submission ID used by the delivery webhook.
+    const nationalKey = 'dte.inquiry-attribution.v1:';
+    const lastScopeKey = 'dte.inquiry-last-scope.v1';
+    const previousScope = mayStore() && storage('sessionStorage', area => area.getItem(lastScopeKey));
+    const fromNational = scope && referrer?.origin === origin &&
+        (referrer.pathname === '/' || previousScope === '');
+    function forget() {
+        for (const name of ['sessionStorage', 'localStorage']) {
+            storage(name, area => {
+                const remove = [key, nationalKey, lastScopeKey];
+                for (let i = 0; i < area.length; i++) {
+                    const item = area.key(i);
+                    if (item?.startsWith(nationalKey)) remove.push(item);
+                }
+                for (const item of remove) area.removeItem(item);
+            });
+        }
+    }
 
     function capture() {
         if (!mayStore()) {
-            storage('sessionStorage', area => area.removeItem(key));
-            storage('localStorage', area => area.removeItem(key));
+            forget();
             return {};
         }
 
+        storage('sessionStorage', area => area.setItem(lastScopeKey, scope));
         let values;
         if (hasCampaign(page.searchParams)) {
             // Campaign and click-only arrivals both supersede an earlier touch.
@@ -103,13 +125,27 @@ function dte_attribution_prepare_page($html, $path) {
             return values;
         }
 
+        if (fromNational) {
+            // The referring home page is more specific than shared storage across tabs.
+            const national = referrer.pathname === '/' && hasCampaign(referrer.searchParams)
+                ? { time: Date.now(), values: utms(referrer.searchParams) }
+                : fromStorage('sessionStorage', nationalKey) ||
+                    (referrer.pathname === '/' && fromStorage('localStorage', nationalKey));
+            if (national) {
+                const encoded = JSON.stringify(national);
+                storage('sessionStorage', area => area.setItem(key, encoded));
+                storage('localStorage', area => area.setItem(key, encoded));
+                return national.values;
+            }
+        }
+
         const tab = fromStorage('sessionStorage');
         if (tab) return tab.values;
 
         // A same-location tagged referrer can identify the new tab's source more precisely
         // than the shared last touch. The referrer's path and raw click IDs are never stored.
         if (referrer?.origin === origin && hasCampaign(referrer.searchParams) &&
-            (!scope || referrer.pathname.split('/')[1] === scope)) {
+            (scope ? referrer.pathname.split('/')[1] === scope : referrer.pathname === '/')) {
             const evidence = utms(referrer.searchParams);
             storage('sessionStorage', area => area.setItem(key, JSON.stringify({ time: Date.now(), values: evidence })));
             return evidence;
@@ -137,7 +173,7 @@ function dte_attribution_prepare_page($html, $path) {
     window.dteMountAttributionForm = function (template) {
         const source = template?.content?.querySelector('script[data-crm-form-widget][data]');
         if (!source) return;
-        if (!mayStore()) capture();
+        if (!mayStore()) current = capture();
         if (!mayStore() || hasCampaign(page.searchParams) || !Object.keys(current).length) {
             restoreEmbed(template, source);
             return;
@@ -166,8 +202,10 @@ function dte_attribution_prepare_page($html, $path) {
             if (event.origin !== origin || event.source !== frame.contentWindow ||
                 event.data?.type !== 'dte-attribution-form-size') return;
             const height = Number(event.data.height);
-            if (!Number.isFinite(height) || height <= 0) return;
+            // A ready widget in a hidden popup reports zero until the popup opens.
+            if (!Number.isFinite(height) || height < 0) return;
             window.clearTimeout(stop);
+            if (height === 0) return;
             frame.style.height = Math.ceil(height) + 'px';
         }
         window.addEventListener('message', onMessage);
@@ -177,7 +215,7 @@ function dte_attribution_prepare_page($html, $path) {
 DTE_ATTRIBUTION;
 
     $scope_attr = esc_attr($scope);
-    $head = '<script id="dte-form-attribution" data-scope="' . $scope_attr . '" nitro-exclude>' .
+    $head = '<script id="dte-form-attribution" data-version="2" data-scope="' . $scope_attr . '" nitro-exclude>' .
         $script . '</script>';
     $offset = $body[0][1] + strlen($body[0][0]);
     $document_head = preg_replace_callback('#</head\s*>#i', static function ($match) use ($head) {
@@ -192,8 +230,12 @@ DTE_ATTRIBUTION;
             return $tag;
         }
 
+        // A collector error must never hide the only copy of the form.
         return '<template>' . $tag . '</template>' .
-            '<script nitro-exclude>window.dteMountAttributionForm(document.currentScript.previousElementSibling);</script>';
+            '<script nitro-exclude>(function(t){try{window.dteMountAttributionForm(t);}' .
+            'catch(e){if(t.isConnected){var s=t.content.querySelector("script"),n=document.createElement("script");' .
+            'for(var i=0;i<s.attributes.length;i++){var a=s.attributes[i];n.setAttribute(a.name,a.value);}' .
+            't.replaceWith(n);}}})(document.currentScript.previousElementSibling);</script>';
     }, substr($html, $offset));
 }
 
