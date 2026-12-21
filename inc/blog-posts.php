@@ -898,6 +898,9 @@ function dte_blog_location_list_is_assigned( $location ) {
 	if ( $slug === '' ) {
 		return false;
 	}
+	if ( $slug === 'kansas-city' ) {
+		return true;
+	}
 	$modes = dte_blog_list_modes();
 
 	return isset( $modes[ $slug ] ) && $modes[ $slug ] === 'assigned';
@@ -1036,6 +1039,26 @@ function dte_blog_apply_assigned_list( $html, $location ) {
 	global $wpdb;
 	$table = dte_blog_posts_table();
 	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE location_slug = %s ORDER BY menu_order ASC, title ASC", $place ), ARRAY_A );
+	if ( empty( $rows ) ) {
+		return $html;
+	}
+	if ( $place === 'kansas-city' ) {
+		usort(
+			$rows,
+			function ( $a, $b ) {
+				$ta = ! empty( $a['post_date'] ) ? (int) strtotime( (string) $a['post_date'] ) : 0;
+				$tb = ! empty( $b['post_date'] ) ? (int) strtotime( (string) $b['post_date'] ) : 0;
+				if ( $ta !== $tb ) {
+					return $tb <=> $ta;
+				}
+				return (int) ( $a['menu_order'] ?? 0 ) <=> (int) ( $b['menu_order'] ?? 0 );
+			}
+		);
+		$per_page    = function_exists( 'dte_blog_posts_per_page' ) ? max( 1, (int) dte_blog_posts_per_page() ) : 9;
+		$total_pages = max( 1, (int) ceil( count( $rows ) / $per_page ) );
+		$page        = function_exists( 'dte_blog_requested_page' ) ? min( $total_pages, max( 1, (int) dte_blog_requested_page() ) ) : 1;
+		$rows        = array_slice( $rows, ( $page - 1 ) * $per_page, $per_page );
+	}
 	$cards = '';
 	foreach ( (array) $rows as $row ) {
 		$shaped = dte_blog_posts_shape( $row );
@@ -1047,6 +1070,21 @@ function dte_blog_apply_assigned_list( $html, $location ) {
 		if ( $image_url !== '' && function_exists( 'dte_blog_normalize_image_url' ) ) {
 			$image_url = dte_blog_normalize_image_url( $image_url );
 		}
+		if ( $place === 'kansas-city' ) {
+			$kc_fallbacks = array(
+				'beach-vacation-with-your-dog'                              => 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media/oak/files/blog/camping.jpg',
+				'keeping-your-dog-cool-this-summer'                         => 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media/oak/files/blog/summer-water.jpeg',
+				'how-service-dogs-improve-the-lives-of-children-with-autism' => 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media/oak/files/images/dogs-kids/dogs-kids-11.jpg',
+				'training-a-bad-dog-real-solutions-for-behavior-struggles'  => 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media/oak/files/images/naughty-dogs/dog-behaviorial-training-7.jpeg',
+				'how-to-keep-your-dog-warm-outside-during-winter'           => 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media/oak/files/blog/winter-walk-safety.jpeg',
+				'how-to-train-your-dog-for-holiday-visitors'                => 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media/oak/files/blog/holiday-puppy-training.jpg',
+				'camping-with-your-canine-tips'                             => 'https://qdftzheevrglffyvcmnz.supabase.co/storage/v1/object/public/media/oak/files/blog/camping.jpg',
+			);
+			$is_broken = $image_url === '' || false !== stripos( $image_url, 'dog-training-202.jpg' ) || false !== stripos( $image_url, 'high-energy-dogs.jpg' );
+			if ( $is_broken && isset( $kc_fallbacks[ $shaped['slug'] ] ) ) {
+				$image_url = $kc_fallbacks[ $shaped['slug'] ];
+			}
+		}
 		$image  = $image_url !== '' ? '<img alt="' . $title . '" src="' . esc_url( $image_url ) . '" />' : '';
 		$cards .= '<div class="col-lg-4 col-md-6 col-12"> <div class="post"> <div class="img"> <picture> ' . $image . ' </picture> </div> <div class="details"> <div class="h6 title"> ' . $title . ' </div> <div class="date"> ' . $date . ' </div> <div class="short-post"> <p> ' . $excerpt . ' </p> </div> <div class="details-bottom"> <div class="read-more"> <a href="' . $href . '">Read More <i class="fa-solid fa-sharp fa-angle-right"></i></a> </div> </div> </div> </div> </div>';
 	}
@@ -1056,7 +1094,42 @@ function dte_blog_apply_assigned_list( $html, $location ) {
 		return $html;
 	}
 
-	return dte_replace_div_inner_at( $html, $open, $cards );
+	$html = dte_replace_div_inner_at( $html, $open, $cards );
+	if ( $place === 'kansas-city' && isset( $page, $total_pages ) && function_exists( 'dte_blog_pagination_html' ) ) {
+		$pager_open = dte_div_open_before( $html, 'class="row wi-blog-pagination"' );
+		if ( false !== $pager_open ) {
+			$html = dte_replace_div_inner_at( $html, $pager_open, dte_blog_pagination_html( $page, $total_pages, '' ) );
+		}
+		// Unwrap #blog-posts + .wi-blog-pagination if trapped inside the hidden hero .form-col.
+		$hero_pos  = strpos( $html, 'nv3-hero-primary-cluster' );
+		$posts_pos = strpos( $html, 'id="blog-posts"' );
+		if ( false !== $hero_pos && false !== $posts_pos && function_exists( 'dte_matching_close' ) ) {
+			$hero_end = dte_matching_close( $html, (int) strrpos( substr( $html, 0, $hero_pos ), '<section' ), 'section' );
+			if ( false !== $hero_end && $posts_pos < $hero_end ) {
+				$posts_div_open = dte_div_open_before( $html, 'id="blog-posts"' );
+				$posts_div_end  = false !== $posts_div_open ? dte_matching_close( $html, $posts_div_open, 'div' ) : false;
+				$posts_div_html = ( false !== $posts_div_open && false !== $posts_div_end ) ? substr( $html, $posts_div_open, $posts_div_end - $posts_div_open ) : '';
+				if ( $posts_div_html !== '' ) {
+					$html = substr( $html, 0, $posts_div_open ) . substr( $html, $posts_div_end );
+					$pager_div_open = dte_div_open_before( $html, 'class="row wi-blog-pagination"' );
+					$pager_div_end  = false !== $pager_div_open ? dte_matching_close( $html, $pager_div_open, 'div' ) : false;
+					$pager_div_html = '';
+					if ( false !== $pager_div_open && false !== $pager_div_end ) {
+						$pager_div_html = substr( $html, $pager_div_open, $pager_div_end - $pager_div_open );
+						$html           = substr( $html, 0, $pager_div_open ) . substr( $html, $pager_div_end );
+					}
+					$hero_pos2 = strpos( $html, 'nv3-hero-primary-cluster' );
+					$hero_end2 = false !== $hero_pos2 ? dte_matching_close( $html, (int) strrpos( substr( $html, 0, $hero_pos2 ), '<section' ), 'section' ) : false;
+					if ( false !== $hero_end2 ) {
+						$blog_section = '<section class="bump-up-lg pt-lg-0 pt-section" style="--bump-up-lg:5rem"><div class="container"><div class="row"><div class="col-12"><div class="well desktop-only-1 mobile-only- box-shadow" style="--background-color:var(--light);">' . $posts_div_html . $pager_div_html . '</div></div></div></div></section>';
+						$html         = substr( $html, 0, $hero_end2 ) . $blog_section . substr( $html, $hero_end2 );
+					}
+				}
+			}
+		}
+	}
+
+	return $html;
 }
 
 /**

@@ -1137,13 +1137,173 @@ function dte_team_patch_bio_popup( $html, $bio_id, $title, $bio ) {
  * @param string $path Request path.
  * @return string
  */
+/**
+ * Updated 9-member staff roster for Dog Training Elite Kansas City.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function dte_team_kansas_city_roster() {
+	$base = trailingslashit( get_template_directory_uri() ) . 'assets/images/team/kansas-city/';
+	return array(
+		array(
+			'id'         => 991001,
+			'name'       => 'Chuck Klingsick',
+			'title'      => 'Owner/ President',
+			'bio'        => "As the Owner of Dog Training Elite Kansas City, Chuck is passionate about strengthening the bond between dogs and their families. Originally from the St. Louis area, Chuck lived in Indiana, where he met his wife and started a family, before settling in Kansas City.\n\nAn entrepreneur from an early age, Chuck owned a photography business while attending college before embarking on a successful, 30-year career in software development and project management. A career transition provided the opportunity to pursue his lifelong passion for dogs and helping others.\n\nDrawn to Dog Training Elite\xE2\x80\x99s relationship-based training philosophy, Chuck is dedicated to improving the quality of life for dogs and their owners through effective communication, trust, and consistency. He takes pride in helping families experience the confidence, companionship, and freedom that come with a well-trained dog.\n\nOutside of work, Chuck enjoys fishing, volunteering with the Knights of Columbus, and spending time outdoors with his three dogs: Zeta, Stark, and Sir Isaac Newton.",
+			'photo'      => $base . 'chuck-klingsick.jpg',
+			'photo_webp' => '',
+			'pages'      => array( 'kansas-city' ),
+			'active'     => true,
+		),
+		array(
+			'id'         => 991002,
+			'name'       => 'Cat Klingsick',
+			'title'      => 'Master Trainer',
+			'bio'        => "A lifelong Kansas City-area resident, Cat has always believed that dogs are more than pets\xE2\x80\x94they are cherished members of the family. Her passion for dogs and their well-being has inspired her dedication to helping families strengthen their relationships with their canine companions through trust, communication, and effective training.\n\nFrom an early age, Cat knew she wanted a career working with dogs, particularly in K-9 handling and training. She recalls, \xE2\x80\x9CWhile my best friend dreamed of becoming a doctor, I always knew I wanted to work with dogs- especially training them.\xE2\x80\x9D\n\nCat brings genuine compassion, enthusiasm, and a lifelong love of dogs to her work at Dog Training Elite, where she enjoys helping dogs and their owners build lasting bonds.\n\nOutside of work, Cat enjoys photography, hiking, writing, and exploring the outdoors. She also loves spending time with her own four-legged companion, Ygritte, an adorable Black Labrador and Saint Bernard mix.",
+			'photo'      => $base . 'cat-klingsick.jpg',
+			'photo_webp' => '',
+			'pages'      => array( 'kansas-city' ),
+			'active'     => true,
+		),
+		array(
+			'id'         => 991003,
+			'name'       => 'Kaylee Phillips',
+			'title'      => 'Trainer/ Office Admin',
+			'bio'        => "Kaylee\xE2\x80\x99s journey with Dog Training Elite began in November 2021 when she sought guidance on obtaining a service dog. Inspired by her experience as a client, she discovered a passion for helping others build stronger relationships with their dogs.\n\nAfter more than a decade in the green industry, Kaylee pursued her new calling, joining Dog Training Elite\xE2\x80\x99s trainer apprenticeship program in October 2022. Since then, her role has evolved into operations, where she supports clients, trainers, and the overall training experience.\n\n\xE2\x80\x9CMy purpose is to help others navigate the same overwhelming journey I once faced when seeking a service dog.\xE2\x80\x9D\n\nA lifelong Kansas City-area resident, Kaylee brings compassion, firsthand experience, and dedication to every client interaction. She currently lives in Kansas City with her two beloved Golden Retrievers, Olivia and Flora, her service dog.",
+			'photo'      => $base . 'kaylee-phillips.jpg',
+			'photo_webp' => '',
+			'pages'      => array( 'kansas-city' ),
+			'active'     => true,
+		),
+		array(
+			'id'         => 991005,
+			'name'       => 'Kim Brennan',
+			'title'      => 'Trainer',
+			'bio'        => "Kim\xE2\x80\x99s lifelong passion for animals began at age five when her grandfather, affectionately known as \xE2\x80\x9CGrandpa Doc,\xE2\x80\x9D gave her a pony for her birthday. That special gift sparked a love for animals that has remained a defining part of her life.\n\nOver the years, Kim has bred and shown Quarter Horses, worked with and hunted alongside Labrador Retrievers, and even taught her Egyptian Mau cats to perform tricks. Originally from Nebraska, she has lived in 12 different states, gaining a wealth of experiences and perspectives along the way.\n\nFollowing a successful career in the paper industry, where she advanced to a corporate leadership role in quality management and operations, Kim has made Lee\xE2\x80\x99s Summit her home.\n\nNow embracing an exciting new chapter with Dog Training Elite, Kim combines her professional experience with her lifelong love of animals to help families build stronger connections, improve communication, and develop lasting relationships with their beloved canine companions.",
+			'photo'      => $base . 'kim-brennan.jpg',
+			'photo_webp' => '',
+			'pages'      => array( 'kansas-city' ),
+			'active'     => true,
+		),
+		array(
+			'id'         => 991006,
+			'name'       => 'Elaine Walsh',
+			'title'      => 'Office Admin/ Marketing',
+			'bio'        => "Born in Kansas City, Elaine has lived in several states, but Kansas City has always been home. After earning her degree in Elementary Education, she taught third and fifth grades in Las Vegas before returning to Kansas City.\n\nElaine has always had a deep compassion for animals, particularly senior dogs and those with special needs. Her passion for dog training began with Ollie, her beloved Carolina Dog who was born completely blind. Through patience and specialized commands, she helped Ollie navigate the world, discovering the extraordinary bond that training can create.\n\nToday, Elaine brings her teaching experience, compassion, and love of animals to Dog Training Elite, helping families build stronger relationships with their dogs.\n\nOutside of work, Elaine enjoys spending time with her boyfriend and family, watching true crime documentaries, and sharing life with her two dogs, Rudie, a playful Pit Bull mix, and Lola, an intelligent German Shepherd/Belgian Malinois mix.",
+			'photo'      => $base . 'elaine-walsh.jpg',
+			'photo_webp' => '',
+			'pages'      => array( 'kansas-city' ),
+			'active'     => true,
+		),
+		array(
+			'id'         => 991007,
+			'name'       => 'Delaney Neath',
+			'title'      => 'Trainer',
+			'bio'        => "Delaney has been a dedicated member of the Dog Training Elite team for three years, bringing a genuine passion for animals and a strong foundation in animal behavior to her work as a trainer.\n\nShe graduated from the Animal Behavior Institute with specialized education in Wildlife Rehabilitation, Canine Behavior, with an emphasis on Service Dog Training, and Zoo and Aquarium Science. Her diverse background reflects her commitment to understanding animal behavior and improving the lives of animals and the people who care for them.\n\nOutside of Dog Training Elite, Delaney enjoys breeding and working with reptiles, creating art, and reading. Her compassion for animals extends beyond her professional work, as she frequently provides temporary care for stray and orphaned animals, including kittens, rabbits, and puppies. She lovingly bottle-feeds and nurtures them until local rescue organizations can provide permanent care.",
+			'photo'      => $base . 'delaney-neath.jpg',
+			'photo_webp' => '',
+			'pages'      => array( 'kansas-city' ),
+			'active'     => true,
+		),
+		array(
+			'id'         => 991008,
+			'name'       => 'Simone Holden',
+			'title'      => 'Trainer',
+			'bio'        => "Simone is currently completing her degree in Public Health at Xavier University of Louisiana. Through her experience working with dogs, Simone has developed a strong understanding of their behavior and has a natural ability to connect with dogs and make them feel safe.\n\nSimone\xE2\x80\x99s passion for dog training was inspired by the loss of her childhood Basenji, which taught her firsthand how important training is to a dog\xE2\x80\x99s safety. That experience is what motivates Simone to help other families avoid similar situations.\n\nSimone plans to further her career in animal training by working with service dogs, law enforcement K9s, and eventually other animals.\n\nFor Simone, dog training is more than a career; it\xE2\x80\x99s an opportunity to make a meaningful difference in the lives of animals and the people who love them.",
+			'photo'      => $base . 'simone-holden.jpg',
+			'photo_webp' => '',
+			'pages'      => array( 'kansas-city' ),
+			'active'     => true,
+		),
+		array(
+			'id'         => 991009,
+			'name'       => 'Blaire Borchert',
+			'title'      => 'Junior Apprentice',
+			'bio'        => "Blaire has been a member of the Dog Training Elite team since 2021, serving as a junior apprentice and dog walker. Her passion for animals and dedication to their care have continued to grow through her hands-on experience, including her work at Cuddle Up Pup, where she has been employed since 2023.\n\nBlaire\xE2\x80\x99s love for animals extends beyond her professional life. At home, she enjoys spending time with her three cats and her Saint Bernard, Pepper. When she isn\xE2\x80\x99t working with animals, Blaire enjoys bike riding and spending time with friends.",
+			'photo'      => $base . 'blaire-borchert.jpg',
+			'photo_webp' => '',
+			'pages'      => array( 'kansas-city' ),
+			'active'     => true,
+		),
+	);
+}
+
 function dte_apply_team_frontend( $html, $path ) {
 	$path     = '/' . trim( (string) $path, '/' );
 	$page_key = 'national';
 	$is_loc   = false;
 
+	// Ticket: Spencers — remove Richard only (no longer at Kentuckiana).
+	if ( preg_match( '#^/kentuckiana(?:/|$)#', $path ) ) {
+		$html = dte_team_remove_named_cards( $html, array( 'Richard' ) );
+		if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Richard' );
+		}
+	}
+
+	// Ticket: Doug Pfaff (Indianapolis & Carmel/Fishers) — remove Sonia Padjen.
+	if ( preg_match( '#^/(?:indianapolis|carmel-fishers)(?:/|$)#', $path ) ) {
+		$html = dte_team_remove_named_cards( $html, array( 'Sonia Padjen' ) );
+		if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Sonia Padjen' );
+		}
+	}
+
+	// Ticket: DTE KC — remove Gabrielle Mallory and Taylor Bogart from all KC pages.
+	if ( preg_match( '#^/kansas-city(?:/|$)#', $path ) ) {
+		$html = dte_team_remove_named_cards( $html, array( 'Gabrielle Mallory', 'Taylor Bogart' ) );
+		if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Gabrielle Mallory' );
+			$html = dte_location_strip_named_team_blocks( $html, 'Taylor Bogart' );
+		}
+	}
+
+	// Ticket: DTE Charlotte — remove Kimberly from all Charlotte pages.
+	if ( preg_match( '#^/charlotte(?:/|$)#', $path ) ) {
+		$html = dte_team_remove_named_cards( $html, array( 'Kimberly' ) );
+		if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Kimberly' );
+		}
+	}
+
+	// Ticket: DTE Treasure Coast — remove Nate and Madison (Madi) from all Treasure Coast pages.
+	if ( preg_match( '#^/(?:port-st-lucie|treasure-coast|treasurecoast)(?:/|$)#', $path ) ) {
+		$html = dte_team_remove_named_cards( $html, array( 'Nate', 'Madison', 'Madi' ) );
+		if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Nate' );
+			$html = dte_location_strip_named_team_blocks( $html, 'Madison' );
+			$html = dte_location_strip_named_team_blocks( $html, 'Madi' );
+		}
+	}
+
+	// Ticket: DTE Little Rock — remove Holley/Holly Tinnell from all Little Rock pages.
+	if ( preg_match( '#^/little-rock(?:/|$)#', $path ) ) {
+		$html = dte_team_remove_named_cards( $html, array( 'Holley Tinnell', 'Holly Tinnell' ) );
+		if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Holley Tinnell' );
+			$html = dte_location_strip_named_team_blocks( $html, 'Holly Tinnell' );
+		}
+	}
+
+	// Ticket: DTE Savannah — remove Jackson Hendrix from all Savannah pages.
+	if ( preg_match( '#^/savannah(?:/|$)#', $path ) ) {
+		$html = dte_team_remove_named_cards( $html, array( 'Jackson Hendrix' ) );
+		if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Jackson Hendrix' );
+		}
+	}
+
+	// Ticket: DTE Richmond — remove Matthew Perales from all Richmond pages.
+	if ( preg_match( '#^/richmond(?:-va)?(?:/|$)#', $path ) ) {
+		$html = dte_team_remove_named_cards( $html, array( 'Matthew Perales', 'Matt Perales', 'Perales' ) );
+		if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+			$html = dte_location_strip_named_team_blocks( $html, 'Matthew Perales' );
+			$html = dte_location_strip_named_team_blocks( $html, 'Matt Perales' );
+		}
+	}
+
 	if ( '/about/meet-trainers' !== $path ) {
-		if ( substr( $path, -20 ) !== '/about/meet-trainers' ) {
+		if ( substr( $path, -20 ) !== '/about/meet-trainers' && false === strpos( $html, 'wi-team-cards-1' ) && false === strpos( $html, 'data-fancybox="team"' ) ) {
 			return $html;
 		}
 		$is_loc   = true;
@@ -1158,6 +1318,119 @@ function dte_apply_team_frontend( $html, $path ) {
 				'page'        => $page_key,
 			)
 		);
+		// Ticket: Oakley Thorn (SLC) — restore missing trainer Charlie Mason from archived SLC Meet the Team.
+		if ( 'salt-lake-city' === $page_key ) {
+			$has_charlie = false;
+			foreach ( $members as $m ) {
+				if ( isset( $m['name'] ) && false !== stripos( (string) $m['name'], 'Charlie Mason' ) ) {
+					$has_charlie = true;
+					break;
+				}
+			}
+			if ( ! $has_charlie ) {
+				$members[] = array(
+					'id'         => 990001,
+					'name'       => 'Charlie Mason',
+					'title'      => 'Trainer',
+					'bio'        => 'Charlie and her dog, Wiley, are the newest addition to the Dog Training Elite SLC team. Charlie has worked with dogs for the past 3 years. From daycares, kennels, dog boarding and training, she loves helping dogs become the best versions of themselves. She also enjoys teaching clients how to train their dream dog.',
+					'photo'      => '',
+					'photo_webp' => '',
+					'pages'      => array( 'salt-lake-city' ),
+					'active'     => true,
+				);
+			}
+		}
+
+		// Ticket: DTE KC — full updated 9-member staff roster.
+		if ( 'kansas-city' === $page_key ) {
+			$members = dte_team_kansas_city_roster();
+		}
+
+		// Ticket: DTE West Houston — update Alexandria photo and add Trois Shine.
+		if ( 'west-houston' === $page_key ) {
+			$wh_base       = trailingslashit( get_template_directory_uri() ) . 'assets/images/team/west-houston/';
+			$has_alexandria = false;
+			$has_trois      = false;
+			foreach ( $members as &$m ) {
+				$mname = isset( $m['name'] ) ? (string) $m['name'] : '';
+				if ( false !== stripos( $mname, 'Alexandria' ) ) {
+					$m['photo']      = $wh_base . 'alexandria.jpg';
+					$m['photo_webp'] = '';
+					$has_alexandria  = true;
+				}
+				if ( false !== stripos( $mname, 'Trois Shine' ) ) {
+					$has_trois = true;
+				}
+			}
+			unset( $m );
+			if ( ! $has_alexandria ) {
+				$members[] = array(
+					'id'         => 992001,
+					'name'       => 'Alexandria',
+					'title'      => 'Trainer',
+					'bio'        => '',
+					'photo'      => $wh_base . 'alexandria.jpg',
+					'photo_webp' => '',
+					'pages'      => array( 'west-houston' ),
+					'active'     => true,
+				);
+			}
+			if ( ! $has_trois ) {
+				$members[] = array(
+					'id'         => 992002,
+					'name'       => 'Trois Shine',
+					'title'      => 'Trainer',
+					'bio'        => "With over 17 years of hands-on experience working with dogs, Trois brings a wealth of knowledge, patience, and passion to every dog he works with. Throughout his career, he has worked with dogs in many capacities and has gained extensive experience in dog behaviors and body language. His experience spans all breeds, sizes, and stages of life, from young puppies to giant breeds, and includes working with reactive and aggressive dogs that require specialized care, understanding, and patience. Trois is passionate about helping dogs become the best versions of themselves and believes in taking the time to understand each dog's individual needs, personality, and challenges. His goal is to build confidence, strengthen the bond between dogs and their owners, and help create happier, healthier relationships through effective training of not just the dog, but the owners too!",
+					'photo'      => $wh_base . 'trois-shine.jpg',
+					'photo_webp' => '',
+					'pages'      => array( 'west-houston' ),
+					'active'     => true,
+				);
+			}
+		}
+
+		// Ticket: DTE Columbus — add Edward Solano Johnson.
+		if ( 'columbus' === $page_key ) {
+			$col_base   = trailingslashit( get_template_directory_uri() ) . 'assets/images/team/columbus/';
+			$has_edward = false;
+			foreach ( $members as $m ) {
+				if ( false !== stripos( isset( $m['name'] ) ? (string) $m['name'] : '', 'Edward Solano Johnson' ) ) {
+					$has_edward = true;
+					break;
+				}
+			}
+			if ( ! $has_edward ) {
+				$members[] = array(
+					'id'         => 992003,
+					'name'       => 'Edward Solano Johnson',
+					'title'      => 'Trainer',
+					'bio'        => "Hi, my name is Edward. I was born and raised in Honduras, Central America, and came to the United States in 2013. I am a graduate of Mount Vernon Nazarene University with a degree in Pastoral Ministry. Nowadays, I serve as a Co-Lead Pastor at the Westerville Church of the Nazarene during the day and a dog trainer for Dog Training Elite in the evenings!\n\nAfter getting Numa, our Aussiedoodle, it did not take long for my wife and me to realize that we needed help with training. Numa was such an active dog-she needed a lot of physical and mental stimulation. I came across Dog Training Elite when looking for a trainer, and I am so happy that we chose this team to help us train Numa. Now, I'm a part of the Dog Training Elite team, and I am so excited to help dogs reach their potential!\n\nIn my free time, I enjoy reading poetry, playing music, hiking, and running with Numa!",
+					'photo'      => $col_base . 'edward-solano-johnson.jpg',
+					'photo_webp' => '',
+					'pages'      => array( 'columbus' ),
+					'active'     => true,
+				);
+			}
+			$has_hannah = false;
+			foreach ( $members as $m ) {
+				if ( false !== stripos( isset( $m['name'] ) ? (string) $m['name'] : '', 'Hannah Frankfather' ) ) {
+					$has_hannah = true;
+					break;
+				}
+			}
+			if ( ! $has_hannah ) {
+				$members[] = array(
+					'id'         => 992004,
+					'name'       => 'Hannah Frankfather',
+					'title'      => 'Admin',
+					'bio'        => "Hi, my name is Hannah! I’m originally from Sandusky, Ohio, and moved to Columbus to study Psychology at The Ohio State University. I initially planned to pursue a career in counseling, as I’ve always had a passion for helping others and making a positive impact in my community.\n\nGrowing up, we always had a dog in the house. My parents trained our family dog, Myla, to become a therapy dog so my mom could bring her into local nursing homes. Getting to see the difference Myla made firsthand is what first sparked my interest in therapy and service dog work.\n\nBeing part of Dog Training Elite has been a great way to combine my passion for helping people with my love for dogs. In my free time, I enjoy visiting farmers markets and thrift stores, spending time with family and friends, and trying out new spots around the Columbus area!",
+					'photo'      => $col_base . 'hannah-frankfather.jpg',
+					'photo_webp' => '',
+					'pages'      => array( 'columbus' ),
+					'active'     => true,
+				);
+			}
+		}
 		// No assigned trainers for this location: keep mirrored cards, only hide inactive.
 		if ( ! $members ) {
 			$html = dte_apply_team_location_visibility( $html, $path );
@@ -1178,19 +1451,95 @@ function dte_apply_team_frontend( $html, $path ) {
 	$cards = '';
 	$bios  = '';
 	foreach ( $members as $member ) {
-		$cards .= dte_team_card_html( $member );
+		$cards .= dte_team_card_html( $member, $page_key );
 		$bios  .= dte_team_bio_html_block( $member );
 	}
 
-	$html = dte_team_strip_bios( $html );
 	$open = '<div class="row justify-content-center wi-team-cards-1">';
 	$at   = strpos( $html, $open );
 
+	// Location page that already has mirrored trainer cards: keep existing trainers,
+	// deduplicate any trainer overridden in DB, and append new DB trainers + bios.
+	if ( $is_loc && false !== $at && function_exists( 'dte_html_div_span' ) ) {
+		$html     = dte_apply_team_location_visibility( $html, $path );
+		$html     = dte_apply_team_location_bios( $html );
+		$db_names = array();
+		foreach ( $members as $member ) {
+			if ( ! empty( $member['name'] ) ) {
+				$db_names[] = (string) $member['name'];
+			}
+		}
+		if ( $db_names ) {
+			$html = dte_team_remove_named_cards( $html, $db_names );
+		}
+		$at = strpos( $html, $open );
+		if ( false === $at ) {
+			return $html;
+		}
+		$span = dte_html_div_span( $html, $at );
+		if ( ! $span ) {
+			return $html;
+		}
+		$html      = substr( $html, 0, $span[1] ) . $cards . substr( $html, $span[1] );
+		$insert_at = $span[1] + strlen( $cards ) + strlen( '</div>' );
+		$html      = substr( $html, 0, $insert_at ) . $bios . substr( $html, $insert_at );
+		$isolated  = preg_replace( '#\bdata-fancybox="team"(\s+data-src="\#([^"]+)")#i', 'data-fancybox="$2"$1', $html );
+		return is_string( $isolated ) ? $isolated : $html;
+	}
+
+	// Homepage / inner-page team slider (<div class="row slider"> with data-fancybox="team").
+	if ( $is_loc && false === $at && false !== strpos( $html, 'data-fancybox="team"' ) && function_exists( 'dte_html_div_span' ) ) {
+		$html     = dte_apply_team_location_visibility( $html, $path );
+		$html     = dte_apply_team_location_bios( $html );
+		$fb_pos   = strpos( $html, 'data-fancybox="team"' );
+		$row_pos  = false !== $fb_pos ? strrpos( substr( $html, 0, $fb_pos ), '<div class="row slider">' ) : false;
+		if ( false !== $row_pos ) {
+			$rspan = dte_html_div_span( $html, $row_pos );
+			if ( $rspan ) {
+				$row_html     = substr( $html, $rspan[0], $rspan[1] - $rspan[0] );
+				$slider_cards = '';
+				$slider_bios  = '';
+				foreach ( $members as $member ) {
+					$mname = trim( (string) $member['name'] );
+					if ( 'kansas-city' !== $page_key && $mname !== '' && false !== stripos( $row_html, $mname ) ) {
+						continue;
+					}
+					$slider_cards .= dte_team_slider_card_html( $member );
+					$slider_bios  .= dte_team_bio_html_block( $member );
+				}
+				if ( $slider_cards !== '' ) {
+					if ( 'kansas-city' === $page_key ) {
+						$open_len  = strlen( '<div class="row slider">' );
+						$html      = substr( $html, 0, $rspan[0] + $open_len ) . $slider_cards . substr( $html, $rspan[1] );
+						$insert_at = $rspan[0] + $open_len + strlen( $slider_cards ) + strlen( '</div>' );
+						return substr( $html, 0, $insert_at ) . $slider_bios . substr( $html, $insert_at );
+					}
+					$html      = substr( $html, 0, $rspan[1] ) . $slider_cards . substr( $html, $rspan[1] );
+					$insert_at = $rspan[1] + strlen( $slider_cards ) + strlen( '</div>' );
+					return substr( $html, 0, $insert_at ) . $slider_bios . substr( $html, $insert_at );
+				}
+				return $html;
+			}
+		}
+	}
+
+	$html = dte_team_strip_bios( $html );
+	$at   = strpos( $html, $open );
+
 	// Location shells sometimes lack the Oak cards row (home clone + zip wall).
-	// Inject a cards section after "Meet the Team" and drop the zip gate heading.
+	// Inject a cards section under the hero and drop the zip gate heading.
 	if ( false === $at && $is_loc && $cards !== '' ) {
-		$html = dte_team_strip_location_zip_heading( $html );
-		$block = $open . $cards . '</div>' . $bios;
+		$html  = dte_team_strip_location_zip_heading( $html );
+		$block = '<section class="bump-up" style="--bump-up:5rem"><div class="container">'
+			. $open . $cards . '</div></div></section>' . $bios;
+		// Prefer after the Meet-the-Team hero section (shared-hub zip wall).
+		if ( preg_match( '#(<section\b[^>]*\bhero-section\b[^>]*>)(.*?)(</section>)#is', $html, $hm, PREG_OFFSET_CAPTURE ) ) {
+			$hero_inner = $hm[2][0];
+			if ( preg_match( '#Meet the Team#i', $hero_inner ) ) {
+				$end = $hm[3][1] + strlen( $hm[3][0] );
+				return substr( $html, 0, $end ) . $block . substr( $html, $end );
+			}
+		}
 		if ( preg_match( '#(<h[12]\b[^>]*>\s*Meet the Team\s*</h[12]>)#i', $html, $hm, PREG_OFFSET_CAPTURE ) ) {
 			$end = $hm[1][1] + strlen( $hm[1][0] );
 			return substr( $html, 0, $end ) . $block . substr( $html, $end );
@@ -1290,16 +1639,69 @@ function dte_team_strip_bios( $html ) {
  * @param array<string, mixed> $member Trainer.
  * @return string
  */
-function dte_team_card_html( $member ) {
+function dte_team_card_dba_html( $member, $page_key = '' ) {
+	$dba  = '';
+	$page = sanitize_title( (string) $page_key );
+	if ( $page === '' && ! empty( $member['pages'] ) && is_array( $member['pages'] ) ) {
+		$page = sanitize_title( (string) $member['pages'][0] );
+	}
+	if ( $page === 'oklahoma-city' ) {
+		$dba = '<br /> <span class="dba">Dog Training Elite Oklahoma</span>';
+	} elseif ( $page !== '' && $page !== 'national' && function_exists( 'dte_get_location_by_slug' ) ) {
+		$loc_row = dte_get_location_by_slug( $page );
+		if ( is_array( $loc_row ) && ! empty( $loc_row['name'] ) ) {
+			$dba = '<br /> <span class="dba">' . esc_html( (string) $loc_row['name'] ) . '</span>';
+		}
+	}
+	return $dba;
+}
+
+/**
+ * One homepage slider trainer card (<button data-fancybox="team">).
+ *
+ * @param array<string, mixed> $member Trainer.
+ * @return string
+ */
+function dte_team_slider_card_html( $member ) {
+	$name = esc_html( (string) $member['name'] );
+	$id   = 'dte-team-' . (int) $member['id'];
+	$pic  = dte_team_picture_html( $member );
+	if ( '' === trim( $pic ) ) {
+		$media = '<div class="no-avatar" style="min-height:260px;background:var(--quaternary);color:var(--light);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0.375rem;padding:1.5rem 1.25rem;"><i class="fa-light fa-dog" style="font-size:1.875rem"></i><div class="text" style="font-size:1.125rem;font-weight:700;">Photo Coming Soon</div></div>';
+	} else {
+		if ( false === strpos( $pic, 'class="' ) ) {
+			$pic = str_replace( '<img ', '<img class="img" ', $pic );
+		} else {
+			$pic = preg_replace( '#(<img\b[^>]*\bclass=")([^"]*)#i', '$1$2 img', $pic, 1 );
+		}
+		$media = '<picture> ' . $pic . ' </picture>';
+	}
+
+	return '<div class="col-lg-3 col-md-5 col-sm-10 col-11 scroll-cols" role="tabpanel" tabindex="0"> <button data-fancybox="team" data-src="#' . esc_attr( $id ) . '" class="item"> ' . $media . ' <div class="name-wrapper wrapping-display-name"> <div class="name"> ' . $name . ' </div> </div> </button> </div> ';
+}
+
+/**
+ * One trainer card.
+ *
+ * @param array<string, mixed> $member   Trainer.
+ * @param string               $page_key Page key.
+ * @return string
+ */
+function dte_team_card_html( $member, $page_key = '' ) {
 	$name  = esc_html( (string) $member['name'] );
 	$title = esc_html( (string) $member['title'] );
+	$dba   = dte_team_card_dba_html( $member, $page_key );
 	$id    = 'dte-team-' . (int) $member['id'];
 	$bio   = '';
 	if ( '' !== trim( (string) $member['bio'] ) ) {
-		$bio = '<div class="bio-btn"> <a class="btn btn-primary" href="#" role="button" data-fancybox="team" data-src="#' . esc_attr( $id ) . '">Read Bio</a> </div> ';
+		$bio = '<div class="bio-btn"> <button type="button" class="btn btn-primary" data-fancybox="' . esc_attr( $id ) . '" data-src="#' . esc_attr( $id ) . '">Read Bio</button> </div> ';
 	}
+	$pic   = dte_team_picture_html( $member );
+	$media = '' !== trim( $pic )
+		? '<picture> ' . $pic . ' </picture>'
+		: '<div class="no-avatar"><i class="fa-light fa-dog"></i><div class="text">Photo Coming Soon</div></div>';
 
-	return '<div class="col-lg-4 col-xl-3 col-md-6 col-12"> <div class="item"> <div class="img"> <picture> ' . dte_team_picture_html( $member ) . ' </picture> </div> <div class="sticker"> <div class="img-sticker"> <i class="fa-light fa-wreath-laurel"></i> </div> </div> <div class="box"> <div class="details"> <div class="h6 text-primary mb-1"> ' . $name . ' </div> <div class="h6 sub text-quaternary title"> ' . $title . ' </div> </div> ' . $bio . ' </div> </div> </div> ';
+	return '<div class="col-lg-4 col-xl-3 col-md-6 col-12"> <div class="item"> <div class="img"> ' . $media . ' </div> <div class="sticker"> <div class="img-sticker"> <i class="fa-light fa-wreath-laurel"></i> </div> </div> <div class="box"> <div class="details"> <div class="h6 text-primary mb-1"> ' . $name . ' </div> <div class="h6 sub text-quaternary title"> ' . $title . $dba . ' </div> </div> ' . $bio . ' </div> </div> </div> ';
 }
 
 /**
@@ -1317,8 +1719,12 @@ function dte_team_bio_html_block( $member ) {
 	$title = esc_html( (string) $member['title'] );
 	$id    = 'dte-team-' . (int) $member['id'];
 	$bio   = dte_team_bio_html( (string) $member['bio'] );
+	$pic   = dte_team_picture_html( $member, true );
+	$media = '' !== trim( $pic )
+		? '<picture> ' . $pic . ' </picture>'
+		: '<div class="no-avatar"><i class="fa-light fa-dog"></i><div class="text">Photo Coming Soon</div></div>';
 
-	return '<div class="wi-team-cards-bio container" data-move-to-body id="' . esc_attr( $id ) . '"> <div class="row"> <div class="col-lg-4 mb-lg-0 mb-10"> <div class="img"> <picture> ' . dte_team_picture_html( $member, true ) . ' </picture> </div> </div> <div class="col-lg-8"> <div class="h5 text-primary mb-1 text-lg-start text-center"> ' . $name . ' </div> <div class="h5 sub text-primary mb-5 text-lg-start text-center"> ' . $title . ' </div> ' . $bio . ' <a class="btn btn-primary" data-fancybox-close>Close</a> </div> </div> </div> ';
+	return '<div class="wi-team-cards-bio container" data-move-to-body id="' . esc_attr( $id ) . '"> <div class="row"> <div class="col-lg-4 mb-lg-0 mb-10"> <div class="img"> ' . $media . ' </div> </div> <div class="col-lg-8"> <div class="h5 text-primary mb-1 text-lg-start text-center"> ' . $name . ' </div> <div class="h5 sub text-primary mb-5 text-lg-start text-center"> ' . $title . ' </div> ' . $bio . ' <a class="btn btn-primary" data-fancybox-close>Close</a> </div> </div> </div> ';
 }
 
 /**
@@ -1398,7 +1804,32 @@ function dte_team_page_key_from_path( $path ) {
 		return 'national';
 	}
 	if ( preg_match( '#^/([^/]+)/about/meet-trainers$#', $path, $match ) ) {
-		return sanitize_title( $match[1] );
+		$slug = sanitize_title( $match[1] );
+		// Shared hubs (/chicago?location=chitown): use the picked studio, not the hub slug.
+		if ( $slug !== '' && function_exists( 'dte_requested_hub_member' ) ) {
+			$member = dte_requested_hub_member( $slug );
+			if ( is_string( $member ) && $member !== '' ) {
+				return sanitize_title( $member );
+			}
+		}
+		return $slug;
+	}
+	if ( function_exists( 'dte_match_location_prefix' ) ) {
+		$loc_match = dte_match_location_prefix( $path );
+		if ( $loc_match && ! empty( $loc_match['location'] ) ) {
+			$slug = function_exists( 'dte_location_public_slug' )
+				? sanitize_title( (string) dte_location_public_slug( $loc_match['location'] ) )
+				: '';
+			if ( $slug !== '' && function_exists( 'dte_requested_hub_member' ) ) {
+				$member = dte_requested_hub_member( $slug );
+				if ( is_string( $member ) && $member !== '' ) {
+					return sanitize_title( $member );
+				}
+			}
+			if ( $slug !== '' ) {
+				return $slug;
+			}
+		}
 	}
 
 	return '';

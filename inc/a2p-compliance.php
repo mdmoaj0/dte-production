@@ -255,6 +255,8 @@ function dte_a2p_sms_consent_marketing_label_html() {
 function dte_a2p_sms_terms_section_html() {
 	$clause = esc_html( dte_a2p_mobile_sharing_clause() );
 
+	$help_contact = ( dte_a2p_location_base() === '/green-bay' ) ? '/green-bay/contact' : '/contact';
+
 	return '<h3 id="text-messaging-terms"> Text Messaging (SMS) </h3>'
 		. ' <p> Dog Training Elite may send SMS messages to individuals who have explicitly opted in to receive text communications. These messages may include appointment confirmations and reminders, service updates, responses to inquiries, review requests, and, where separate marketing consent has been obtained, promotional communications. </p>'
 		. ' <p> Consent to receive SMS messages is voluntary and is not a condition of purchase. Providing a mobile phone number alone does not constitute consent to receive SMS messages. </p>'
@@ -269,7 +271,7 @@ function dte_a2p_sms_terms_section_html() {
 		. ' <h4> Opt-Out Instructions </h4>'
 		. ' <p> You can cancel the SMS service at any time. Just text <strong>STOP</strong> to the number from which you are receiving messages. After you send the SMS message <strong>STOP</strong> to us, we will send you an SMS message to confirm that you have been unsubscribed. After this, you will no longer receive SMS messages from us. If you want to join again, sign up as you did the first time and we will start sending SMS messages to you again. </p>'
 		. ' <h4> Help Instructions </h4>'
-		. ' <p> If you are experiencing issues with the messaging program, you can reply with the keyword <strong>HELP</strong> for more assistance, or contact us through our <a href="' . esc_url( home_url( '/contact' ) ) . '">Contact</a> page. </p>'
+		. ' <p> If you are experiencing issues with the messaging program, you can reply with the keyword <strong>HELP</strong> for more assistance, or contact us through our <a href="' . esc_url( home_url( $help_contact ) ) . '">Contact</a> page. </p>'
 		. ' <h4> Message and Data Rates </h4>'
 		. ' <p> Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. </p>'
 		. ' <p> Any such communications you receive from us will be administered in accordance with your preferences and this Policy. </p>'
@@ -735,7 +737,7 @@ function dte_a2p_terms_body_html( $location ) {
 	$privacy = dte_a2p_privacy_url();
 	$help    = $phone !== '' ? ' or call ' . esc_html( $phone ) : '';
 
-	return '<h2> Terms &amp; Conditions </h2> <hr class="my-8" />'
+	return '<hr class="my-8" />'
 		. '<p> These Terms &amp; Conditions govern your use of the ' . esc_html( $brand ) . ' website and related online services. By using this website, you agree to these terms. </p>'
 		. '<h3> Website Use </h3>'
 		. '<p> Content on this site is provided for general information about dog training services offered by ' . esc_html( $brand ) . '. You may not misuse the site, attempt unauthorized access, or use our content for unlawful purposes. </p>'
@@ -766,7 +768,7 @@ function dte_a2p_sms_terms_body_html( $location ) {
 	$terms   = dte_a2p_terms_url();
 	$help    = $phone !== '' ? ' or call us at ' . esc_html( $phone ) : '';
 
-	return '<h2> Text Messaging (SMS) Terms </h2> <hr class="my-8" />'
+	return '<hr class="my-8" />'
 		. '<p> ' . esc_html( $brand ) . ' offers a text messaging program to people who opt in through the forms on our website. Messages may include appointment confirmations and reminders, scheduling updates, quotes, training follow ups, customer care messages and review requests. If you also opt in to marketing messages, you may receive special offers and promotional announcements. </p>'
 		. '<p> Consent to receive text messages is not a condition of purchase. Providing your phone number alone does not opt you in. </p>'
 		. '<p> Message frequency varies based on your inquiry and scheduled services. Message and data rates may apply. </p>'

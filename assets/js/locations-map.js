@@ -430,8 +430,8 @@
       }
       var kicker =
         activeOrigin && activeOrigin.source === "pin" && item.miles < 0.05
-          ? "Studio"
-          : "Nearest studio";
+          ? "Location"
+          : "Nearest location";
       return (
         '<div class="dte-hit-card">' +
         '<div class="dte-hit-top"><p class="dte-hit-kicker">' +
@@ -448,7 +448,7 @@
           : "") +
         '<div class="dte-hit-actions"><a class="dte-hit-go" href="' +
         text(studioHref(item.place)) +
-        '">View studio</a></div>' +
+        '">View location</a></div>' +
         (also ? '<div class="dte-hit-also">' + also + "</div>" : "") +
         "</div>"
       );
@@ -592,7 +592,7 @@
       activeOrigin = origin;
       activeRanked = rank(origin);
       if (!activeRanked.length) {
-        setNote("No studios with map pins are available yet.");
+        setNote("No locations with map pins are available yet.");
         return;
       }
 
@@ -614,13 +614,13 @@
         setNote(
           "You're outside our current service area" +
             where +
-            ". Showing the closest studio (" +
+            ". Showing the closest location (" +
             formatMiles(top.miles) +
             " away)."
         );
       } else if (source === "zip") {
         setNote(
-          "Closest studio to " +
+          "Closest location to " +
             (origin.label || "that zip") +
             ": " +
             studioLabel(top.place) +
@@ -851,7 +851,7 @@
       setBusy(true);
       clearEffects();
       view.unlock();
-      setNote("Finding studios near " + zip + "…");
+      setNote("Finding locations near " + zip + "…");
 
       askZip(zip)
         .then(function (origin) {

@@ -220,9 +220,21 @@ function dte_analytics_page_context() {
 	);
 
 	if ( function_exists( 'dte_match_location_prefix' ) && function_exists( 'dte_request_path' ) ) {
-		$match = dte_match_location_prefix( dte_request_path() );
+		$req   = dte_request_path();
+		$match = dte_match_location_prefix( $req );
 		if ( $match && ! empty( $match['location'] ) ) {
 			$location = $match['location'];
+			$path_segs = array_values( array_filter( explode( '/', (string) $req ), 'strlen' ) );
+			$hub_slug  = ! empty( $path_segs[0] ) ? sanitize_title( (string) $path_segs[0] ) : '';
+			$unpicked  = function_exists( 'dte_location_is_unpicked_shared_hub' ) && dte_location_is_unpicked_shared_hub( $req );
+
+			// Shared city gate: do not attribute analytics to the first hub member until zip/?location=.
+			if ( $unpicked && $hub_slug !== '' ) {
+				$context['franchise_location'] = 'Dog Training Elite ' . ucwords( str_replace( '-', ' ', $hub_slug ) );
+				$context['franchise_slug']     = $hub_slug;
+				return $context;
+			}
+
 			$slug = function_exists( 'dte_location_slug' )
 				? dte_location_slug( $location['path'] )
 				: sanitize_title( (string) $location['path'] );

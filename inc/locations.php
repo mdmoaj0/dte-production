@@ -1264,7 +1264,7 @@ function dte_locations_save( $raw ) {
 	}
 
 	if ( $data['id'] ) {
-		$previous = $wpdb->get_row( $wpdb->prepare( "SELECT address, city, state, publish_status, path FROM {$table} WHERE id = %d", $data['id'] ), ARRAY_A );
+		$previous = $wpdb->get_row( $wpdb->prepare( "SELECT address, city, state, publish_status, path, phone FROM {$table} WHERE id = %d", $data['id'] ), ARRAY_A );
 		$updated  = $wpdb->update( $table, $fields, array( 'id' => $data['id'] ), $formats, array( '%d' ) );
 		if ( false === $updated ) {
 			return new WP_Error( 'dte_location', __( 'The location could not be saved.', 'dogtrainingelite' ) );
@@ -1278,7 +1278,17 @@ function dte_locations_save( $raw ) {
 		}
 		$was_draft = is_array( $previous ) && isset( $previous['publish_status'] ) && 'draft' === strtolower( (string) $previous['publish_status'] );
 		if ( 'draft' === $data['publish_status'] && ! $was_draft ) {
-			dte_locations_purge_draft_urls( $data['path'] );
+			dte_locations_purge_location_urls( $data['path'] );
+		}
+		// Logged-in editors see fresh PHP; anonymous traffic can keep a Nitro/Varnish
+		// copy with the old header phone until these URLs are purged.
+		$phone_changed = ! is_array( $previous ) || (string) $previous['phone'] !== (string) $data['phone'];
+		$path_changed  = is_array( $previous ) && isset( $previous['path'] ) && (string) $previous['path'] !== (string) $data['path'];
+		if ( $phone_changed || $path_changed ) {
+			dte_locations_purge_location_urls( $data['path'] );
+			if ( $path_changed && is_array( $previous ) && ! empty( $previous['path'] ) ) {
+				dte_locations_purge_location_urls( (string) $previous['path'] );
+			}
 		}
 		return $data['id'];
 	}
@@ -2027,10 +2037,15 @@ function dte_locations_import_phone_rows( $rows ) {
 			continue;
 		}
 
+		$path = isset( $match['path'] ) ? (string) $match['path'] : '';
+		if ( $path !== '' ) {
+			dte_locations_purge_location_urls( $path );
+		}
+
 		$studio = isset( $match['name'] ) && $match['name'] !== '' ? (string) $match['name'] : $label;
 		$updated[] = array(
 			'name' => $studio . ' · ' . $phone,
-			'slug' => dte_location_slug( isset( $match['path'] ) ? (string) $match['path'] : '' ),
+			'slug' => dte_location_slug( $path ),
 			'url'  => isset( $match['url'] ) ? (string) $match['url'] : '',
 		);
 	}
@@ -2319,10 +2334,8 @@ function dte_requested_hub_member( $hub ) {
 		return $raw;
 	}
 
-	// Sole studio on this hub (e.g. cleveland → northeast-ohio): no zip pick required.
-	if ( count( $hubs[ $hub ] ) === 1 ) {
-		return (string) $hubs[ $hub ][0];
-	}
+	// Bare hub URLs stay unpicked so the zip wall stays visible (old shared-city UX).
+	// Sole members (cleveland → northeast-ohio, tampa → greater-tampa) must not auto-select.
 
 	return '';
 }
@@ -2666,8 +2679,11 @@ function dte_location_national_blog_links( $html ) {
 		return $html;
 	}
 
-	// Sarasota keeps studio blog links (/sarasota/blog) per franchisee request.
+	// Sarasota and Northeast Wisconsin keep studio blog links per franchisee request.
 	if ( function_exists( 'dte_location_is_sarasota_market' ) && dte_location_is_sarasota_market( $match['location'] ) ) {
+		return $html;
+	}
+	if ( function_exists( 'dte_location_is_green_bay_market' ) && dte_location_is_green_bay_market( $match['location'] ) ) {
 		return $html;
 	}
 
@@ -3948,15 +3964,30 @@ CSS;
 }
 
 /**
- * Purge Nitro/Varnish for one draft location tree only (admin save). Never site-wide.
+ * Purge Nitro/Varnish for one location tree only (admin save). Never site-wide.
  *
  * @param string $path Location path such as /fitchburg.
  */
-function dte_locations_purge_draft_urls( $path ) {
+function dte_locations_purge_location_urls( $path ) {
 	$slug = dte_location_slug( $path );
 	if ( '' === $slug ) {
 		return;
 	}
+
+	$slugs = array( $slug );
+	if ( function_exists( 'dte_location_public_slug' ) ) {
+		$public = dte_location_public_slug( array( 'path' => '/' . $slug ) );
+		if ( $public !== '' && $public !== $slug ) {
+			$slugs[] = $public;
+		}
+	}
+	if ( function_exists( 'dte_shared_hub_for_member' ) ) {
+		$hub = dte_shared_hub_for_member( $slug );
+		if ( $hub !== '' ) {
+			$slugs[] = $hub;
+		}
+	}
+	$slugs = array_values( array_unique( array_filter( $slugs ) ) );
 
 	$suffixes = array(
 		'',
@@ -3992,18 +4023,57 @@ function dte_locations_purge_draft_urls( $path ) {
 	);
 
 	foreach ( $hosts as $host ) {
-		foreach ( $suffixes as $suffix ) {
-			$url = $host . '/' . $slug . $suffix;
-			if ( function_exists( 'nitropack_sdk_purge_url' ) ) {
-				nitropack_sdk_purge_url( $url );
+		foreach ( $slugs as $one ) {
+			foreach ( $suffixes as $suffix ) {
+				$url = $host . '/' . $one . $suffix;
+				if ( function_exists( 'nitropack_sdk_purge_url' ) ) {
+					nitropack_sdk_purge_url( $url );
+				}
+				if ( function_exists( 'nitropack_sdk_invalidate_url' ) ) {
+					nitropack_sdk_invalidate_url( $url );
+				}
+				do_action( 'nitropack_integration_purge_url', $url );
+				do_action( 'nitropack_cache_invalidate_url', $url );
 			}
-			if ( function_exists( 'nitropack_sdk_invalidate_url' ) ) {
-				nitropack_sdk_invalidate_url( $url );
+			// Shared-hub member pages also cache with ?location= (often ignoring other query args).
+			if ( function_exists( 'dte_shared_hub_for_member' ) ) {
+				$hub = dte_shared_hub_for_member( $one );
+				if ( $hub !== '' && $hub !== $one ) {
+					$hub_paths = array(
+						'/' . $hub,
+						'/' . $hub . '/',
+						'/' . $hub . '/pricing',
+						'/' . $hub . '/pricing/',
+						'/' . $hub . '/contact',
+						'/' . $hub . '/contact/',
+						'/' . $hub . '/get-started',
+						'/' . $hub . '/get-started/',
+					);
+					foreach ( $hub_paths as $hub_path ) {
+						foreach ( array( $one, rawurlencode( $one ) ) as $loc_q ) {
+							$url = $host . $hub_path . '?location=' . $loc_q;
+							if ( function_exists( 'nitropack_sdk_purge_url' ) ) {
+								nitropack_sdk_purge_url( $url );
+							}
+							if ( function_exists( 'nitropack_sdk_invalidate_url' ) ) {
+								nitropack_sdk_invalidate_url( $url );
+							}
+							do_action( 'nitropack_integration_purge_url', $url );
+							do_action( 'nitropack_cache_invalidate_url', $url );
+						}
+					}
+				}
 			}
-			do_action( 'nitropack_integration_purge_url', $url );
-			do_action( 'nitropack_cache_invalidate_url', $url );
 		}
 	}
+}
+
+/**
+ * @deprecated Use dte_locations_purge_location_urls().
+ * @param string $path Location path.
+ */
+function dte_locations_purge_draft_urls( $path ) {
+	dte_locations_purge_location_urls( $path );
 }
 
 /**
@@ -4072,7 +4142,6 @@ function dte_location_facility_directory() {
 		array( '107 W. 23rd Street, Suite W-6, Panama City, FL 32405', array( 'panama-city', 'emerald-coast', 'emeraldcoast' ) ),
 		array( '23150 Lorain Rd, North Olmsted, OH 44070', array( 'greater-cleveland' ) ),
 		array( '6119 Highland Rd, Highland Heights, OH 44143', array( 'northeast-ohio', 'neohio', 'northeastohio' ) ),
-		array( '5001 Farm to Market 165, Dripping Springs, TX 78620', array( 'hillcountry', 'hill-country' ) ),
 		array( '10971 County Line Rd, Madison County, AL 35758', array( 'huntsville', 'huntsville-al' ) ),
 		array( '468 Gradle Drive, Suite 100, Carmel, IN 46032', array( 'indianapolis', 'indianapolis-in', 'carmel', 'fishers', 'carmel-fishers', 'carmel-fishers-in' ) ),
 		array( '625 Shropshire Dr, West Chester, PA 19382', array( 'west-philadelphia', 'main-line' ) ),
@@ -4091,7 +4160,7 @@ function dte_location_facility_directory() {
 		array( '13380 Manchester Rd, Des Peres, MO 63131', array( 'st-louis', 'stlouis' ) ),
 		array( '28921 US Hwy 19N, Clearwater, FL 33761', array( 'suncoast', 'st-petersburg', 'st-petersburg-fl' ) ),
 		array( '4104 Okeechobee Rd, Ft. Pierce, FL 34957', array( 'port-st-lucie', 'treasure-coast', 'treasurecoast' ) ),
-		array( '2514 River Rd Ste 108 & 109, Piedmont, SC 29673', array( 'greenville', 'upstate-sc', 'upstatesc' ) ),
+		array( '2514 River Rd #109, Piedmont, SC 29673', array( 'greenville', 'upstate-sc', 'upstatesc' ) ),
 		array( '180 Apple White Drive, Katy, TX 77450', array( 'west-houston', 'katy', 'katy-tx', 'the-woodlands', 'the-woodlands-tx', 'woodlands' ) ),
 		array( '1488 Bond Street Suite 101, Naperville, IL 60563', array( 'naperville', 'naperville-il', 'western-chicago' ) ),
 	);
@@ -4286,6 +4355,18 @@ function dte_location_strip_unpublished_street( $html, $location ) {
 function dte_location_map_blurb( $location ) {
 	$tagline = trim( (string) ( isset( $location['tagline'] ) ? $location['tagline'] : '' ) );
 	$generic = 'In-home and facility training for every dog and every owner.';
+	$slug    = function_exists( 'dte_location_public_slug' ) ? sanitize_title( (string) dte_location_public_slug( $location ) ) : '';
+	if ( $slug === '' && function_exists( 'dte_location_slug' ) ) {
+		$slug = sanitize_title( (string) dte_location_slug( isset( $location['path'] ) ? $location['path'] : '' ) );
+	}
+	// OKC audit: corporate directory must not claim facility training.
+	if ( in_array( $slug, array( 'oklahoma-city', 'oklahomacity', 'okc' ), true )
+		|| ( ! empty( $location['city'] ) && false !== stripos( (string) $location['city'], 'oklahoma city' ) )
+	) {
+		if ( $tagline === '' || strcasecmp( $tagline, $generic ) === 0 || false !== stripos( $tagline, 'facility' ) ) {
+			return 'In-home dog training serving Oklahoma City and surrounding areas.';
+		}
+	}
 	if ( $tagline !== '' && strcasecmp( $tagline, $generic ) !== 0 ) {
 		return $tagline;
 	}
@@ -4487,6 +4568,11 @@ function dte_apply_get_started_locations( $html, $path ) {
 	if ( ! in_array( $path, array( '/get-started', '/pricing', '/facility-training', '/contact' ), true ) ) {
 		return $html;
 	}
+
+	// Strip leftover Oak template tags under testimonials (OKC audit / corporate contact).
+	$html = preg_replace( '#\{loop:item\}.*?\{/loop:item\}#is', '', $html );
+	$html = is_string( $html ) ? $html : '';
+	$html = str_ireplace( array( '{item}', '{loop:item}', '{/loop:item}' ), '', $html );
 
 	$groups = array();
 	foreach ( dte_get_locations() as $location ) {

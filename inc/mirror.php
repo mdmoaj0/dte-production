@@ -244,6 +244,7 @@ function dte_slug_aliases() {
         'western-chicago' => 'naperville',
         'twin-cities' => 'minneapolis',
         'upstate-sc' => 'greenville',
+        'upstatesc' => 'greenville',
         'west-michigan' => 'grand-rapids',
 
         // Live 404s from the Dec 1 short-link sheet (P0/P1). Do not alias
@@ -272,6 +273,7 @@ function dte_slug_aliases() {
         'venice' => 'sarasota',
         'westchester' => 'westchester-county',
         'pensacola-fl' => 'pensacola',
+        'st-petersburg-fl' => 'st-petersburg',
         'boulder-co' => 'boulder',
         'southeast-louisana' => 'new-orleans',
         'southeast-louisiana' => 'new-orleans',
@@ -345,7 +347,6 @@ function dte_migration_sheet_redirects() {
         '/denver/about/in-the-community' => '/about/in-the-community',
         '/denver/about/in-the-community/e-collar-dog-training' => '/about/in-the-community/e-collar-dog-training',
         '/denver/about/in-the-community/military-retired-vet-programs' => '/about/in-the-community/military-retired-vet-programs',
-        '/denver/about/meet-trainers' => '/about/meet-trainers',
         '/denver/accessibility' => '/accessibility',
         '/denver/behavior-solutions' => '/behavior-solutions',
         '/denver/behavior-solutions/biting' => '/behavior-solutions/biting',
@@ -465,16 +466,75 @@ function dte_migration_sheet_redirects() {
         '/nashville/training/in-home-training/dog-training-classes' => '/nashville/training/group-classes',
         '/nashville/training/service-dog/service-dogs-for-veterans' => '/nashville/training/service-dog/ptsd-service-dog',
         '/north-east-houston' => '/houston',
-        '/northeast-ohio' => '/cleveland',
-        '/northeast-ohio/pricing' => '/cleveland/pricing',
+        '/northeast-ohio' => '/cleveland?location=northeast-ohio',
+        '/northeast-ohio/pricing' => '/cleveland/pricing?location=northeast-ohio',
         '/cleveland/training/personal-protection' => '/cleveland/training',
         '/cleveland/training/personal-protection/' => '/cleveland/training',
         '/cleveland/training/service-dog/mobility-support' => '/cleveland/training/service-dog',
         '/cleveland/training/service-dog/medical-response-dog-training' => '/cleveland/training/service-dog',
+        '/indianapolis/training/personal-protection' => '/indianapolis/training',
+        '/indianapolis/training/personal-protection/' => '/indianapolis/training',
+        '/carmel-fishers/training/personal-protection' => '/carmel-fishers/training',
+        '/carmel-fishers/training/personal-protection/' => '/carmel-fishers/training',
+        '/green-bay/training/personal-protection' => '/green-bay/training',
+        '/green-bay/training/personal-protection/' => '/green-bay/training',
+        '/kansas-city/training/personal-protection' => '/kansas-city/training',
+        '/kansas-city/training/personal-protection/' => '/kansas-city/training',
+        '/kansas-city/training/obedience/agility' => '/kansas-city/training/obedience',
+        '/kansas-city/training/obedience/agility/' => '/kansas-city/training/obedience',
+        '/kansas-city/classes/puppy/socialization' => '/kansas-city/training/puppy',
+        '/kansas-city/classes/puppy/socialization/' => '/kansas-city/training/puppy',
+        '/augusta/cities-we-serve/north' => '/augusta/cities-we-serve',
+        '/augusta/cities-we-serve/north/' => '/augusta/cities-we-serve',
+        '/augusta/cities-we-serve/pelion' => '/augusta/cities-we-serve',
+        '/augusta/cities-we-serve/pelion/' => '/augusta/cities-we-serve',
+        '/augusta/cities-we-serve/fort-gordon' => '/augusta/cities-we-serve/fort-eisenhower',
+        '/augusta/cities-we-serve/fort-gordon/' => '/augusta/cities-we-serve/fort-eisenhower',
+        '/augusta/blog?post=dog-sitting-or-boarding' => '/augusta/blog',
+        '/savannah/blog?post=dog-sitting-or-boarding' => '/savannah/blog',
+        '/charleston/blog?post=dog-sitting-or-boarding' => '/charleston/blog',
+        '/charleston/blog?post=dog-sitting-or-boarding-which-is-better' => '/charleston/blog',
+        '/charleston/cities-we-serve/adrian' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/allen' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/atlantic-beach' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/bucksport' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/bucksville' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/burgess' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/conway' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/garden-city' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/homewood' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/little-river' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/longs' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/murrells-inlet' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/myrtle-beach' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/north-myrtle-beach' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/pawleys-island' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/red-hill' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/socastee' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/surfside-beach' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/toddville' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/wampee' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/white-oak' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/wilson-landing' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/worthams-ferry' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/dog-training-beaufort' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/dog-training-bluffton' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/dog-training-hardeeville' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/dog-training-hilton-head-island' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/dog-training-ridgeland' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/lowcountry' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/dog-training-lowcountry' => '/charleston/cities-we-serve',
+        '/charleston/cities-we-serve/dog-training-seabrook' => '/charleston/cities-we-serve',
+        '/savannah/cities-we-serve/beaufort' => '/savannah/cities-we-serve/dog-training-beaufort',
+        '/savannah/cities-we-serve/bluffton' => '/savannah/cities-we-serve/dog-training-bluffton',
+        '/green-bay/training/obedience/classical-conditioning' => '/green-bay/training/obedience#classical-conditioning',
+        '/green-bay/training/obedience/classical-conditioning/' => '/green-bay/training/obedience#classical-conditioning',
         '/orlando/free-evaluation' => '/orlando/contact',
         '/orlando/training/puppy/puppy-training-classes-prices' => '/orlando/classes/puppy',
         '/port-charlotte' => '/sarasota',
         '/richmond/home' => '/richmond',
+        '/richmond/facility-training' => '/richmond/training',
+        '/richmond/facility-training/' => '/richmond/training',
         '/richmond/training/in-home-training/professional-dog-trainers/how-to-choose-a-dog-trainer' => '/richmond/home',
         '/salt-lake-city/cities-we-serve/dog-training-west-valley' => '/tooele-valley?location=westsaltlake',
         '/sarasota/free-evaluation' => '/sarasota/contact',
@@ -4698,6 +4758,7 @@ function dte_old_path_redirects() {
         '/franchise/the-pet-care-industry/franchising-in-the-pet-industry' => '/',
         '/giving-back' => '/',
         '/glendale' => '/phoenix',
+        '/greenville/cities-we-serve/dog-training-greenville' => '/greenville',
         '/lake-county' => '/cleveland',
         '/lowell-ma' => '/',
         '/mandeville' => '/new-orleans',
@@ -4706,7 +4767,7 @@ function dte_old_path_redirects() {
         '/new-orleans' => '/',
         '/new-orleans/contact' => '/',
         '/new-orleans/professional-dog-trainers/german-shepherd-training' => '/',
-        '/oklahoma' => '/tulsa',
+        '/oklahoma' => '/oklahoma-city',
         '/orlando/training/puppy/how-to-housetrain-your-puppy' => '/orlando/behavior-solutions/potty-training',
         '/panama-city/training/puppy/how-to-stop-puppy-biting' => '/panama-city/behavior-solutions/biting',
         '/pensacola' => '/panama-city',
@@ -5721,12 +5782,6 @@ function dte_ensure_fancybox($html) {
         . 'function bind(){if(!window.jQuery||!jQuery.fancybox)return false;'
         . 'try{if(jQuery.fancybox.defaults){jQuery.fancybox.defaults.hash=false;}}catch(e){}'
         . 'moveBios();hideBios();'
-        . 'jQuery(document).off("click.dteBio click.dteBioClose");'
-        . 'jQuery("a[data-fancybox][data-src^=\'#\'],button[data-fancybox][data-src^=\'#\'],[data-fancybox][data-src^=\'#\']").each(function(i,el){'
-        . 'var $el=jQuery(el), src=$el.attr("data-src");'
-        . '$el.removeData("fancybox");'
-        . '$el.removeAttr("data-fancybox");'
-        . '$el.attr("data-dte-bio",src);'
         . '$el.off("click.fb click.fb-start");'
         . '});'
         . 'jQuery(document).on("click.dteBio","[data-dte-bio]",function(e){'
@@ -6495,32 +6550,52 @@ function dte_send_html($html, $status) {
             if (function_exists('dte_location_replace_phoenix_copy')) {
                 $html = dte_location_replace_phoenix_copy($html, $loc_match['location']);
             }
-            if (function_exists('dte_location_apply_phone')) {
+            // Shared hubs stay phone-neutral until ?location= / zip pick.
+            $hub_unpicked = function_exists('dte_location_is_unpicked_shared_hub') && dte_location_is_unpicked_shared_hub($req);
+            if (!$hub_unpicked && function_exists('dte_location_apply_phone')) {
                 $html = dte_location_apply_phone($html, $loc_match['location']);
             }
-            // Last pass: Suncoast Place Cot / Tampa-label cleanup after all other HTML mutations.
-            if (function_exists('dte_location_apply_suncoast_fixes')) {
-                $html = dte_location_apply_suncoast_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+            if ($hub_unpicked && function_exists('dte_location_neutralize_unpicked_hub')) {
+                $html = dte_location_neutralize_unpicked_hub($html, $req);
             }
-            if (function_exists('dte_location_apply_west_houston_packages')) {
-                $html = dte_location_apply_west_houston_packages($html, $loc_match['location']);
-            }
-            if (function_exists('dte_location_apply_sarasota_fixes')) {
-                $html = dte_location_apply_sarasota_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
-            }
-            if (function_exists('dte_location_apply_huntsville_fixes')) {
-                $html = dte_location_apply_huntsville_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
-            }
-            if (function_exists('dte_location_apply_austin_fixes')) {
-                $html = dte_location_apply_austin_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
-            }
-            if (function_exists('dte_location_apply_salt_lake_fixes')) {
-                $html = dte_location_apply_salt_lake_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+            // Last pass: franchise fixes only after a studio is picked on shared hubs.
+            if (!$hub_unpicked) {
+                if (function_exists('dte_location_apply_suncoast_fixes')) {
+                    $html = dte_location_apply_suncoast_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+                }
+                if (function_exists('dte_location_apply_west_houston_packages')) {
+                    $html = dte_location_apply_west_houston_packages($html, $loc_match['location']);
+                }
+                if (function_exists('dte_location_apply_sarasota_fixes')) {
+                    $html = dte_location_apply_sarasota_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+                }
+                if (function_exists('dte_location_apply_huntsville_fixes')) {
+                    $html = dte_location_apply_huntsville_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+                }
+                if (function_exists('dte_location_apply_austin_fixes')) {
+                    $html = dte_location_apply_austin_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+                }
+                if (function_exists('dte_location_apply_salt_lake_fixes')) {
+                    $html = dte_location_apply_salt_lake_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+                }
+                if (function_exists('dte_location_apply_greenville_fixes')) {
+                    $html = dte_location_apply_greenville_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+                }
+                if (function_exists('dte_location_apply_las_vegas_fixes')) {
+                    $html = dte_location_apply_las_vegas_fixes($html, $loc_match['location']);
+                }
+                if (function_exists('dte_location_apply_kansas_city_fixes')) {
+                    $html = dte_location_apply_kansas_city_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+                }
+                if (function_exists('dte_location_apply_green_bay_fixes')) {
+                    $html = dte_location_apply_green_bay_fixes($html, $loc_match['location'], isset($loc_match['rest']) ? (string) $loc_match['rest'] : '');
+                }
             }
         }
     }
     // Houston hub pages may not resolve as the West Houston row; still fix by page copy.
-    if (function_exists('dte_location_apply_west_houston_packages') && is_string($html)
+    $wh_hub_unpicked = ($req !== '' && function_exists('dte_location_is_unpicked_shared_hub') && dte_location_is_unpicked_shared_hub($req));
+    if (!$wh_hub_unpicked && function_exists('dte_location_apply_west_houston_packages') && is_string($html)
         && (false !== stripos($html, 'Dog Training Elite West Houston') || false !== stripos($html, 'West Houston, TX'))) {
         $wh_loc = (isset($loc_match) && is_array($loc_match) && !empty($loc_match['location']))
             ? $loc_match['location']

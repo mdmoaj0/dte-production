@@ -961,19 +961,27 @@ function dte_blog_localize_single($html, $location) {
             $place .= ($place !== '' ? ', ' : '') . $state;
         }
     }
+    $is_gb = function_exists('dte_location_is_green_bay_market') && dte_location_is_green_bay_market($location);
     $brand = $name !== '' ? $name : ('Dog Training Elite ' . $city);
     $suffix = $brand;
-    if ($state !== '' && !preg_match('/,\s*[A-Z]{2}$/', $suffix)) {
+    if (!$is_gb && $state !== '' && !preg_match('/,\s*[A-Z]{2}$/', $suffix)) {
         $suffix .= ', ' . $state;
     }
 
     if ($suffix !== '') {
         $html = preg_replace_callback(
             '/<title>(.*?)<\/title>/is',
-            static function ($m) use ($suffix) {
+            static function ($m) use ($suffix, $is_gb) {
                 $inner = wp_strip_all_tags($m[1]);
+                if ($is_gb) {
+                    $inner = str_replace('Northeast Wisconsin, WI', 'Northeast Wisconsin', $inner);
+                }
                 if (stripos($inner, $suffix) === false && stripos($inner, 'Dog Training Elite') === false) {
-                    $inner .= '. ' . $suffix;
+                    $sep = preg_match('/[?!.]\s*$/', $inner) ? ' ' : '. ';
+                    $inner .= $sep . $suffix;
+                }
+                if ($is_gb) {
+                    $inner = preg_replace('/([?!])\s*\./', '$1', $inner);
                 }
                 return '<title>' . esc_html($inner) . '</title>';
             },
