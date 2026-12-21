@@ -313,7 +313,7 @@ function dte_analytics_head_markup() {
 	$corporate = dte_ga4_corporate_measurement_id();
 	$gtm       = dte_gtm_website_container_id();
 	$context   = dte_analytics_page_context();
-	$script    = get_template_directory_uri() . '/site/public/scripts/dte-analytics.js?v=host1';
+	$script    = get_template_directory_uri() . '/site/public/scripts/dte-analytics.js?v=vendasta2';
 	$live      = dte_analytics_is_live_host();
 	$debug     = dte_analytics_debug_requested();
 	$send      = $live || $debug;

@@ -243,11 +243,20 @@
         return;
       }
     }
-    if (typeof data !== "object") return;
+    if (!data || typeof data !== "object") return;
     var name = eventName(data.event || data.type || data.name || data.eventName);
     fromVendasta(name);
-    if (/form/i.test(name) && /submit|success|complete|lead/i.test(name)) {
-      once("form", "assessment_form_submit", { vendor_event: name });
+    if (name !== "dte_vendasta_form_success" || event.origin !== location.origin) return;
+
+    // Only accept the mounted attribution frame's own confirmation.
+    var frames = document.querySelectorAll("iframe");
+    for (var i = 0; i < frames.length; i++) {
+      if (frames[i].contentWindow !== event.source) continue;
+      var doc = frames[i].contentDocument;
+      if (!doc || doc.location.pathname !== "/dte-vendasta-form-frame/") return;
+      var host = doc.querySelector(".crm-form-host");
+      if (host && host.shadowRoot) trackFormSuccess(host.shadowRoot, name);
+      return;
     }
   });
 
@@ -307,22 +316,30 @@
     });
   }
 
+  var watchedFormRoots = new WeakSet();
+  var reportedSuccesses = new WeakSet();
+
+  function trackFormSuccess(root, vendorEvent) {
+    // Each accepted submission creates a new confirmation, including resubmits.
+    var success = root.querySelector(".success-page");
+    if (!success || reportedSuccesses.has(success)) return;
+    reportedSuccesses.add(success);
+    pushEvent("assessment_form_submit", { vendor_event: vendorEvent });
+  }
+
   function watchVendastaForm() {
-    var roots = document.querySelectorAll(".dte-vendasta-form, [data-crm-form-widget]");
-    if (!roots.length) return;
-    var look = /thank|success|submitted|we.?ll be in touch/i;
-    for (var i = 0; i < roots.length; i++) {
-      if (roots[i].getAttribute("data-dte-form-watch") === "1") continue;
-      roots[i].setAttribute("data-dte-form-watch", "1");
-      (function (root) {
-        var obs = new MutationObserver(function () {
-          if (look.test(root.textContent || "")) {
-            once("form", "assessment_form_submit", { vendor_event: "vendasta_success_state" });
-          }
-        });
-        obs.observe(root, { childList: true, subtree: true, characterData: true });
-      })(roots[i]);
-    }
+    // Observing the outer wrapper cannot see mutations in Vendasta's shadow DOM.
+    var hosts = document.querySelectorAll('.crm-form-host[data-form-id^="FormConfigID-"]');
+    Array.prototype.forEach.call(hosts, function (host) {
+      var root = host.shadowRoot;
+      if (!root || watchedFormRoots.has(root)) return;
+      watchedFormRoots.add(root);
+      function check() {
+        trackFormSuccess(root, "vendasta_success_state");
+      }
+      new MutationObserver(check).observe(root, { childList: true, subtree: true });
+      check();
+    });
   }
 
   function boot() {
