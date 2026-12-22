@@ -4980,6 +4980,101 @@ function dte_location_apply_oklahoma_fixes( $html, $location, $rest = '' ) {
 		$html = $head_html . substr( $html, $head_end );
 	}
 
+	// 1) Tulsa: add Medical Alert Service Dog card if missing.
+	if ( $is_tulsa
+		&& false === stripos( $html, 'Medical Alert Service Dog' )
+		&& false !== strpos( $html, 'id="package-card-in-home-536"' )
+		&& function_exists( 'dte_location_gc_package_card_html' )
+		&& function_exists( 'dte_html_div_span' )
+	) {
+		$pos      = strpos( $html, 'id="package-card-in-home-536"' );
+		$col_open = false !== $pos ? strrpos( substr( $html, 0, $pos ), '<div class="col-lg-6' ) : false;
+		$span     = false !== $col_open ? dte_html_div_span( $html, $col_open ) : null;
+		if ( is_array( $span ) ) {
+			$insert_at = $span[1] + strlen( '</div>' );
+			$card_html = dte_location_gc_package_card_html(
+				'package-card-in-home-tulsa-medical-alert',
+				'Medical Alert Service Dog',
+				'Customized in-home medical alert service dog training tailored to your specific health and safety needs.',
+				'Call for Pricing'
+			);
+			$html      = substr( $html, 0, $insert_at ) . $card_html . substr( $html, $insert_at );
+		}
+	}
+
+	// 2) Both Tulsa & OKC: remove Puppy Package asterisk disclaimer.
+	$html = preg_replace(
+		'#<div\b[^>]*class="[^"]*price-disclaimer[^"]*"[^>]*>\s*\*Only available when purchased with a general training package\.\s*</div>#is',
+		'',
+		$html
+	);
+	$html = is_string( $html ) ? $html : '';
+
+	// 3 & 6) David & Kristin bios (both Tulsa & OKC).
+	$html = str_ireplace(
+		array( 'For the past 19 years, David has worked', 'have been married 24 years to David' ),
+		array( 'For the past 25 years, David has worked', 'have been married 29 years to David' ),
+		$html
+	);
+	$html = preg_replace(
+		'#They have 3 children who are all currently in college[^<.]*\.#i',
+		'They have 3 adult children and 1 new granddaughter.',
+		$html
+	);
+	$html = is_string( $html ) ? $html : '';
+
+	// 4) Fix numeric Fancybox bio IDs (#24_224 etc.) and un-group data-fancybox="team" so clicking a trainer opens only their bio.
+	if ( false !== stripos( $html, 'wi-team-cards-bio' ) ) {
+		$html = preg_replace(
+			'#data-src="\#(24_\d+)"#i',
+			'data-src="#dte-bio-$1"',
+			$html
+		);
+		$html = is_string( $html ) ? $html : '';
+		$html = preg_replace(
+			'#\bdata-fancybox="team"#i',
+			'data-fancybox',
+			$html
+		);
+		$html = is_string( $html ) ? $html : '';
+		$html = preg_replace(
+			'#(<div\b[^>]*class="[^"]*\bwi-team-cards-bio\b[^"]*"[^>]*\bid=")(24_\d+)(")#i',
+			'$1dte-bio-$2$3',
+			$html
+		);
+		$html = is_string( $html ) ? $html : '';
+	}
+
+	// 5) Add Rebecca to Tulsa Team only (/tulsa/about/meet-trainers).
+	if ( $is_tulsa
+		&& ( $rest === 'about/meet-trainers' || $rest === 'meet-trainers' )
+		&& false !== stripos( $html, 'wi-team-cards-bio' )
+		&& false === stripos( $html, 'dte-bio-tulsa-rebecca' )
+	) {
+		$rebecca_img  = esc_url( trailingslashit( get_stylesheet_directory_uri() ) . 'assets/tulsa-team/rebecca.jpg' );
+		$rebecca_bio  = 'Rebecca has a degree in biology with a passion for animal behavior and psychology. She has always had dogs in her life, owning them, doing pet-sitting instead of babysitting, and now working as a boarding kennel manager alongside being able to follow her lifelong dream of being a dog trainer. When not at work, she loves to curl up with a blanket, a book, and a dog on her lap for a cozy evening. She believes that dogs are wonderful members of the family, and that good training is the key to peace of mind with your dog, both at home and out in the world.';
+		$rebecca_card = '<div class="col-lg-4 col-xl-3 col-md-6 col-12"><div class="item"><div class="img"><img alt="Rebecca - Trainer" src="' . $rebecca_img . '" style="object-position:top" /></div><div class="box"><div class="details"><div class="h6 text-primary mb-1"> Rebecca </div><div class="h6 sub text-quaternary title"> Trainer </div></div><div class="bio-btn"><button class="btn btn-primary" data-fancybox="team-tulsa-rebecca" data-src="#dte-bio-tulsa-rebecca">Read Bio</button></div></div></div></div>';
+		$rebecca_modal = '<div class="wi-team-cards-bio container" data-move-to-body id="dte-bio-tulsa-rebecca" style="display:none"><div class="row"><div class="col-lg-4 mb-lg-0 mb-10"><div class="img"><img style="object-position:top" alt="Rebecca - Trainer" src="' . $rebecca_img . '" /></div></div><div class="col-lg-8"><div class="h5 text-primary mb-1 text-lg-start text-center"> Rebecca </div><div class="h5 sub text-primary mb-5 text-lg-start text-center">Trainer | Dog Training Elite Tulsa</div><div class="content"><p>' . esc_html( $rebecca_bio ) . '</p></div></div></div><a class="btn btn-primary" data-fancybox-close href="javascript:;">Close</a></div>';
+
+		// Insert card right before the closing </div> of the team row (just before the first .wi-team-cards-bio).
+		$first_bio = stripos( $html, '<div class="wi-team-cards-bio' );
+		if ( false !== $first_bio ) {
+			$row_close = strrpos( substr( $html, 0, $first_bio ), '</div>' );
+			if ( false !== $row_close ) {
+				$html = substr( $html, 0, $row_close ) . $rebecca_card . substr( $html, $row_close );
+			}
+		}
+		// Append Rebecca modal right after the last .wi-team-cards-bio.
+		$last_bio = strripos( $html, '<div class="wi-team-cards-bio' );
+		if ( false !== $last_bio && function_exists( 'dte_html_div_span' ) ) {
+			$bspan = dte_html_div_span( $html, $last_bio );
+			if ( is_array( $bspan ) ) {
+				$after_last = $bspan[1] + 6;
+				$html       = substr( $html, 0, $after_last ) . $rebecca_modal . substr( $html, $after_last );
+			}
+		}
+	}
+
 	return is_string( $html ) ? $html : '';
 }
 
@@ -5234,15 +5329,18 @@ function dte_location_apply_greenville_fixes( $html, $location, $rest = '' ) {
 		),
 	);
 
-	// Capture home-pane's full .wi-package-cards-alt wrapper before filtering so facility-pane keeps identical styling.
+	// Capture home-pane's full .wi-package-cards-alt wrapper (or <div class="row"> on /pricing) before filtering.
 	$home_cards_wrap = '';
 	$hp_pos          = stripos( $html, 'id="package-toggle-487-home-pane"' );
 	$fp_pos          = stripos( $html, 'id="package-toggle-487-facility-pane"' );
 	if ( false !== $hp_pos && false !== $fp_pos && $fp_pos > $hp_pos ) {
 		$hp_slice = substr( $html, $hp_pos, $fp_pos - $hp_pos );
 		$wrap_rel = stripos( $hp_slice, 'data-hsv2-slides-scroll-desktop' );
+		if ( false === $wrap_rel ) {
+			$wrap_rel = stripos( $hp_slice, '<div class="row">' );
+		}
 		if ( false !== $wrap_rel ) {
-			$wrap_div = strrpos( substr( $hp_slice, 0, $wrap_rel ), '<div' );
+			$wrap_div = strrpos( substr( $hp_slice, 0, $wrap_rel + 1 ), '<div' );
 			if ( false !== $wrap_div && function_exists( 'dte_html_div_span' ) ) {
 				$wspan = dte_html_div_span( $hp_slice, $wrap_div );
 				if ( is_array( $wspan ) && ( $wspan[1] - $wrap_div ) < 80000 ) {
@@ -5250,6 +5348,17 @@ function dte_location_apply_greenville_fixes( $html, $location, $rest = '' ) {
 				}
 			}
 		}
+	}
+
+	// Ensure Obedience package-category-obedience shows both In-Home and In-Facility tabs on /pricing.
+	if ( $rest === 'pricing' ) {
+		$html = preg_replace(
+			'#(<section\b[^>]*class="[^"]*)\bin-home-1\b([^"]*"[^>]*id="package-category-obedience")#i',
+			'$1$2',
+			$html,
+			1
+		);
+		$html = is_string( $html ) ? $html : '';
 	}
 
 	foreach ( array( 'home', 'facility' ) as $tab ) {
@@ -5361,12 +5470,35 @@ function dte_location_apply_greenville_fixes( $html, $location, $rest = '' ) {
 					1
 				);
 			}
-			if ( $tab === 'facility' && $matched === 'Silver' ) {
+			if ( $matched === 'Platinum' ) {
 				$card_html = str_ireplace(
-					'Training in the comfort of your own space',
-					'Training at our professional facility',
+					array( '8 one-on-one sessions', '12 group classes' ),
+					array( '7 one-on-one sessions', '6 months of group classes' ),
 					is_string( $card_html ) ? $card_html : ''
 				);
+			} elseif ( $matched === 'Gold' ) {
+				$card_html = str_ireplace(
+					'8 group classes',
+					'6 months of group classes',
+					is_string( $card_html ) ? $card_html : ''
+				);
+			} elseif ( $matched === 'Silver' ) {
+				if ( function_exists( 'dte_location_green_bay_card_set_group' ) ) {
+					$card_html = dte_location_green_bay_card_set_group(
+						is_string( $card_html ) ? $card_html : '',
+						'Package Includes',
+						array( '4 one-on-one sessions', '3 months of group classes' ),
+						'col-6',
+						'fa-solid fa-sharp fa-check'
+					);
+				}
+				if ( $tab === 'facility' ) {
+					$card_html = str_ireplace(
+						'Training in the comfort of your own space',
+						'Training at our professional facility',
+						is_string( $card_html ) ? $card_html : ''
+					);
+				}
 			}
 			$card_html = is_string( $card_html ) ? $card_html : '';
 			$pane      = substr( $pane, 0, $div_start ) . $card_html . substr( $pane, $span[1] + 6 );
@@ -5545,6 +5677,170 @@ function dte_location_apply_manchester_fixes( $html, $location ) {
 		$html = false !== stripos( $html, '</head>' )
 			? str_ireplace( '</head>', $css . '</head>', $html )
 			: $css . $html;
+	}
+
+	// Pricing & Service/Therapy package stars, group-class counts, and equipment inclusions.
+	if ( false !== stripos( $html, 'wi-package-card-alt' ) && function_exists( 'dte_html_div_span' ) ) {
+		if ( false === stripos( $html, 'dte-nh-package-stars-css' ) ) {
+			$star_css = '<style id="dte-nh-package-stars-css">.dte-nh-star-platinum{color:#8e99a8!important}.dte-nh-star-silver{color:#b0b8c2!important}</style>';
+			$html     = false !== stripos( $html, '</head>' )
+				? str_ireplace( '</head>', $star_css . '</head>', $html )
+				: $star_css . $html;
+		}
+
+		$nh_full_equipment = array( 'E-collar', 'Place cot', 'Leash', 'Biothane buckle collar', 'Prong collar' );
+		$out               = '';
+		$offset            = 0;
+		$guard             = 0;
+		while ( $guard < 60 && preg_match( '#<div\b[^>]*class="[^"]*\bwi-package-card-alt\b[^"]*"[^>]*>#i', $html, $m, PREG_OFFSET_CAPTURE, $offset ) ) {
+			++$guard;
+			$start = (int) $m[0][1];
+			$span  = dte_html_div_span( $html, $start );
+			if ( ! $span ) {
+				break;
+			}
+			$out   .= substr( $html, $offset, $span[0] - $offset );
+			$card   = substr( $html, $span[0], $span[1] - $span[0] );
+			$offset = $span[1];
+
+			$pkg_name = '';
+			if ( preg_match( '#<h\d\b[^>]*class="[^"]*\bpackage-name\b[^"]*"[^>]*>(.*?)</h\d>#is', $card, $nm ) ) {
+				$pkg_name = strtolower( trim( preg_replace( '#\s+#', ' ', wp_strip_all_tags( $nm[1] ) ) ) );
+			}
+
+			if ( $pkg_name === 'platinum' ) {
+				if ( false !== strpos( $card, 'dte-package-star' ) ) {
+					$card = str_replace( 'dte-package-star', 'dte-package-star dte-nh-star-platinum', $card );
+				} else {
+					$card = preg_replace(
+						'#<img\b[^>]*(?:platinum-star\.svg|\balt=["\']Platinum["\'])[^>]*>#i',
+						'<i class="fa-solid fa-star dte-package-star dte-nh-star-platinum" aria-hidden="true"></i>',
+						$card
+					);
+					$card = is_string( $card ) ? $card : '';
+				}
+				$card = str_ireplace( '12 group classes', 'Unlimited group classes', $card );
+				if ( function_exists( 'dte_location_green_bay_card_set_group' ) ) {
+					$card = dte_location_green_bay_card_set_group( $card, 'Equipment Included', $nh_full_equipment, 'col-6', 'fa-solid fa-sharp fa-check' );
+				}
+			} elseif ( $pkg_name === 'gold' ) {
+				$card = str_ireplace( '8 group classes', '12 group classes', $card );
+				if ( function_exists( 'dte_location_green_bay_card_set_group' ) ) {
+					$card = dte_location_green_bay_card_set_group( $card, 'Equipment Included', $nh_full_equipment, 'col-6', 'fa-solid fa-sharp fa-check' );
+				}
+			} elseif ( $pkg_name === 'silver' ) {
+				if ( false !== strpos( $card, 'dte-package-star' ) ) {
+					$card = str_replace( 'dte-package-star', 'dte-package-star dte-nh-star-silver', $card );
+				} else {
+					$card = preg_replace(
+						'#<img\b[^>]*(?:silver-star\.svg|\balt=["\']Silver["\'])[^>]*>#i',
+						'<i class="fa-solid fa-star dte-package-star dte-nh-star-silver" aria-hidden="true"></i>',
+						$card
+					);
+					$card = is_string( $card ) ? $card : '';
+				}
+				if ( function_exists( 'dte_location_green_bay_card_set_group' ) ) {
+					$card = dte_location_green_bay_card_set_group( $card, 'Equipment Included', array( 'E-collar' ), 'col-6', 'fa-solid fa-sharp fa-check' );
+				}
+			} elseif (
+				false !== strpos( $pkg_name, 'service dog' )
+				|| false !== strpos( $pkg_name, 'therapy dog' )
+				|| false !== strpos( $pkg_name, 'emotional support' )
+				|| false !== strpos( $pkg_name, 'autism' )
+			) {
+				if ( function_exists( 'dte_location_green_bay_card_set_group' ) ) {
+					$card = dte_location_green_bay_card_set_group( $card, 'Equipment Included', $nh_full_equipment, 'col-6', 'fa-solid fa-sharp fa-check' );
+				}
+			}
+
+			$out .= $card;
+		}
+		$out .= substr( $html, $offset );
+		$html = $out;
+	}
+
+	// Gallery & Instagram feed (/manchester/about/gallery): replace corporate stock & 2023 IG tiles with local Dec 2026 @dogtrainingelitenewhampshire assets.
+	if ( false !== stripos( $html, 'id="gallery-photos"' ) || false !== stripos( $html, 'id="instagram-feed"' ) ) {
+		$nh_gallery_base = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/manchester-gallery/';
+		$nh_ig_posts     = array(
+			array( 'DhPHzYjTRlo', 'https://www.instagram.com/p/DhPHzYjTRlo/', 'Dog Training Elite Greater New Hampshire celebration post' ),
+			array( 'DhNsi4fCcX3', 'https://www.instagram.com/p/DhNsi4fCcX3/', 'Collie training with Dog Training Elite Greater New Hampshire' ),
+			array( 'DhGSwpHjW-f', 'https://www.instagram.com/p/DhGSwpHjW-f/', 'Dog Training Elite Greater New Hampshire training update' ),
+			array( 'DhEF_uoTEMb', 'https://www.instagram.com/reel/DhEF_uoTEMb/', 'Mastiff training reel by Dog Training Elite Greater New Hampshire' ),
+			array( 'DhA4BRvnfRL', 'https://www.instagram.com/p/DhA4BRvnfRL/', 'Dog Training Elite Greater New Hampshire client dog' ),
+			array( 'Dg-dg8EJ5gS', 'https://www.instagram.com/reel/Dg-dg8EJ5gS/', 'Service dog training reel by Dog Training Elite Greater New Hampshire' ),
+			array( 'Dg8J4pwjzku', 'https://www.instagram.com/p/Dg8J4pwjzku/', 'Collie training by Dog Training Elite Greater New Hampshire' ),
+			array( 'Dg3SKk7xrrN', 'https://www.instagram.com/reel/Dg3SKk7xrrN/', 'Dog Training Elite Greater New Hampshire reel' ),
+			array( 'Dg1FysfzM3n', 'https://www.instagram.com/reel/Dg1FysfzM3n/', 'Dog Training Elite Greater New Hampshire training clip' ),
+			array( 'Dgz5MRnHKHY', 'https://www.instagram.com/p/Dgz5MRnHKHY/', 'Dog Training Elite Greater New Hampshire photo' ),
+			array( 'DgxpBBAjJlI', 'https://www.instagram.com/p/DgxpBBAjJlI/', 'Dog Training Elite Greater New Hampshire photo' ),
+			array( 'DgvjFkgDZWi', 'https://www.instagram.com/p/DgvjFkgDZWi/', 'Dog Training Elite Greater New Hampshire photo' ),
+		);
+
+		$gal_pos = stripos( $html, '<div class="gallery">' );
+		if ( false !== $gal_pos && function_exists( 'dte_html_div_span' ) ) {
+			$span = dte_html_div_span( $html, $gal_pos );
+			if ( $span ) {
+				$gal_items = '';
+				foreach ( $nh_ig_posts as $p ) {
+					$img_url    = esc_url( $nh_gallery_base . $p[0] . '.jpg' );
+					$alt_attr   = esc_attr( $p[2] );
+					$gal_items .= '<a href="' . $img_url . '" data-fancybox="images" class="item"><img alt="' . $alt_attr . '" src="' . $img_url . '" /></a>';
+				}
+				$html = substr( $html, 0, $span[0] ) . $gal_items . substr( $html, $span[1] );
+			}
+		}
+
+		$ig_pos = stripos( $html, '<div class="row wi-instagram-tiles-1">' );
+		if ( false !== $ig_pos ) {
+			$ig_tiles = '';
+			foreach ( array_slice( $nh_ig_posts, 0, 8 ) as $p ) {
+				$img_url   = esc_url( $nh_gallery_base . $p[0] . '.jpg' );
+				$post_url  = esc_url( $p[1] );
+				$alt_attr  = esc_attr( $p[2] );
+				$ig_tiles .= '<div class="col-lg-3 col-6"><a class="post" href="' . $post_url . '" target="_blank" rel="nofollow"><img data-skip-webp alt="' . $alt_attr . '" src="' . $img_url . '" /><div class="button"><div class="btn btn-primary"><i class="fa-brands fa-instagram"></i><span>Read Post</span></div></div></a></div>';
+			}
+			$replaced = preg_replace(
+				'#(<div class="row wi-instagram-tiles-1">).*?(</div>\s*(?:<div\b[^>]*>\s*){1,3}<a\b[^>]*>\s*See More on Instagram)#is',
+				'$1' . $ig_tiles . '$2',
+				$html,
+				1,
+				$ig_count
+			);
+			if ( is_string( $replaced ) && $ig_count > 0 ) {
+				$html = $replaced;
+			}
+		}
+	}
+
+	// Reviews (/manchester/about/reviews): append additional real 5-star Google reviews + Google fallback link.
+	if ( false !== stripos( $html, 'cl-reviews-full-3' ) && false === stripos( $html, 'dte-nh-reviews-expanded' ) ) {
+		$rev_file = trailingslashit( get_stylesheet_directory() ) . 'assets/manchester-reviews.json';
+		if ( file_exists( $rev_file ) ) {
+			$extra_revs = json_decode( (string) file_get_contents( $rev_file ), true );
+			$list_pos   = stripos( $html, '<div class="reviews-list">' );
+			if ( is_array( $extra_revs ) && false !== $list_pos && function_exists( 'dte_html_div_span' ) ) {
+				$span = dte_html_div_span( $html, $list_pos );
+				if ( $span ) {
+					$existing_chunk = substr( $html, $span[0], $span[1] - $span[0] );
+					$stars_html     = '<div class="stars"><span class="fa-solid fa-sharp fa-star review-star"></span><span class="fa-solid fa-sharp fa-star review-star"></span><span class="fa-solid fa-sharp fa-star review-star"></span><span class="fa-solid fa-sharp fa-star review-star"></span><span class="fa-solid fa-sharp fa-star review-star"></span></div>';
+					$added_html     = '';
+					foreach ( $extra_revs as $rev ) {
+						if ( empty( $rev['author'] ) || empty( $rev['text'] ) ) {
+							continue;
+						}
+						if ( false !== stripos( $existing_chunk, (string) $rev['author'] ) ) {
+							continue;
+						}
+						$added_html .= '<div class="review dte-nh-reviews-expanded"><div class="source-info"><div class="source"><i class="fa-google fab"></i></div><div class="info"><div class="name">' . esc_html( (string) $rev['author'] ) . '</div><div class="date-source">' . esc_html( (string) ( $rev['date'] ?? '' ) ) . ' - <span class="text-capitalize">google</span></div></div></div>' . $stars_html . '<div class="review-wrapper"><div class="review-content">' . esc_html( (string) $rev['text'] ) . '</div></div></div>';
+					}
+					if ( $added_html !== '' ) {
+						$more_btn = '<div class="text-center mt-4"><a class="btn btn-primary" href="https://share.google/eZHjkHC4WNi6VgNZn" target="_blank" rel="noopener noreferrer">Read All Reviews on Google</a></div>';
+						$html     = substr( $html, 0, $span[1] ) . $added_html . '</div>' . $more_btn . substr( $html, $span[1] + 6 );
+					}
+				}
+			}
+		}
 	}
 
 	return is_string( $html ) ? $html : '';
@@ -7272,9 +7568,8 @@ function dte_location_apply_greater_cleveland_fixes( $html, $location, $rest = '
 	if ( 'greater-cleveland' !== $slug ) {
 		return $html;
 	}
-	if ( false === strpos( $html, 'package-card-' ) ) {
-		return $html;
-	}
+
+	if ( false !== strpos( $html, 'package-card-' ) ) {
 
 	$prices = array(
 		'package-card-in-home-530'  => '$2,795',
@@ -7352,6 +7647,236 @@ function dte_location_apply_greater_cleveland_fixes( $html, $location, $rest = '
 			$insert_at = $span[1] + strlen( '</div>' );
 			$card_html = dte_location_gc_package_card_html( $item['id'], $item['title'], $item['desc'], $item['price'] );
 			$html      = substr( $html, 0, $insert_at ) . $card_html . substr( $html, $insert_at );
+		}
+	}
+	} // End package-card- pricing updates.
+
+	$rest_norm = trim( (string) $rest, '/' );
+
+	// 1) Contact & Locations address fixes: replace Mesa/Phoenix/AZ addresses with 23150 Lorain Rd, North Olmsted, OH 44070.
+	$html = preg_replace(
+		'#2909 S Dobson Rd\s*<br\s*/?>\s*(?:<div[^>]*>\s*Unit 15\s*<br\s*/?>\s*</div>\s*)?(?:Suite 15\s*<br\s*/?>\s*)?Mesa,\s*AZ\s*85202#is',
+		'23150 Lorain Rd<br /> North Olmsted, OH 44070',
+		$html
+	);
+	$html = is_string( $html ) ? $html : '';
+	$html = str_ireplace(
+		array(
+			'2909 S Dobson Rd, Unit 15, Mesa, AZ 85202',
+			'2909 S Dobson Rd Suite 15<br /> Mesa, AZ 85202',
+			'20 E Thomas Road. Suite 2200<br /> Greater Cleveland, OH 85012',
+			'20 E Thomas Road, Suite 2200, Greater Cleveland, OH 85012',
+			'3853 E Derringer Way <br /> Gilbert, AZ 85248',
+			'7272 E. Indian School Road Suite 540<br /> Scottsdale, AZ 85251',
+			'{chunk:address_check}',
+			'{/chunk:address_check}',
+		),
+		array(
+			'23150 Lorain Rd, North Olmsted, OH 44070',
+			'23150 Lorain Rd<br /> North Olmsted, OH 44070',
+			'23150 Lorain Rd<br /> North Olmsted, OH 44070',
+			'23150 Lorain Rd, North Olmsted, OH 44070',
+			'23150 Lorain Rd<br /> North Olmsted, OH 44070',
+			'23150 Lorain Rd<br /> North Olmsted, OH 44070',
+			'',
+			'',
+		),
+		$html
+	);
+
+	// 2) Locations page (/greater-cleveland/locations): remove AZ studio cards/rows, promote Locations H1, and dedupe 2150 W 117 St.
+	if ( $rest_norm === 'locations' ) {
+		foreach ( array( 'Dog Training Elite Gilbert', 'Dog Training Elite Mesa', 'Dog Training Elite Scottsdale', 'Arizona - Gilbert', 'Arizona - Scottsdale', 'Arizona - Mesa' ) as $az_loc ) {
+			if ( function_exists( 'dte_location_remove_blocks_containing' ) ) {
+				$html = dte_location_remove_blocks_containing( $html, $az_loc, 'div' );
+			}
+		}
+		if ( false !== stripos( $html, '23150 Lorain Rd' ) && false !== stripos( $html, '2150 W 117 St' ) && function_exists( 'dte_location_remove_blocks_containing' ) ) {
+			$html = dte_location_remove_blocks_containing( $html, '2150 W 117 St', 'div' );
+		}
+		$html = preg_replace( '#<h2([^>]*)>\s*Locations\s*</h2>#i', '<h1$1>Locations</h1>', $html, 1 );
+		$html = is_string( $html ) ? $html : '';
+		$html = str_ireplace(
+			array( 'href="/gilbert"', 'href="/mesa"', 'href="/scottsdale"' ),
+			'href="/greater-cleveland"',
+			$html
+		);
+	}
+
+	// 2b) Pricing page (/greater-cleveland/pricing): single H1 and hide empty Personal Protection section.
+	if ( $rest_norm === 'pricing' ) {
+		$html = preg_replace(
+			'#<h1([^>]*)>\s*(PROFESSIONAL DOG TRAINING IN GREATER CLEVELAND, OH)\s*</h1>#i',
+			'<h2$1>$2</h2>',
+			$html,
+			1
+		);
+		$html = is_string( $html ) ? $html : '';
+		$html = preg_replace_callback(
+			'#<section\b[^>]*id=["\']package-category-personal-protection["\'][^>]*>.*?</section>#is',
+			static function ( $m ) {
+				return ( false === stripos( $m[0], 'package-card-' ) ) ? '' : $m[0];
+			},
+			$html
+		);
+		$html = is_string( $html ) ? $html : '';
+	}
+
+	// 3) Rewrite /cleveland links -> /greater-cleveland (preserving /greater-cleveland).
+	$html = preg_replace(
+		'#(href=["\'](?:https?://(?:www\.)?dogtrainingelite\.com)?)/cleveland(?=/|["\'])#i',
+		'$1/greater-cleveland',
+		$html
+	);
+	$html = is_string( $html ) ? $html : '';
+
+	// 4) Accessibility & Privacy Policy fixes.
+	$html = str_ireplace(
+		array( '480-277-6659', 'tel:4802776659', 'Updated: October 2022', 'Learn howDog Training Elite', 'Dog Training Elite in Cleveland Metro', 'Dog Training Elite Northeast Ohio' ),
+		array( '216-677-5673', 'tel:2166775673', 'Updated: December 2026', 'Learn how Dog Training Elite', 'Dog Training Elite Greater Cleveland', 'Dog Training Elite Greater Cleveland' ),
+		$html
+	);
+	$html = preg_replace( '#(?<!\d)16-677-5673#', '216-677-5673', $html );
+	$html = is_string( $html ) ? $html : '';
+	$html = preg_replace( '#tel:166775673\b#', 'tel:2166775673', $html );
+	$html = is_string( $html ) ? $html : '';
+	$html = preg_replace(
+		'#or email our team at\s+(?:with\b|at\b)?#i',
+		'or email our team at josh@dogtrainingelite.com ',
+		$html
+	);
+	$html = is_string( $html ) ? $html : '';
+	if ( $rest_norm === 'privacy-policy' ) {
+		$html = preg_replace(
+			'#href=["\'](?:https?://(?:www\.)?dogtrainingelite\.com)?/contact/?["\']#i',
+			'href="/greater-cleveland/contact"',
+			$html
+		);
+		$html = is_string( $html ) ? $html : '';
+	}
+
+	// 5) Strip Arizona trainer blocks & fix Phoenix/Arizona wording, SEO/breadcrumbs, typos, and empty links.
+	if ( function_exists( 'dte_location_strip_named_team_blocks' ) ) {
+		foreach ( array( 'Neal Mestas', 'Karen-arizona', 'Azure', 'Alexa' ) as $az_trainer ) {
+			if ( false !== stripos( $html, $az_trainer ) ) {
+				$html = dte_location_strip_named_team_blocks( $html, $az_trainer );
+			}
+		}
+	}
+	$html = str_ireplace(
+		array(
+			'Greater Cleveland AZ',
+			'Phoenix, AZ',
+			'families in the Phoenix community',
+			'Phoenix In House Puppy Training',
+			'Phoenix In-House Puppy & Dog Training',
+			'Phoenix In-House Puppy &amp; Dog Training',
+			'Phoenix Command Dog Training',
+			'Phoenix Dog Agility Trainers',
+			'Phoenix Autism Service Dog Training',
+			'How to Stop Puppy Biting Phoenix',
+			'joined our Arizona DTE family',
+			'DTE Arizona',
+			'Painsville',
+			'you pup',
+			'a agility trainer',
+			'german shepherd gottraining',
+			'Come, down, loose-leash walking, and down',
+			'Dog Training Elite Greater Cleveland - "',
+			'https://www.dogtrainingelite.com/phoenix',
+			'https://dogtrainingelite.com/phoenix',
+			'https://www.facebook.com/dogtrainingelitephoenix',
+			'https://www.instagram.com/dte.arizona/',
+			'"/phoenix/',
+			'"/phoenix"',
+		),
+		array(
+			'Greater Cleveland, OH',
+			'Greater Cleveland, OH',
+			'families in the Greater Cleveland community',
+			'Greater Cleveland In-House Puppy Training',
+			'Greater Cleveland In-House Puppy & Dog Training',
+			'Greater Cleveland In-House Puppy &amp; Dog Training',
+			'Greater Cleveland Command Dog Training',
+			'Greater Cleveland Dog Agility Trainers',
+			'Greater Cleveland Autism Service Dog Training',
+			'How to Stop Puppy Biting Greater Cleveland',
+			'joined our Greater Cleveland DTE family',
+			'DTE Greater Cleveland',
+			'Painesville',
+			'your pup',
+			'an agility trainer',
+			'German Shepherd got training',
+			'Come, sit, down, and loose-leash walking',
+			'Dog Training Elite Greater Cleveland"',
+			'https://www.dogtrainingelite.com/greater-cleveland',
+			'https://dogtrainingelite.com/greater-cleveland',
+			'https://www.facebook.com/DogTrainingEliteGreaterCleveland',
+			'https://www.instagram.com/dogtrainingelitegcleveland/',
+			'"/greater-cleveland/',
+			'"/greater-cleveland"',
+		),
+		$html
+	);
+	$html = preg_replace( '#\bPhoenix\b#i', 'Greater Cleveland', $html );
+	$html = is_string( $html ) ? $html : '';
+
+	// 6) Broken / empty links (Payment Options & See Training Packages).
+	$html = preg_replace(
+		'#(<a\b[^>]*?)href=["\'](?:\#|)["\']([^>]*>\s*(?:Payment Options|See Training Packages|Learn More)\s*</a>)#i',
+		'$1href="/greater-cleveland/pricing"$2',
+		$html
+	);
+	$html = is_string( $html ) ? $html : '';
+
+	// 7) Gallery & Instagram feed (/greater-cleveland/about/gallery): replace with local @dogtrainingelitegcleveland Instagram photos.
+	if ( $rest_norm === 'about/gallery' && ( false !== stripos( $html, '<div class="gallery">' ) || false !== stripos( $html, 'wi-instagram-tiles-1' ) ) ) {
+		$gc_gallery_base = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/greater-cleveland-gallery/';
+		$gc_ig_posts     = array(
+			array( 'DhNsitKidVV', 'https://www.instagram.com/p/DhNsitKidVV/', 'Dog Training Elite Greater Cleveland photo' ),
+			array( 'DhGSwT5JX_b', 'https://www.instagram.com/p/DhGSwT5JX_b/', 'Collie training by Dog Training Elite Greater Cleveland' ),
+			array( 'DhAzU5uBkn1', 'https://www.instagram.com/reel/DhAzU5uBkn1/', 'Dog Training Elite Greater Cleveland reel' ),
+			array( 'DhAy4hzh1cu', 'https://www.instagram.com/reel/DhAy4hzh1cu/', 'Mastiff and collie training by Dog Training Elite Greater Cleveland' ),
+			array( 'DhAyGwoh5gU', 'https://www.instagram.com/reel/DhAyGwoh5gU/', 'Collie training reel by Dog Training Elite Greater Cleveland' ),
+			array( 'DhAxcPJh6xz', 'https://www.instagram.com/reel/DhAxcPJh6xz/', 'Dog Training Elite Greater Cleveland reel' ),
+			array( 'Dg-dopuAbM4', 'https://www.instagram.com/reel/Dg-dopuAbM4/', 'Service dog training by Dog Training Elite Greater Cleveland' ),
+			array( 'Dg8J4aHmmpj', 'https://www.instagram.com/p/Dg8J4aHmmpj/', 'Collie training by Dog Training Elite Greater Cleveland' ),
+			array( 'Dg5d4XZhGuW', 'https://www.instagram.com/reel/Dg5d4XZhGuW/', 'Dog Training Elite Greater Cleveland training reel' ),
+			array( 'DWXX_JGp22X', 'https://www.instagram.com/reel/DWXX_JGp22X/', 'Video by Dog Training Elite Greater Cleveland' ),
+			array( 'DWXXl5FpC8M', 'https://www.instagram.com/reel/DWXXl5FpC8M/', 'Video by Dog Training Elite Greater Cleveland' ),
+			array( 'DVyKYm4DgTy', 'https://www.instagram.com/reel/DVyKYm4DgTy/', 'Video by Dog Training Elite Greater Cleveland' ),
+		);
+		$gal_pos = stripos( $html, '<div class="gallery">' );
+		if ( false !== $gal_pos && function_exists( 'dte_html_div_span' ) ) {
+			$span = dte_html_div_span( $html, $gal_pos );
+			if ( $span ) {
+				$gal_items = '';
+				foreach ( $gc_ig_posts as $p ) {
+					$img_url    = esc_url( $gc_gallery_base . $p[0] . '.jpg' );
+					$alt_attr   = esc_attr( $p[2] );
+					$gal_items .= '<a href="' . $img_url . '" data-fancybox="images" class="item"><img alt="' . $alt_attr . '" src="' . $img_url . '" /></a>';
+				}
+				$html = substr( $html, 0, $span[0] ) . $gal_items . substr( $html, $span[1] );
+			}
+		}
+		if ( false !== stripos( $html, 'wi-instagram-tiles-1' ) ) {
+			$ig_tiles = '';
+			foreach ( array_slice( $gc_ig_posts, 0, 8 ) as $p ) {
+				$img_url   = esc_url( $gc_gallery_base . $p[0] . '.jpg' );
+				$post_url  = esc_url( $p[1] );
+				$alt_attr  = esc_attr( $p[2] );
+				$ig_tiles .= '<div class="col-lg-3 col-6"><a class="post" href="' . $post_url . '" target="_blank" rel="nofollow"><img data-skip-webp alt="' . $alt_attr . '" src="' . $img_url . '" /><div class="button"><div class="btn btn-primary"><i class="fa-brands fa-instagram"></i><span>Read Post</span></div></div></a></div>';
+			}
+			$replaced = preg_replace(
+				'#(<div[^>]*\bwi-instagram-tiles-1\b[^>]*>).*?(</div>\s*(?:<div\b[^>]*>\s*){1,3}<a\b[^>]*>\s*See More on Instagram)#is',
+				'$1' . $ig_tiles . '$2',
+				$html,
+				1,
+				$ig_count
+			);
+			if ( is_string( $replaced ) && $ig_count > 0 ) {
+				$html = $replaced;
+			}
 		}
 	}
 
@@ -8749,11 +9274,12 @@ function dte_location_apply_utah_group_classes( $html, $location ) {
 	}
 
 	if ( $slug === 'park-city' ) {
-		$html = str_ireplace(
-			'https://dtenorthernutah.setmore.com/classes/0053f654-f3ac-4f25-ac88-7f128e4de01f?source=easyshare',
+		$html = preg_replace(
+			'#https://dtenorthernutah\.setmore\.com/classes/0053f654-f3ac-4f25-ac88-7f128e4de01f(?:\?[^"\'\s<>]*)?#i',
 			'https://booking.setmore.com/scheduleappointment/9a5358b1-fa30-4386-97cf-bb96a80e4067/session/eff731f6-8407-4349-bba9-72487eb3cc9c_20261216T233000Z',
 			$html
 		);
+		$html = is_string( $html ) ? $html : '';
 		if ( false === strpos( $html, 'See our Packages!' ) ) {
 			$html = preg_replace(
 				'#(<div class="button">\s*<a class="sign-up btn btn-primary w-100"[^>]*>Sign Up \( Clients Only \)</a>\s*</div>)#i',
@@ -8763,10 +9289,10 @@ function dte_location_apply_utah_group_classes( $html, $location ) {
 			$html = is_string( $html ) ? $html : '';
 		}
 	} else {
-		$html = str_ireplace(
+		$html = preg_replace(
 			array(
-				'https://dtenorthernutah.setmore.com/classes/296cf2a6-453e-4158-ae5e-5fc6fb6976f7?source=easyshare',
-				'https://dtenorthernutah.setmore.com/classes/01bf4346-ab04-4259-984b-dcada3da13b7?source=easyshare',
+				'#https://dtenorthernutah\.setmore\.com/classes/296cf2a6-453e-4158-ae5e-5fc6fb6976f7(?:\?[^"\'\s<>]*)?#i',
+				'#https://dtenorthernutah\.setmore\.com/classes/01bf4346-ab04-4259-984b-dcada3da13b7(?:\?[^"\'\s<>]*)?#i',
 			),
 			array(
 				'https://booking.setmore.com/scheduleappointment/9a5358b1-fa30-4386-97cf-bb96a80e4067/session/74a56dd7-e374-4c18-b037-a5fc3f4cebd3_20261212T170000Z',
@@ -8774,6 +9300,7 @@ function dte_location_apply_utah_group_classes( $html, $location ) {
 			),
 			$html
 		);
+		$html = is_string( $html ) ? $html : '';
 		$html = str_ireplace(
 			array(
 				'Saturdays @ 9:00am (June-August)<br />Saturdays @ 10:00am (September-May)',
@@ -8785,6 +9312,19 @@ function dte_location_apply_utah_group_classes( $html, $location ) {
 			),
 			$html
 		);
+		// Update card titles to Mount Ogden Obedience Group Class & West Bountiful Obedience Group Class.
+		$html = preg_replace(
+			array(
+				'#(<h2 class="h5 name">\s*)Obedience Group Class(\s*</h2>\s*<h3 class="h4 sub date-time">\s*SATURDAYS \(June-August @ 9:00 AM\))#i',
+				'#(<h2 class="h5 name">\s*)Obedience Group Class(\s*</h2>\s*<h3 class="h4 sub date-time">\s*SATURDAYS \(June-August @ 11:00 AM\))#i',
+			),
+			array(
+				'$1Mount Ogden Obedience Group Class$2',
+				'$1West Bountiful Obedience Group Class$2',
+			),
+			$html
+		);
+		$html = is_string( $html ) ? $html : '';
 		if ( false === strpos( $html, 'See our Packages!' ) ) {
 			$html = preg_replace(
 				'#(<div class="button">\s*<a class="sign-up btn btn-primary w-100"[^>]*>Sign Up \( Clients Only \)</a>\s*</div>)#i',
@@ -10710,9 +11250,11 @@ function dte_location_apply_phone( $html, $location ) {
 			}
 			$inner = $m[3];
 			if ( preg_match( '#<span\b[^>]*phone-btn-number#i', $inner ) ) {
-				$inner = preg_replace(
+				$inner = preg_replace_callback(
 					'#(<span\b[^>]*phone-btn-number[^>]*>)(.*?)(</span>)#is',
-					'$1' . $safe . '$3',
+					static function ( $sp ) use ( $safe ) {
+						return $sp[1] . $safe . $sp[3];
+					},
 					$inner
 				);
 				return '<a' . $attrs . ' href="' . $href . '">' . $inner . '</a>';
@@ -11505,6 +12047,14 @@ function dte_apply_location_admin( $html, $path ) {
 	}
 	if ( function_exists( 'dte_apply_location_widgets' ) ) {
 		$html = dte_apply_location_widgets( $html, $location );
+		if ( 'greater-cleveland' === $slug ) {
+			$html = preg_replace(
+				'#(https?://(?:www\.)?dogtrainingelite\.com)?/cleveland/privacy-policy\b#i',
+				'$1/greater-cleveland/privacy-policy',
+				$html
+			);
+			$html = is_string( $html ) ? $html : '';
+		}
 	}
 	if ( ! $hub_unpicked && function_exists( 'dte_location_apply_directory_social' ) ) {
 		$html = dte_location_apply_directory_social( $html, $location );

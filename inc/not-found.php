@@ -32,6 +32,21 @@ function dte_render_not_found() {
 	if ( $location && function_exists( 'dte_apply_location_widgets' ) ) {
 		$html = dte_apply_location_widgets( $html, $location );
 	}
+	if ( $location && function_exists( 'dte_location_apply_directory_social' ) ) {
+		$html = dte_location_apply_directory_social( $html, $location );
+	}
+	if ( $location && function_exists( 'dte_location_apply_greater_cleveland_fixes' ) ) {
+		$html = dte_location_apply_greater_cleveland_fixes( $html, $location, '' );
+		$gc_slug = function_exists( 'dte_location_public_slug' ) ? sanitize_title( (string) dte_location_public_slug( $location ) ) : '';
+		if ( 'greater-cleveland' === $gc_slug ) {
+			$html = preg_replace(
+				'#(https?://(?:www\.)?dogtrainingelite\.com)?/cleveland/privacy-policy\b#i',
+				'$1/greater-cleveland/privacy-policy',
+				$html
+			);
+			$html = is_string( $html ) ? $html : '';
+		}
+	}
 	// Master list #6 — 404 pages must not advertise corporate LocalBusiness schema.
 	$html = dte_not_found_strip_business_schema( $html );
 	dte_send_html( $html, 404 );

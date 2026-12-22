@@ -10,7 +10,7 @@
     "clarity_id": "zj5ihsepio"
   },
   "events": {
-    "create_in_ga4": "Admin \u2192 Events \u2192 Create event. Choose Create with code. Do not use Create without code. Do not set a default $1 key-event value. Repeat on each location property and on DTE Website (G-HPMBELEV0X).",
+    "create_in_ga4": "Admin → Events → Create event. Choose Create with code. Do not use Create without code. Do not set a default $1 key-event value. Repeat on each location property and on DTE Website (G-HPMBELEV0X).",
     "items": [
       {
         "event_name": "assessment_form_submit",
@@ -34,7 +34,7 @@
         "event_name": "location_selected",
         "mark_as_key_event": false,
         "create_with_code": true,
-        "when": "Location picker / fran_selected_location_id changes. Named event only \u2014 do not star."
+        "when": "Location picker / fran_selected_location_id changes. Named event only — do not star."
       },
       {
         "event_name": "phone_click",
@@ -388,27 +388,27 @@
     "hendersonville": {
       "name": "Greater Nashville",
       "property_id": "565246304",
-      "measurement_id": ""
+      "measurement_id": "G-T71F0YHPTV"
     },
     "hillcountry": {
       "name": "Hill Country",
       "property_id": "565250033",
-      "measurement_id": ""
+      "measurement_id": "G-JTEYPKY4E3"
     },
     "howard-county": {
       "name": "Central Maryland",
       "property_id": "565188529",
-      "measurement_id": ""
+      "measurement_id": "G-S3PT7Y3HXT"
     },
     "huntsville": {
       "name": "Huntsville",
       "property_id": "508958327",
-      "measurement_id": ""
+      "measurement_id": "G-9N2HJ7PJ3T"
     },
     "indianapolis": {
       "name": "Indianapolis",
       "property_id": "565132344",
-      "measurement_id": ""
+      "measurement_id": "G-NP2V9ZLSK5"
     },
     "jacksonville": {
       "name": "First Coast",
@@ -422,37 +422,37 @@
     "kansas-city": {
       "name": "Kansas City",
       "property_id": "508997821",
-      "measurement_id": ""
+      "measurement_id": "G-D0MZ03M172"
     },
     "katy": {
       "name": "Katy",
       "property_id": "565159979",
-      "measurement_id": ""
+      "measurement_id": "G-HP2KJNWYDS"
     },
     "kenosha": {
       "name": "Kenosha & Racine",
       "property_id": "565246455",
-      "measurement_id": ""
+      "measurement_id": "G-Y0ERET1H2S"
     },
     "kentuckiana": {
       "name": "Kentuckiana",
       "property_id": "565233406",
-      "measurement_id": ""
+      "measurement_id": "G-HEEN0VL5JQ"
     },
     "knoxville": {
       "name": "Knoxville",
       "property_id": "565149857",
-      "measurement_id": ""
+      "measurement_id": "G-GZ29HDV1SX"
     },
     "lancaster": {
       "name": "Lancaster",
       "property_id": "565139974",
-      "measurement_id": ""
+      "measurement_id": "G-K2FMLFHLJ1"
     },
     "las-vegas": {
       "name": "Southwest Las Vegas",
       "property_id": "565232666",
-      "measurement_id": ""
+      "measurement_id": "G-DY8SF2TGGN"
     },
     "lexington": {
       "name": "Lexington",
@@ -462,17 +462,17 @@
     "little-rock": {
       "name": "Little Rock",
       "property_id": "565252521",
-      "measurement_id": ""
+      "measurement_id": "G-ZWR14SHMQW"
     },
     "los-angeles": {
       "name": "Los Angeles",
       "property_id": "565243961",
-      "measurement_id": ""
+      "measurement_id": "G-VH22TP11Y9"
     },
     "louisville": {
       "name": "Louisville",
       "property_id": "565134932",
-      "measurement_id": ""
+      "measurement_id": "G-QMC0JKWLWR"
     },
     "lowell": {
       "name": "Lowell / Chelmsford",
@@ -482,57 +482,57 @@
     "madison": {
       "name": "Madison",
       "property_id": "565148876",
-      "measurement_id": ""
+      "measurement_id": "G-EPGN4JVDGE"
     },
     "manchester": {
       "name": "Greater New Hampshire",
       "property_id": "565202617",
-      "measurement_id": ""
+      "measurement_id": "G-66X5D0X789"
     },
     "mesa": {
       "name": "Mesa",
       "property_id": "565132430",
-      "measurement_id": ""
+      "measurement_id": "G-R8NRV00TLQ"
     },
     "metro-detroit": {
       "name": "Southeast Michigan",
       "property_id": "563325951",
-      "measurement_id": ""
+      "measurement_id": "G-85EQFMGP3Y"
     },
     "mid-oregon": {
       "name": "Mid Oregon",
       "property_id": "565150574",
-      "measurement_id": ""
+      "measurement_id": "G-V3W6DTHJS9"
     },
     "milwaukee": {
       "name": "Milwaukee",
       "property_id": "565179354",
-      "measurement_id": ""
+      "measurement_id": "G-TJBBRDT0GC"
     },
     "minneapolis": {
       "name": "Twin Cities",
       "property_id": "565150581",
-      "measurement_id": ""
+      "measurement_id": "G-RRB2QHVEEX"
     },
     "montgomery-county": {
       "name": "Montgomery County",
       "property_id": "565246377",
-      "measurement_id": ""
+      "measurement_id": "G-YPV53C874D"
     },
     "murfreesboro": {
       "name": "Greater Nashville",
       "property_id": "565133952",
-      "measurement_id": ""
+      "measurement_id": "G-35M01VGKBK"
     },
     "naperville": {
       "name": "Western Chicago",
       "property_id": "508986001",
-      "measurement_id": ""
+      "measurement_id": "G-LRLNEN5EXJ"
     },
     "nashville": {
       "name": "Central Nashville",
       "property_id": "565142207",
-      "measurement_id": ""
+      "measurement_id": "G-RP8FQ8F52E"
     },
     "north-boston": {
       "name": "Boston",
@@ -542,12 +542,12 @@
     "north-east-houston": {
       "name": "North East Houston",
       "property_id": "565237028",
-      "measurement_id": ""
+      "measurement_id": "G-7SNDFGVKJS"
     },
     "north-orlando": {
       "name": "North Orlando",
       "property_id": "565236953",
-      "measurement_id": ""
+      "measurement_id": "G-RKWGH4N62S"
     },
     "north-shore": {
       "name": "North Shore",
@@ -557,27 +557,27 @@
     "northeast-ohio": {
       "name": "Northeast Ohio",
       "property_id": "565150578",
-      "measurement_id": ""
+      "measurement_id": "G-9YWBTB458Q"
     },
     "oklahoma-city": {
       "name": "Oklahoma",
       "property_id": "565247818",
-      "measurement_id": ""
+      "measurement_id": "G-ZZ2RX7NYQL"
     },
     "omaha": {
       "name": "Omaha",
       "property_id": "565235513",
-      "measurement_id": ""
+      "measurement_id": "G-C68PDF5H72"
     },
     "orlando-fl": {
       "name": "Orlando",
       "property_id": "508987730",
-      "measurement_id": ""
+      "measurement_id": "G-XGSS7H26DL"
     },
     "palm-beach-county": {
       "name": "Palm Beach County",
       "property_id": "565238795",
-      "measurement_id": ""
+      "measurement_id": "G-JLJ9QCJKZC"
     },
     "panama-city": {
       "name": "Emerald Coast",
@@ -591,17 +591,17 @@
     "park-city": {
       "name": "Park City",
       "property_id": "565185519",
-      "measurement_id": ""
+      "measurement_id": "G-K6EHESH56Q"
     },
     "phoenix": {
       "name": "Phoenix",
       "property_id": "565171291",
-      "measurement_id": ""
+      "measurement_id": "G-F2V4QYBSX9"
     },
     "pittsburgh": {
       "name": "Pittsburgh",
       "property_id": "565225308",
-      "measurement_id": ""
+      "measurement_id": "G-97R8X85VEM"
     },
     "port-st-lucie": {
       "name": "Treasure Coast / North PB County",
@@ -611,17 +611,17 @@
     "providence": {
       "name": "Rhode Island",
       "property_id": "565246450",
-      "measurement_id": ""
+      "measurement_id": "G-YK4FSWQ83Q"
     },
     "raleigh": {
-      "name": "NC Triangle \u2013 Raleigh",
+      "name": "NC Triangle – Raleigh",
       "property_id": "565181256",
-      "measurement_id": ""
+      "measurement_id": "G-SZPXSJFCTE"
     },
     "reno": {
       "name": "Reno",
       "property_id": "534980141",
-      "measurement_id": ""
+      "measurement_id": "G-QBS0L0QP3P"
     },
     "richmond": {
       "name": "Richmond",
@@ -756,42 +756,42 @@
     "the-woodlands": {
       "name": "The Woodlands",
       "property_id": "565177825",
-      "measurement_id": ""
+      "measurement_id": "G-KPCDH7E3GL"
     },
     "traverse-city": {
       "name": "Northern Michigan",
       "property_id": "565148874",
-      "measurement_id": ""
+      "measurement_id": "G-DJLJW5R0Q7"
     },
     "tulsa": {
       "name": "Oklahoma",
       "property_id": "565168843",
-      "measurement_id": ""
+      "measurement_id": "G-7449CQG7FR"
     },
     "utah-county": {
       "name": "Utah County",
       "property_id": "565229836",
-      "measurement_id": ""
+      "measurement_id": "G-2ZP2FYR7QS"
     },
     "west-houston": {
       "name": "West Houston",
       "property_id": "565237029",
-      "measurement_id": ""
+      "measurement_id": "G-4D6P4HPTS0"
     },
     "west-philadelphia": {
       "name": "Main Line",
       "property_id": "565231104",
-      "measurement_id": ""
+      "measurement_id": "G-CE6P4X9W2S"
     },
     "westchester-county": {
       "name": "Westchester",
       "property_id": "509001863",
-      "measurement_id": ""
+      "measurement_id": "G-J93WW3TBCB"
     },
     "wilmington": {
       "name": "Wilmington",
       "property_id": "565170168",
-      "measurement_id": ""
+      "measurement_id": "G-X0LKBYMQSS"
     },
     "worcester": {
       "name": "Worcester",
